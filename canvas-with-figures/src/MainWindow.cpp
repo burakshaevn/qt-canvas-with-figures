@@ -1,989 +1,955 @@
 #include "MainWindow.h"
 #include "ui_MainWindow.h"
 
-#include "figures/Circle.h"
-#include "figures/Ellipse.h"
-#include "figures/House.h"
-#include "figures/Line.h"
-#include "figures/Rectangle.h"
-#include "figures/Rhomb.h"
-#include "figures/Ring.h"
-#include "figures/Square.h"
-#include "figures/Trapezoid.h"
+#include "figures/FigureFactory.h"
+#include "figures/FigureStyle.h"
 
+#include <QAbstractItemView>
+#include <QCheckBox>
+#include <QIntValidator>
+#include <QInputDialog>
+#include <QItemSelectionModel>
+#include <QLineEdit>
+#include <QList>
+#include <QMessageBox>
+#include <QPainter>
+#include <QPushButton>
+#include <QResizeEvent>
+#include <QSignalBlocker>
+#include <QSize>
+#include <QStandardItem>
+#include <QStandardItemModel>
+#include <QStatusBar>
+#include <QTimer>
+#include <QTreeView>
+#include <QVariant>
+
+#include <algorithm>
+#include <limits>
 #include <random>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 
-MainWindow::MainWindow(QWidget *parent)
+namespace {
+
+constexpr int kCanvasWidth = 1260;
+constexpr int kCanvasHeight = 557;
+constexpr int kWindowWidth = 1280;
+constexpr int kWindowHeight = 800;
+constexpr int kMinimumWindowWidth = 960;
+constexpr int kMinimumWindowHeight = 640;
+constexpr int kMoveStep = 10;
+constexpr int kRotationStep = 90;
+constexpr int kMinFigureSize = 10;
+constexpr int kMaxFigureCount = 1000;
+constexpr int kRandomCountMin = 2;
+constexpr int kRandomCountMax = 20;
+constexpr int kRandomOffset = 50;
+
+int randomInt(int minimum, int maximum)
+{
+    if (minimum > maximum) {
+        std::swap(minimum, maximum);
+    }
+
+    static std::mt19937 engine{std::random_device{}()};
+    std::uniform_int_distribution<int> distribution(minimum, maximum);
+    return distribution(engine);
+}
+
+bool matchesType(const Figure& figure, const std::optional<FigureType>& selectedType)
+{
+    return !selectedType || figure.GetFigureType() == *selectedType;
+}
+
+bool requiresEqualSides(FigureType type)
+{
+    return type == FigureType::Circle || type == FigureType::Square || type == FigureType::Ring;
+}
+
+void setFigureSelected(Figure& figure, bool selected)
+{
+    const QPen pen = selected ? FigureStyle::selectedPen() : FigureStyle::normalPen();
+    const int width = selected ? FigureStyle::kSelectedPenWidth : FigureStyle::kPenWidth;
+    figure.SetPen(pen, width);
+    figure.Show();
+}
+
+template<typename Fn>
+void forEachMatchingFigure(FigureContainer& container,
+                           const std::optional<FigureType>& selectedType,
+                           Fn&& fn)
+{
+    for (std::size_t i = 0; i < container.size(); ++i) {
+        Figure& figure = container.at(i);
+        if (matchesType(figure, selectedType)) {
+            fn(i, figure);
+        }
+    }
+}
+
+void setIntegerValidator(QLineEdit* edit, int minimum, int maximum)
+{
+    edit->setValidator(new QIntValidator(minimum, maximum, edit));
+    edit->setAlignment(Qt::AlignCenter);
+}
+
+bool readInteger(const QLineEdit* edit, int& value)
+{
+    bool ok = false;
+    value = edit->text().toInt(&ok);
+    return ok;
+}
+
+} // namespace
+
+MainWindow::MainWindow(QWidget* parent)
     : QMainWindow(parent)
-    , m_ui(new Ui::MainWindow)
-    , m_scene(nullptr)
+    , m_ui(std::make_unique<Ui::MainWindow>())
+    , m_scene(QRectF(0, 0, kCanvasWidth, kCanvasHeight))
 {
     m_ui->setupUi(this);
-    this->setFixedSize(1300, 760);
 
-    // Создаем сцену с фиксированными размерами
-    m_scene = std::make_unique<QGraphicsScene>(0, 0, 1260, 557, this);
-    m_ui->graphicsView->setScene(m_scene.get());
+    resize(kWindowWidth, kWindowHeight);
+    setMinimumSize(kMinimumWindowWidth, kMinimumWindowHeight);
 
-    // Отключаем прокрутку холста.
-    // То есть, мы не можем прокручивать его как интернет карту. Потому что иначе бы
-    // это привело к бесконенчому холсту. А так у него есть рамки благодаря отключению прокрутки.
+    m_ui->graphicsView->setScene(&m_scene);
     m_ui->graphicsView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     m_ui->graphicsView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    m_ui->graphicsView->setBackgroundBrush(Qt::white);
+    m_ui->graphicsView->setRenderHint(QPainter::Antialiasing);
+    m_ui->graphicsView->setAlignment(Qt::AlignLeft | Qt::AlignTop);
 
-    // Устанавливаем размер QGraphicsView, то есть,
-    // задаём размеры нашему холсту
-    m_ui->graphicsView->setFixedSize(1260, 557);
+    const QList<QPushButton*> iconButtons = {
+        m_ui->randomCreateButton,
+        m_ui->createButton,
+        m_ui->deleteButton,
+        m_ui->visibilityButton,
+        m_ui->searchSizeButton,
+        m_ui->randomSizeButton,
+        m_ui->applySizeButton,
+        m_ui->searchRotateButton,
+        m_ui->rotateLeftButton,
+        m_ui->rotateRightButton,
+    };
+    for (QPushButton* button : iconButtons) {
+        button->setIconSize(QSize(18, 18));
+    }
 
-    chooseContainerType();
-    fillComboBox();
+    fillFigureTree();
+    connectUi();
     setLineEditSettings();
+    onFigureTypeChanged(m_ui->treeViewFigures->currentIndex());
+    chooseContainerType();
+
+    statusBar()->showMessage(
+        QStringLiteral("Холст: %1 × %2").arg(kCanvasWidth).arg(kCanvasHeight));
 }
 
 MainWindow::~MainWindow()
 {
-    delete m_ui;
+    // Figures must be destroyed while their scene is still alive.
+    m_figures.reset();
+    m_ui.reset();
 }
 
-void MainWindow::keyPressEvent(QKeyEvent *event) {
-    std::visit(
-        [this, event](auto& container) {
-            if (container.empty()) {
-                QMainWindow::keyPressEvent(nullptr);
-                return;
-            }
-
-            int dx = 0;
-            int dy = 0;
-
-            // Определяем направление перемещения
-            switch (event->key()) {
-            case Qt::Key_Left:
-            case Qt::Key_A:
-                dx = -10; // Перемещение влево на 10 пикселей
-                break;
-            case Qt::Key_Right:
-            case Qt::Key_D:
-                dx = 10; // Перемещение вправо на 10 пикселей
-                break;
-            case Qt::Key_Up:
-            case Qt::Key_W:
-                dy = -10; // Перемещение вверх на 10 пикселей
-                break;
-            case Qt::Key_Down:
-            case Qt::Key_S:
-                dy = 10; // Перемещение вниз на 10 пикселей
-                break;
-            default:
-                return;
-            }
-
-            for (size_t i = 0; i < container.size(); ++i) {
-                if (moveIsCorrect(container.at(i).GetX(),
-                                  container.at(i).GetY(),
-                                  container.at(i).GetW(),
-                                  container.at(i).GetH(),
-                                  dx,
-                                  dy)) {
-                    container.Iterate(ActionType::MOVE, i, dx, dy);
-                }
-            }
-        },
+FigureContainer& MainWindow::container()
+{
+    return std::visit(
+        [](auto& value) -> FigureContainer& { return value; },
         m_figures.value());
 }
 
-// Заполняем выпадающий список доступными фигурами для выбора
-void MainWindow::fillComboBox()
+void MainWindow::fillFigureTree()
 {
-    m_ui->comboBox->addItem("Все типы");
-    m_ui->comboBox->setCurrentText("Все типы");
-    m_ui->comboBox->addItem("Эллипс");
-    m_ui->comboBox->addItem("Окружность");
-    m_ui->comboBox->addItem("Прямоугольник");
-    m_ui->comboBox->addItem("Квадрат");
-    m_ui->comboBox->addItem("Линия");
-    m_ui->comboBox->addItem("Кольцо");
-    m_ui->comboBox->addItem("Дом");
-    m_ui->comboBox->addItem("Трапеция");
-    m_ui->comboBox->addItem("Ромб");
-    m_ui->comboBox->addItem("Четырехугольник");
+    // The view does not own its model, so give the model the view as its Qt parent.
+    auto* model = new QStandardItemModel(m_ui->treeViewFigures);
+    m_ui->treeViewFigures->setModel(model);
+    m_ui->treeViewFigures->setHeaderHidden(true);
+    m_ui->treeViewFigures->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    m_ui->treeViewFigures->setSelectionMode(QAbstractItemView::SingleSelection);
+
+    const auto makeItem = [](FigureType type) {
+        auto* item = new QStandardItem(FigureFactory::typeName(type));
+        item->setData(static_cast<int>(type), Qt::UserRole);
+        item->setEditable(false);
+        return item;
+    };
+
+    // The root represents "All figures" and contains the concrete figure types.
+    auto* allFiguresItem = makeItem(FigureType::AllFigures);
+    model->appendRow(allFiguresItem);
+    for (FigureType type : FigureFactory::availableTypes()) {
+        allFiguresItem->appendRow(makeItem(type));
+    }
+
+    m_ui->treeViewFigures->expandAll();
+    m_ui->treeViewFigures->setCurrentIndex(allFiguresItem->index());
 }
 
-void MainWindow::setLineEditSettings()
+void MainWindow::connectUi()
 {
-    QList<QLineEdit*> lineEdits = findChildren<QLineEdit*>();
-
-    for (QLineEdit* lineEdit : lineEdits) {
-        if (lineEdit->parentWidget() == m_ui->page) {
-            lineEdit->setMaxLength(5);
-            lineEdit->setAlignment(Qt::AlignCenter);
-        }
-    }
-    // Сообщаем, что эти лейблы lineEdit доступны только для чтения,
-    // туда будет выводиться информация о текущих значениях X, Y, Width и Height
-    m_ui->lineEdit_current_x->setReadOnly(true);
-    m_ui->lineEdit_current_y->setReadOnly(true);
-    m_ui->lineEdit_current_w->setReadOnly(true);
-    m_ui->lineEdit_current_h->setReadOnly(true);
-}
-
-void MainWindow::clearLineEdit()
-{
-    // Проходимся по всем лейблам, в которые можно вводить текст (они имеют тип QLineEdit*),
-    // и чистим их от содержимого
-    QList<QLineEdit*> lineEdits = findChildren<QLineEdit*>();
-    for (QLineEdit* lineEdit : lineEdits) {
-        if (lineEdit->parentWidget() == m_ui->page) {
-            lineEdit->clear();
-        }
-    }
+    connect(m_ui->treeViewFigures->selectionModel(),
+            &QItemSelectionModel::currentChanged,
+            this,
+            [this](const QModelIndex& current, const QModelIndex&) {
+                onFigureTypeChanged(current);
+            });
+    connect(m_ui->randomCreateButton, &QPushButton::clicked, this, &MainWindow::onRandomCreate);
+    connect(m_ui->createButton, &QPushButton::clicked, this, &MainWindow::onCreate);
+    connect(m_ui->deleteButton, &QPushButton::clicked, this, &MainWindow::onDeleteFigures);
+    connect(m_ui->visibilityButton, &QPushButton::clicked, this, &MainWindow::onToggleVisibility);
+    connect(m_ui->searchSizeButton, &QPushButton::clicked, this, &MainWindow::onSearchFigureSize);
+    connect(m_ui->randomSizeButton, &QPushButton::clicked, this, &MainWindow::onRandomSize);
+    connect(m_ui->applySizeButton, &QPushButton::clicked, this, &MainWindow::onApplySize);
+#if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
+    connect(m_ui->checkBoxAllSize,
+            &QCheckBox::checkStateChanged,
+            this,
+            [this](Qt::CheckState state) { onAllSizeChanged(static_cast<int>(state)); });
+#else
+    connect(m_ui->checkBoxAllSize, &QCheckBox::stateChanged, this, &MainWindow::onAllSizeChanged);
+#endif
+    connect(m_ui->searchRotateButton,
+            &QPushButton::clicked,
+            this,
+            &MainWindow::onSearchFigureForRotate);
+#if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
+    connect(m_ui->checkBoxAllRotate,
+            &QCheckBox::checkStateChanged,
+            this,
+            [this](Qt::CheckState state) { onAllRotateChanged(static_cast<int>(state)); });
+#else
+    connect(m_ui->checkBoxAllRotate,
+            &QCheckBox::stateChanged,
+            this,
+            &MainWindow::onAllRotateChanged);
+#endif
+    connect(m_ui->rotateLeftButton, &QPushButton::clicked, this, &MainWindow::onRotateLeft);
+    connect(m_ui->rotateRightButton, &QPushButton::clicked, this, &MainWindow::onRotateRight);
 }
 
 void MainWindow::chooseContainerType()
 {
-    QStringList options = {"DynamicArray", "DynamicList"};
-    bool ok;
-    QString choice = QInputDialog::getItem(this, "Выбор контейнера", "Выберите контейнер:", options, 0, false, &ok);
+    const QStringList options = {QStringLiteral("DynamicArray"), QStringLiteral("DynamicList")};
+    bool ok = false;
+    const QString choice = QInputDialog::getItem(
+        this, QStringLiteral("Выбор контейнера"), QStringLiteral("Выберите контейнер:"), options, 0, false, &ok);
 
-    if (ok) {
-        if (choice == "DynamicArray") {
-            m_figures.emplace(std::in_place_type_t<DynamicArray>{});
-        } else if (choice == "DynamicList") {
-            m_figures.emplace(std::in_place_type_t<DynamicList>{});
-        }
+    if (!ok) {
+        QMessageBox::warning(this,
+                             QStringLiteral("Ошибка"),
+                             QStringLiteral("Контейнер не выбран. Приложение будет закрыто."));
+        QTimer::singleShot(0, this, &QWidget::close);
+        return;
+    }
+
+    if (choice == options.at(0)) {
+        m_figures.emplace(std::in_place_type<DynamicArray>);
+    } else if (choice == options.at(1)) {
+        m_figures.emplace(std::in_place_type<DynamicList>);
+    }
+}
+
+void MainWindow::setLineEditSettings()
+{
+    const int intMin = std::numeric_limits<int>::min();
+    const int intMax = std::numeric_limits<int>::max();
+
+    setIntegerValidator(m_ui->lineEditCount, 1, kMaxFigureCount);
+    setIntegerValidator(m_ui->lineEditX, intMin, intMax);
+    setIntegerValidator(m_ui->lineEditY, intMin, intMax);
+    setIntegerValidator(m_ui->lineEditW, 1, intMax);
+    setIntegerValidator(m_ui->lineEditH, 1, intMax);
+    setIntegerValidator(m_ui->lineEditIndexSize, 1, intMax);
+    setIntegerValidator(m_ui->lineEditNewW, 1, intMax);
+    setIntegerValidator(m_ui->lineEditNewH, 1, intMax);
+    setIntegerValidator(m_ui->lineEditDx, intMin, intMax);
+    setIntegerValidator(m_ui->lineEditDy, intMin, intMax);
+    setIntegerValidator(m_ui->lineEditRotate, 1, intMax);
+
+    const QList<QLineEdit*> currentFields = {
+        m_ui->lineEditCurrentX,
+        m_ui->lineEditCurrentY,
+        m_ui->lineEditCurrentW,
+        m_ui->lineEditCurrentH,
+    };
+    for (QLineEdit* edit : currentFields) {
+        edit->setReadOnly(true);
+        edit->setAlignment(Qt::AlignCenter);
+    }
+}
+
+void MainWindow::clearInputFields()
+{
+    for (QLineEdit* edit : {m_ui->lineEditCount,
+                            m_ui->lineEditX,
+                            m_ui->lineEditY,
+                            m_ui->lineEditW,
+                            m_ui->lineEditH,
+                            m_ui->lineEditIndexSize,
+                            m_ui->lineEditNewW,
+                            m_ui->lineEditNewH,
+                            m_ui->lineEditDx,
+                            m_ui->lineEditDy,
+                            m_ui->lineEditRotate}) {
+        edit->clear();
+    }
+    clearCurrentFigureInfo();
+}
+
+void MainWindow::clearCurrentFigureInfo()
+{
+    m_ui->lineEditCurrentX->clear();
+    m_ui->lineEditCurrentY->clear();
+    m_ui->lineEditCurrentW->clear();
+    m_ui->lineEditCurrentH->clear();
+}
+
+void MainWindow::resetFigurePens()
+{
+    if (!m_figures) {
+        return;
+    }
+
+    forEachMatchingFigure(container(), std::optional<FigureType>{}, [](std::size_t, Figure& figure) {
+        setFigureSelected(figure, false);
+    });
+}
+
+void MainWindow::showFigureInfo(const Figure& figure)
+{
+    m_ui->lineEditCurrentX->setText(QString::number(figure.GetX()));
+    m_ui->lineEditCurrentY->setText(QString::number(figure.GetY()));
+    m_ui->lineEditCurrentW->setText(QString::number(figure.GetW()));
+    m_ui->lineEditCurrentH->setText(QString::number(figure.GetH()));
+}
+
+void MainWindow::onFigureTypeChanged(const QModelIndex& index)
+{
+    if (!index.isValid()) {
+        return;
+    }
+
+    const QVariant typeData = index.data(Qt::UserRole);
+    if (!typeData.isValid()) {
+        return;
+    }
+
+    bool ok = false;
+    const int typeValue = typeData.toInt(&ok);
+    if (!ok) {
+        return;
+    }
+
+    const auto type = static_cast<FigureType>(typeValue);
+    if (type == FigureType::AllFigures) {
+        m_selectedFigureType.reset();
+    } else if (type != FigureType::NotDefined) {
+        m_selectedFigureType = type;
     } else {
-        QMessageBox::warning(this, "Ошибка", "Контейнер не выбран. Приложение будет закрыто.");
-        exit(0);
+        return;
+    }
+
+    const QSignalBlocker sizeBlocker(m_ui->checkBoxAllSize);
+    const QSignalBlocker rotateBlocker(m_ui->checkBoxAllRotate);
+    m_ui->checkBoxAllSize->setChecked(false);
+    m_ui->checkBoxAllRotate->setChecked(false);
+    m_ui->lineEditIndexSize->setReadOnly(false);
+    m_ui->lineEditRotate->setReadOnly(false);
+
+    clearInputFields();
+    resetFigurePens();
+}
+
+void MainWindow::onRandomCreate()
+{
+    m_ui->lineEditCount->setText(QString::number(randomInt(kRandomCountMin, kRandomCountMax)));
+
+    if (!m_selectedFigureType) {
+        for (QLineEdit* edit : {m_ui->lineEditX, m_ui->lineEditY, m_ui->lineEditW, m_ui->lineEditH}) {
+            edit->clear();
+        }
+        return;
+    }
+
+    const auto geometry = randomFigureGeometry(*m_selectedFigureType);
+    m_ui->lineEditX->setText(QString::number(std::get<0>(geometry)));
+    m_ui->lineEditY->setText(QString::number(std::get<1>(geometry)));
+    m_ui->lineEditW->setText(QString::number(std::get<2>(geometry)));
+    m_ui->lineEditH->setText(QString::number(std::get<3>(geometry)));
+}
+
+bool MainWindow::createAndAddFigure(FigureType type, int x, int y, int w, int h)
+{
+    try {
+        auto figure = FigureFactory::create(type, &m_scene, x, y, w, h);
+        if (!figureFits(figure->GetX(), figure->GetY(), figure->GetW(), figure->GetH())) {
+            return false;
+        }
+
+        figure->Show();
+        container().push_back(std::move(figure));
+        return true;
+    } catch (const std::exception& error) {
+        QMessageBox::critical(this, QStringLiteral("Ошибка"), QString::fromUtf8(error.what()));
+        return false;
     }
 }
 
 void MainWindow::createRandomFigures()
 {
-    size_t count = static_cast<size_t>(m_ui->lineEdit_count->text().toInt());
-
-    if (count == 0) {
-        QMessageBox::warning(this, "Ошибка", "Укажите количество фигур.");
+    bool ok = false;
+    const int count = m_ui->lineEditCount->text().toInt(&ok);
+    if (!ok || count <= 0 || count > kMaxFigureCount) {
+        QMessageBox::warning(this,
+                             QStringLiteral("Ошибка"),
+                             QStringLiteral("Укажите количество фигур от 1 до %1.").arg(kMaxFigureCount));
         return;
     }
 
-    std::vector<FigureType> all_figure_types = {FigureType::Ellipse,
-                                                FigureType::Circle,
-                                                FigureType::Rectangle,
-                                                FigureType::Square,
-                                                FigureType::Ring,
-                                                FigureType::House,
-                                                FigureType::Trapezoid,
-                                                FigureType::Rhomb};
-
-    for (size_t i = 0; i < count; ++i) {
-        size_t index = GetRandomNumber(0, all_figure_types.size() - 1);
-
-        switch (index) {
-        case 0:
-            m_currentFigure = std::make_unique<Ellipse>();
-            m_currentFigure.get()->SetFigureType(FigureType::Ellipse);
-            break;
-        case 1:
-            m_currentFigure = std::make_unique<Circle>();
-            m_currentFigure.get()->SetFigureType(FigureType::Circle);
-            break;
-        case 2:
-            m_currentFigure = std::make_unique<Rectangle>();
-            m_currentFigure.get()->SetFigureType(FigureType::Rectangle);
-            break;
-        case 3:
-            m_currentFigure = std::make_unique<Square>();
-            m_currentFigure.get()->SetFigureType(FigureType::Square);
-            break;
-        case 4:
-            m_currentFigure = std::make_unique<Ring>();
-            m_currentFigure.get()->SetFigureType(FigureType::Ring);
-            break;
-        case 5:
-            m_currentFigure = std::make_unique<House>();
-            m_currentFigure.get()->SetFigureType(FigureType::House);
-            break;
-        case 6:
-            m_currentFigure = std::make_unique<Trapezoid>();
-            m_currentFigure.get()->SetFigureType(FigureType::Trapezoid);
-            break;
-        case 7:
-            m_currentFigure = std::make_unique<Rhomb>();
-            m_currentFigure.get()->SetFigureType(FigureType::Rhomb);
-            break;
-        }
-
-        // Случайный выбор типа фигуры
-        FigureType randomType = all_figure_types[index];
-
-        // Генерация случайных координат и размеров
-        auto [x, y, w, h] = getCorrectFigure();
-
-        try {
-            if (!coordsIsCorrect(x, y) || !sizeIsCorrect(w, h)) {
-                QMessageBox::warning(this, "Ошибка", "Фигура выходит за пределы холста.");
-                continue;
-            }
-
-            auto figure = createFigure(randomType, x, y, w, h);
-            figure->Show();
-            std::visit([&](auto &container) { container.pusm_hback(std::move(figure)); },
-                       m_figures.value());
-        } catch (const std::exception& e) {
-            QMessageBox::critical(this, "Ошибка", e.what());
+    const auto& types = FigureFactory::availableTypes();
+    bool hasInvalidFigure = false;
+    for (int i = 0; i < count; ++i) {
+        const FigureType type = m_selectedFigureType.value_or(
+            types.at(static_cast<std::size_t>(randomInt(0, static_cast<int>(types.size() - 1)))));
+        const auto geometry = randomFigureGeometry(type);
+        if (!createAndAddFigure(type,
+                                std::get<0>(geometry),
+                                std::get<1>(geometry),
+                                std::get<2>(geometry),
+                                std::get<3>(geometry))) {
+            hasInvalidFigure = true;
         }
     }
-    m_currentFigure = nullptr;
-}
 
-std::unique_ptr<Figure> MainWindow::createFigure(FigureType type, int x, int y, int w, int h)
-{
-    switch (type) {
-    case FigureType::Ellipse:
-        return std::make_unique<Ellipse>(m_scene.get(), x, y, w / 2, h / 2);
-    case FigureType::Circle:
-        return std::make_unique<Circle>(m_scene.get(), x, y, w / 2, w / 2);
-    case FigureType::Rectangle:
-        return std::make_unique<Rectangle>(m_scene.get(), x, y, w, h);
-    case FigureType::Square:
-        return std::make_unique<Square>(m_scene.get(), x, y, std::min(w, h));
-    case FigureType::Line:
-        return std::make_unique<Line>(m_scene.get(), x, y, w, h);
-    case FigureType::Ring:
-        return std::make_unique<Ring>(m_scene.get(), x, y, w / 2, w / 4);
-    case FigureType::House:
-        return std::make_unique<House>(m_scene.get(), x, y, std::min(w, h));
-    case FigureType::Trapezoid:
-        return std::make_unique<Trapezoid>(m_scene.get(), x, y, w, w / 2, h);
-    case FigureType::Rhomb:
-        return std::make_unique<Rhomb>(m_scene.get(), x, y, w, h);
-    case FigureType::Quadrilateral:
-        return std::make_unique<Quadrilateral>(m_scene.get(), x, y, w, h);
-    default:
-        throw std::invalid_argument("Unknown figure type");
-    }
-}
-
-bool MainWindow::coordsIsCorrect(const int x, const int y) const
-{
-    return x >= 0 && x <= m_ui->graphicsView->width() && y >= 0
-           && y <= m_ui->graphicsView->height();
-}
-bool MainWindow::sizeIsCorrect(const int w, const int h) const
-{
-    return w > 0 && h > 0 && w <= m_ui->graphicsView->width() && h <= m_ui->graphicsView->height();
-}
-
-bool MainWindow::moveIsCorrect(
-    const int x, const int y, const int w, const int h, const int dx, const int dy) const
-{
-    // Новые координаты после перемещения
-    int nem_wx = x + dx;
-    int nem_wy = y + dy;
-
-    // Проверяем, что новые координаты не выходят за пределы сцены
-    bool is_x_valid = nem_wx >= 0 && (nem_wx + w) <= m_scene->width();
-    bool is_y_valid = nem_wy >= 0 && (nem_wy + h) <= m_scene->height();
-
-    return is_x_valid && is_y_valid;
-}
-
-std::tuple<int, int, int, int> MainWindow::getCorrectFigure() const
-{
-    const int minSize = 10;
-    const int maxWidth = m_ui->graphicsView->width();
-    const int maxHeight = m_ui->graphicsView->height();
-
-    int x = 0;
-    int y = 0;
-    int w = 0;
-    int h = 0;
-
-    // Генерация случайных размеров
-    switch (m_currentFigure->GetFigureType()) {
-    case FigureType::Square:
-        w = h = GetRandomNumber(minSize, std::min(maxWidth, maxHeight) / 2);
-        break;
-    case FigureType::Ring:
-    case FigureType::Circle:
-        w = h = GetRandomNumber(minSize, std::min(maxWidth, maxHeight) / 2);
-        break;
-    case FigureType::House:
-        w = GetRandomNumber(minSize, maxWidth);
-        h = GetRandomNumber(minSize, maxHeight / 2);
-        break;
-    default:
-        w = GetRandomNumber(minSize, maxWidth / 3);
-        h = GetRandomNumber(minSize, maxHeight / 3);
-        break;
-    }
-
-    // Генерация случайных координат
-    int maxX = m_ui->graphicsView->width() - w;
-    int maxY = m_ui->graphicsView->height() - h;
-
-    // Для дома учитываем высоту крыши
-    if (m_currentFigure->GetFigureType() == FigureType::House) {
-        int roofHeight = h / 2;
-        maxY = std::max(0, m_ui->graphicsView->height() - (h + roofHeight));
-    }
-
-    x = GetRandomNumber(0, maxX);
-    y = GetRandomNumber(0, maxY);
-
-    return {x, y, w, h};
-}
-
-// Если из выпадающего списка выбран любой элемент, кроме пункта «Не выбрано»,
-// то разрешаем перейти к окнам создания, редактирования размеров и координат
-void MainWindow::onComboBoxCurrentIndexChanged(int index)
-{
-    clearLineEdit();
-    m_ui->checkBox_all_size->setCheckState(Qt::Unchecked);
-    m_ui->checkBox_all_rotate->setCheckState(Qt::Unchecked);
-
-    if (index >= 0) {
-        m_ui->stackedWidget->setCurrentIndex(1);
-    }
-
-    // Используем std::make_unique для создания объекта
-    switch (index) {
-    case 0:
-        m_currentFigure.reset();
-        m_currentFigure = nullptr;
-        break;
-    case 1:
-        m_currentFigure = std::make_unique<Ellipse>();
-        m_currentFigure.get()->SetFigureType(FigureType::Ellipse);
-        break;
-    case 2:
-        m_currentFigure = std::make_unique<Circle>();
-        m_currentFigure.get()->SetFigureType(FigureType::Circle);
-        break;
-    case 3:
-        m_currentFigure = std::make_unique<Rectangle>();
-        m_currentFigure.get()->SetFigureType(FigureType::Rectangle);
-        break;
-    case 4:
-        m_currentFigure = std::make_unique<Square>();
-        m_currentFigure.get()->SetFigureType(FigureType::Square);
-        break;
-    case 5:
-        m_currentFigure = std::make_unique<Line>();
-        m_currentFigure.get()->SetFigureType(FigureType::Line);
-        break;
-    case 6:
-        m_currentFigure = std::make_unique<Ring>();
-        m_currentFigure.get()->SetFigureType(FigureType::Ring);
-        break;
-    case 7:
-        m_currentFigure = std::make_unique<House>();
-        m_currentFigure.get()->SetFigureType(FigureType::House);
-        break;
-    case 8:
-        m_currentFigure = std::make_unique<Trapezoid>();
-        m_currentFigure.get()->SetFigureType(FigureType::Trapezoid);
-        break;
-    case 9:
-        m_currentFigure = std::make_unique<Rhomb>();
-        m_currentFigure.get()->SetFigureType(FigureType::Rhomb);
-        break;
-    case 10:
-        m_currentFigure = std::make_unique<Quadrilateral>();
-        m_currentFigure.get()->SetFigureType(FigureType::Quadrilateral);
-        break;
-    }
-}
-
-void MainWindow::onRandomCreate()
-{
-    auto [x, y, w, h] = getCorrectFigure();
-    m_ui->lineEdit_count->setText(QString::number(GetRandomNumber(2, 20)));
-    m_ui->lineEdit_x->setText(QString::number(x));
-    m_ui->lineEdit_y->setText(QString::number(y));
-    m_ui->lineEdit_w->setText(QString::number(w));
-    if (m_currentFigure.get()->GetFigureType() == FigureType::Circle
-        || m_currentFigure.get()->GetFigureType() == FigureType::Square) {
-        m_ui->lineEdit_h->setText(QString::number(w));
-    } else {
-        m_ui->lineEdit_h->setText(QString::number(h));
+    if (hasInvalidFigure) {
+        QMessageBox::warning(this,
+                             QStringLiteral("Ошибка"),
+                             QStringLiteral("Некоторые фигуры не помещаются на холсте."));
     }
 }
 
 void MainWindow::onCreate()
 {
-    if (m_currentFigure != nullptr) {
-        size_t count = static_cast<size_t>(m_ui->lineEdit_count->text().toInt());
-
-        bool coords_and_size_ = !m_ui->lineEdit_x->text().isEmpty()
-                                && !m_ui->lineEdit_y->text().isEmpty()
-                                && !m_ui->lineEdit_w->text().isEmpty()
-                                && !m_ui->lineEdit_h->text().isEmpty();
-
-        if (count > 0 && coords_and_size_) {
-            bool has_been_mistakes = false;
-            for (size_t i = 0; i < count; ++i) {
-                int x = m_ui->lineEdit_x->text().toInt();
-                int y = m_ui->lineEdit_y->text().toInt();
-                int w = m_ui->lineEdit_w->text().toInt();
-                int h = m_ui->lineEdit_h->text().toInt();
-
-                try {
-                    auto nem_wfigure = createFigure(m_currentFigure->GetFigureType(), x, y, w, h);
-
-                    if (moveIsCorrect(x, y, w, h, 0, 0)) {
-                        nem_wfigure->Show();
-                        std::visit(
-                            [&](auto &container) { container.pusm_hback(std::move(nem_wfigure)); },
-                            m_figures.value());
-                    } else {
-                        has_been_mistakes = true;
-                    }
-                }
-                catch (const std::exception& e) {
-                    QMessageBox::critical(this, "Ошибка", e.what());
-                    return;
-                }
-            }
-
-            if (has_been_mistakes) {
-                QMessageBox::warning(this, "Ошибка", "Некоторые фигуры с некорректными координатами не были отображены.");
-            }
-        }
-        else if (count > 0 && !coords_and_size_) {
-            for (size_t i = 0; i < count; ++i) {
-                auto [x, y, w, h] = getCorrectFigure();
-
-                try {
-                    auto nem_wfigure = createFigure(m_currentFigure->GetFigureType(), x, y, w, h);
-                    nem_wfigure->Show();
-                    std::visit([&](auto &container) { container.pusm_hback(std::move(nem_wfigure)); },
-                               m_figures.value());
-                }
-                catch (const std::exception& e) {
-                    QMessageBox::critical(this, "Ошибка", e.what());
-                    return;
-                }
-            }
-        }
-    } else {
-        createRandomFigures();
+    if (!m_figures) {
+        return;
     }
-    clearLineEdit();
+
+    bool ok = false;
+    const int count = m_ui->lineEditCount->text().toInt(&ok);
+    if (!ok || count <= 0 || count > kMaxFigureCount) {
+        QMessageBox::warning(this,
+                             QStringLiteral("Ошибка"),
+                             QStringLiteral("Укажите количество фигур от 1 до %1.").arg(kMaxFigureCount));
+        return;
+    }
+
+    const QList<QLineEdit*> geometryFields = {
+        m_ui->lineEditX, m_ui->lineEditY, m_ui->lineEditW, m_ui->lineEditH};
+    const bool anyGeometryField = std::any_of(geometryFields.cbegin(), geometryFields.cend(), [](const QLineEdit* edit) {
+        return !edit->text().isEmpty();
+    });
+    const bool allGeometryFields = std::all_of(geometryFields.cbegin(), geometryFields.cend(), [](const QLineEdit* edit) {
+        return !edit->text().isEmpty();
+    });
+
+    if (anyGeometryField && !allGeometryFields) {
+        QMessageBox::warning(this,
+                             QStringLiteral("Ошибка"),
+                             QStringLiteral("Заполните x, y, w и h или оставьте все поля пустыми."));
+        return;
+    }
+
+    int x = 0;
+    int y = 0;
+    int w = 0;
+    int h = 0;
+    if (allGeometryFields
+        && (!readInteger(m_ui->lineEditX, x)
+            || !readInteger(m_ui->lineEditY, y)
+            || !readInteger(m_ui->lineEditW, w)
+            || !readInteger(m_ui->lineEditH, h)
+            || !sizeIsValid(w, h))) {
+        QMessageBox::warning(this,
+                             QStringLiteral("Ошибка"),
+                             QStringLiteral("Проверьте координаты и размеры фигуры."));
+        return;
+    }
+
+    if (!m_selectedFigureType) {
+        createRandomFigures();
+        clearInputFields();
+        return;
+    }
+
+    bool hasInvalidFigure = false;
+    for (int i = 0; i < count; ++i) {
+        if (allGeometryFields) {
+            hasInvalidFigure = !createAndAddFigure(*m_selectedFigureType, x, y, w, h) || hasInvalidFigure;
+        } else {
+            const auto geometry = randomFigureGeometry(*m_selectedFigureType);
+            hasInvalidFigure = !createAndAddFigure(*m_selectedFigureType,
+                                                   std::get<0>(geometry),
+                                                   std::get<1>(geometry),
+                                                   std::get<2>(geometry),
+                                                   std::get<3>(geometry))
+                               || hasInvalidFigure;
+        }
+    }
+
+    if (hasInvalidFigure) {
+        QMessageBox::warning(this,
+                             QStringLiteral("Ошибка"),
+                             QStringLiteral("Некоторые фигуры не помещаются на холсте."));
+    }
+    clearInputFields();
 }
 
-void MainWindow::on_pushButton_trasm_hclicked() {
-    std::visit(
-        [&](auto &container) {
-            if (!container.empty()) {
-                bool anyDeleted = false;
-                for (size_t i = 0; i < container.size(); ++i) {
-                    if (m_currentFigure == nullptr
-                        || container.at(i).GetFigureType() == m_currentFigure->GetFigureType()) {
-                        container.Iterate(ActionType::ERASE, i);
-                        --i;
-                        anyDeleted = true;
-                        m_ui->checkBox_all_size->setCheckState(Qt::Unchecked);
-                    }
-                }
-                if (!anyDeleted) {
-                    QMessageBox::information(this,
-                                             "Информация",
-                                             "Фигуры указанного типа отсутствуют для удаления.");
-                }
-            } else {
-                QMessageBox::critical(this,
-                                      "Ошибка",
-                                      "Массив фигур пуст. Добавьте фигуры для удаления.");
-            }
-        },
-        m_figures.value());
-}
-
-void MainWindow::on_pushButton_eye_clicked() {
-    std::visit(
-        [&](auto &container) {
-            if (!container.empty()) {
-                for (size_t i = 0; i < container.size(); ++i) {
-                    // Если m_currentFigure == nullptr, обрабатываем все фигуры, иначе только фигуры того же типа
-                    if (m_currentFigure == nullptr
-                        || container.at(i).GetFigureType()
-                               == m_currentFigure.get()->GetFigureType()) {
-                        container.Iterate(ActionType::HIDE, i);
-                    }
-                }
-            } else {
-                QMessageBox::critical(this,
-                                      "Ошибка",
-                                      "Массив фигур пуст. Добавьте фигуры для обработки.");
-            }
-        },
-        m_figures.value());
-}
-
-void MainWindow::on_pushButton_searcm_hsize_clicked() {
-    std::visit(
-        [&](auto &container) {
-            if (!container.empty()) {
-                QString index_string = m_ui->lineEdit_index_size->text();
-                if (!index_string.isEmpty()) {
-                    bool is_found = false;
-                    size_t target_index = static_cast<size_t>(index_string.toInt() - 1);
-                    size_t current_type_count = 0; // Счетчик для индекса конкретного типа
-
-                    // Если m_currentFigure не установлен, просто выберем из всех фигур
-                    for (size_t i = 0; i < container.size(); ++i) {
-                        container.at(i).SetPen(QColor(QString("#7b6f5d")), 3);
-
-                        // Проверяем, если m_currentFigure установлен, фильтруем по типу текущей фигуры
-                        if (m_currentFigure == nullptr
-                            || container.at(i).GetFigureType()
-                                   == m_currentFigure.get()->GetFigureType()) {
-                            if (current_type_count == target_index) {
-                                m_ui->lineEdit_current_x->setText(
-                                    QString::number(container.at(i).GetX()));
-                                m_ui->lineEdit_current_y->setText(
-                                    QString::number(container.at(i).GetY()));
-                                m_ui->lineEdit_current_w->setText(
-                                    QString::number(container.at(i).GetW()));
-                                m_ui->lineEdit_current_h->setText(
-                                    QString::number(container.at(i).GetH()));
-                                container.at(i).SetPen(QColor(QString("#e9a000")), 5);
-                                is_found = true;
-                            }
-                            current_type_count++; // Увеличиваем счетчик для этого типа или общего списка
-                        }
-                        container.at(i).Show();
-                    }
-
-                    if (!is_found) {
-                        QMessageBox::warning(this, "Ошибка", "Фигура с данным индексом не найдена.");
-                    }
-                } else {
-                    QMessageBox::warning(this, "Ошибка", "Введите корректный индекс.");
-                }
-            } else {
-                QMessageBox::critical(this,
-                                      "Ошибка",
-                                      "Массив фигур пуст. Добавьте фигуры для поиска.");
-            }
-        },
-        m_figures.value());
-}
-
-void MainWindow::on_pushButton_random_size_clicked()
+void MainWindow::onDeleteFigures()
 {
-    auto [x, y, w, h] = getCorrectFigure();
-    m_ui->lineEdit_dx->setText(QString::number(x));
-    m_ui->lineEdit_dy->setText(QString::number(y));
-    m_ui->lineEdit_nem_ww->setText(QString::number(w));
-    m_ui->lineEdit_nem_wh->setText(
-        dynamic_cast<Circle *>(m_currentFigure.get()) ? QString::number(w) : QString::number(h));
+    if (!m_figures || container().empty()) {
+        QMessageBox::critical(this,
+                              QStringLiteral("Ошибка"),
+                              QStringLiteral("Массив фигур пуст. Добавьте фигуры для удаления."));
+        return;
+    }
+
+    auto& figures = container();
+    const std::size_t oldSize = figures.size();
+    for (std::size_t i = 0; i < figures.size();) {
+        if (matchesType(figures.at(i), m_selectedFigureType)) {
+            figures.Iterate(ActionType::ERASE, i);
+        } else {
+            ++i;
+        }
+    }
+
+    if (oldSize == figures.size()) {
+        QMessageBox::information(this,
+                                 QStringLiteral("Информация"),
+                                 QStringLiteral("Фигуры выбранного типа отсутствуют."));
+    }
 }
 
-void MainWindow::on_pushButton_ok_size_clicked()
+void MainWindow::onToggleVisibility()
 {
-    std::visit(
-        [&](auto &container) {
-            if (m_currentFigure != nullptr or (m_currentFigure == nullptr and !container.empty())) {
-                if (container.empty()) {
-                    QMessageBox::critical(this,
-                                          "Ошибка",
-                                          "Значение поля «Индекс» не может быть пустым.");
-                    return;
-                }
+    if (!m_figures || container().empty()) {
+        QMessageBox::critical(this,
+                              QStringLiteral("Ошибка"),
+                              QStringLiteral("Массив фигур пуст. Добавьте фигуры для обработки."));
+        return;
+    }
 
-                // Проверка заполненности полей размеров
-                bool size_fields_filled = !m_ui->lineEdit_nem_ww->text().isEmpty()
-                                          && !m_ui->lineEdit_nem_wh->text().isEmpty();
-                if (!size_fields_filled
-                    && (!m_ui->lineEdit_nem_ww->text().isEmpty()
-                        || !m_ui->lineEdit_nem_wh->text().isEmpty())) {
-                    QMessageBox::warning(this,
-                                         "Ошибка",
-                                         "Для изменения полей Width и Height необходимо указать "
-                                         "значение каждого из них.");
-                    return;
-                }
-
-                // Проверка заполненности полей смещения dx и dy
-                bool coord_fields_filled = !m_ui->lineEdit_dx->text().isEmpty()
-                                           && !m_ui->lineEdit_dy->text().isEmpty();
-                if (!coord_fields_filled
-                    && (!m_ui->lineEdit_dx->text().isEmpty()
-                        || !m_ui->lineEdit_dy->text().isEmpty())) {
-                    QMessageBox::warning(
-                        this,
-                        "Ошибка",
-                        "Для изменения полей dx и dy необходимо указать значение каждого из них.");
-                    return;
-                }
-
-                // Если поля заполнены, считываем их значения
-                int dx = coord_fields_filled ? m_ui->lineEdit_dx->text().toInt() : 0;
-                int dy = coord_fields_filled ? m_ui->lineEdit_dy->text().toInt() : 0;
-                int nem_ww = size_fields_filled ? m_ui->lineEdit_nem_ww->text().toInt()
-                                                : container.at(0).GetW();
-                int nem_wh = size_fields_filled ? m_ui->lineEdit_nem_wh->text().toInt()
-                                                : container.at(0).GetH();
-
-                // Если сейчас работаем над кругом, кольцом или квадратом, то
-                // приравниваем новую ширину к новой высоте. Таким образом,
-                // нам неважно, что пользователь указал в new h,
-                // так как если это одна из перечисленных трёх фигур,
-                // то nem_wh будет равен nem_ww, так как у таких фигур должны быть равные диаметры/высоты.
-                if (m_currentFigure != nullptr) {
-                    FigureType tmp = m_currentFigure.get()->GetFigureType();
-                    if (tmp == FigureType::Circle || tmp == FigureType::Ring
-                        || tmp == FigureType::Square) {
-                        nem_wh = nem_ww;
-                    }
-                }
-
-                // Проверка корректности значений
-                if (size_fields_filled && !sizeIsCorrect(nem_ww, nem_wh)) {
-                    QMessageBox::warning(this,
-                                         "Ошибка",
-                                         "Некорректный ввод полей с координатами или размерами.");
-                    return;
-                }
-
-                bool has_been_mistakes = false;
-
-                if (!m_ui->checkBox_all_size->isChecked()) {
-                    bool is_found = false;
-                    size_t index = static_cast<size_t>(m_ui->lineEdit_index_size->text().toInt()
-                                                       - 1);
-                    size_t current_type_count = 0; // Счетчик для индекса конкретного типа
-                    size_t general_count = 0;
-
-                    for (size_t i = 0; i < container.size(); ++i) {
-                        container.at(i).SetPen(QColor(QString("#7b6f5d")), 3);
-
-                        // Проверка на совпадение индекса и типа фигуры
-                        if (m_currentFigure == nullptr
-                            || container.at(i).GetFigureType()
-                                   == m_currentFigure.get()->GetFigureType()) {
-                            if (current_type_count == index) {
-                                if (moveIsCorrect(container.at(i).GetX(),
-                                                  container.at(i).GetY(),
-                                                  nem_ww,
-                                                  nem_wh,
-                                                  dx,
-                                                  dy)) {
-                                    if (coord_fields_filled) {
-                                        container.Iterate(ActionType::MOVE, general_count, dx, dy);
-                                    }
-                                    if (size_fields_filled) {
-                                        container.at(i).SetSize(nem_ww, nem_wh);
-                                    }
-                                    m_ui->lineEdit_current_x->setText(
-                                        QString::number(container.at(i).GetX()));
-                                    m_ui->lineEdit_current_y->setText(
-                                        QString::number(container.at(i).GetY()));
-                                    m_ui->lineEdit_current_w->setText(
-                                        QString::number(container.at(i).GetW()));
-                                    m_ui->lineEdit_current_h->setText(
-                                        QString::number(container.at(i).GetH()));
-                                } else {
-                                    has_been_mistakes = true;
-                                }
-                                container.at(i).SetPen(QColor(QString("#e9a000")), 5);
-                                is_found = true;
-                            }
-                            ++current_type_count;
-                        }
-                        container.at(i).Show();
-                        ++general_count;
-                    }
-
-                    if (!is_found) {
-                        QMessageBox::warning(this,
-                                             "Ошибка",
-                                             "Фигура с номером " + QString::number(index + 1)
-                                                 + " не найдена.");
-                    }
-                } else {
-                    for (size_t i = 0; i < container.size(); ++i) {
-                        // Проверка на совпадение типа фигуры
-                        if (m_currentFigure == nullptr
-                            || typeid(container.at(i)) == typeid(*m_currentFigure)) {
-                            // Проверяем, будет ли корректна конкретная фигура m_figures.value().at(i),
-                            // если в ней поменять X, Y, Width или Height. Если хоть один будет =false,
-                            // то в конце программы выйдет уведомление, что над некоторыми фигурами не были выполнены операции из за не пройденных тестов на корректность
-                            bool result1 = moveIsCorrect(container.at(i).GetX(),
-                                                         container.at(i).GetY(),
-                                                         container.at(i).GetW(),
-                                                         container.at(i).GetH(),
-                                                         dx,
-                                                         dy);
-                            bool result2 = moveIsCorrect(container.at(i).GetX(),
-                                                         container.at(i).GetY(),
-                                                         nem_ww,
-                                                         nem_wh,
-                                                         dx,
-                                                         dy);
-
-                            if (coord_fields_filled and result1) {
-                                container.Iterate(ActionType::MOVE, i, dx, dy);
-                            }
-                            if (size_fields_filled and result2) {
-                                container.at(i).SetSize(nem_ww, nem_wh);
-                            }
-                            if (!result1 || !result2) {
-                                continue;
-                            }
-                        }
-                    }
-                }
-
-                if (has_been_mistakes) {
-                    QMessageBox::warning(
-                        this,
-                        "Ошибка",
-                        "Некоторые фигуры с некорректными координатами не были отображены.");
-                }
-            } else {
-                QMessageBox::critical(this,
-                                      "Ошибка",
-                                      "Невозможно выполнить создание. Выберите тип фигуры.");
-            }
-        },
-        m_figures.value());
+    forEachMatchingFigure(container(), m_selectedFigureType, [this](std::size_t index, Figure&) {
+        container().Iterate(ActionType::TOGGLE_VISIBLE, index);
+    });
 }
 
-void MainWindow::onCheckBoxAllSizeStateChanged(int arg1)
+void MainWindow::onSearchFigureSize()
 {
-    std::visit(
-        [&](auto &container) {
-            bool is_found = false;
-            switch (arg1) {
-            case Qt::Checked:
-                for (size_t i = 0; i < container.size(); ++i) {
-                    auto figure = container.Get(i);
+    if (!m_figures || container().empty()) {
+        QMessageBox::critical(this,
+                              QStringLiteral("Ошибка"),
+                              QStringLiteral("Массив фигур пуст. Добавьте фигуры для поиска."));
+        return;
+    }
 
-                    // Если m_currentFigure равен nullptr, выделяем все фигуры
-                    if (m_currentFigure == nullptr) {
-                        figure->SetPen(QColor(QString("#e9a000")), 5);
-                        is_found = true;
-                    }
-                    // Иначе выделяем только те фигуры, которые соответствуют типу m_currentFigure
-                    else if (typeid(*figure) == typeid(*m_currentFigure)) {
-                        figure->SetPen(QColor(QString("#e9a000")), 5);
-                        is_found = true;
-                    }
+    resetFigurePens();
+    int index = 0;
+    if (!readInteger(m_ui->lineEditIndexSize, index) || index <= 0) {
+        QMessageBox::warning(this, QStringLiteral("Ошибка"), QStringLiteral("Введите корректный индекс."));
+        return;
+    }
 
-                    figure->Show();
-                }
-                // Если выбран чек-бокс «Все», значит запрещаем осуществлять ввод индекса конкретной фигуры
-                // до тех пор, пока чек-бокс не перейдёт в состояние Qt::Unchecked
-                m_ui->lineEdit_index_size->setReadOnly(true);
-                clearLineEdit();
+    const auto found = findFigureIndex(index);
+    if (!found) {
+        QMessageBox::warning(this,
+                             QStringLiteral("Ошибка"),
+                             QStringLiteral("Фигура с данным индексом не найдена."));
+        return;
+    }
 
-                if (!is_found) {
-                    QMessageBox::warning(this,
-                                         "Фигуры не выделены",
-                                         "Проверьте схождение выбранного типа фигуры с тем типом, "
-                                         "что в данный момент находится на холсте.");
-                    m_ui->checkBox_all_size->setCheckState(Qt::Unchecked);
-                }
-                break;
-
-            case Qt::Unchecked:
-                // Сбрасываем стиль для всех фигур
-                for (size_t i = 0; i < container.size(); ++i) {
-                    container.at(i).SetPen(QColor(QString("#7b6f5d")), 3);
-                    container.at(i).Show();
-                }
-                // Снова разрешаем ввод в индекс фигуры для поиска, так как работа идёт не над всеми фигурами в массиве,
-                // а над конкретной
-                m_ui->lineEdit_index_size->setReadOnly(false);
-                break;
-            }
-        },
-        m_figures.value());
+    Figure& figure = container().at(*found);
+    setFigureSelected(figure, true);
+    showFigureInfo(figure);
 }
 
-void MainWindow::on_pushButton_searcm_hfor_rotate_clicked()
+std::optional<std::size_t> MainWindow::findFigureIndex(int oneBasedIndex)
 {
-    std::visit(
-        [&](auto &container) {
-            if (!container.empty()) {
-                QString index_string = m_ui->lineEdit_rotate->text();
-                if (!index_string.isEmpty()) {
-                    bool is_found = false;
-                    size_t target_index = static_cast<size_t>(index_string.toInt() - 1);
-                    size_t current_type_count = 0; // Счетчик для индекса конкретного типа
+    if (oneBasedIndex <= 0) {
+        return std::nullopt;
+    }
 
-                    // Если m_currentFigure не установлен, просто выберем из всех фигур
-                    for (size_t i = 0; i < container.size(); ++i) {
-                        container.at(i).SetPen(QColor(QString("#7b6f5d")), 3);
-
-                        // Проверяем, если m_currentFigure установлен, фильтруем по типу текущей фигуры
-                        if (m_currentFigure == nullptr
-                            || container.at(i).GetFigureType()
-                                   == m_currentFigure.get()->GetFigureType()) {
-                            if (current_type_count == target_index) {
-                                container.at(i).SetPen(QColor(QString("#e9a000")), 5);
-                                is_found = true;
-                            }
-                            current_type_count++; // Увеличиваем счетчик для этого типа или общего списка
-                        }
-                        container.Iterate(ActionType::SHOW);
-                    }
-
-                    if (!is_found) {
-                        QMessageBox::warning(this, "Ошибка", "Фигура с данным индексом не найдена.");
-                    }
-                } else {
-                    QMessageBox::warning(this, "Ошибка", "Введите корректный индекс.");
-                }
-            } else {
-                QMessageBox::critical(this,
-                                      "Ошибка",
-                                      "Массив фигур пуст. Добавьте фигуры для поиска.");
-            }
-        },
-        m_figures.value());
+    const std::size_t requested = static_cast<std::size_t>(oneBasedIndex - 1);
+    std::size_t current = 0;
+    std::optional<std::size_t> result;
+    forEachMatchingFigure(container(), m_selectedFigureType, [&](std::size_t index, Figure&) {
+        if (!result && current == requested) {
+            result = index;
+        }
+        ++current;
+    });
+    return result;
 }
 
-void MainWindow::onCheckBoxAllRotateStateChanged(int arg1)
+void MainWindow::onRandomSize()
 {
-    std::visit(
-        [&](auto &container) {
-            bool is_found = false;
-            switch (arg1) {
-            case Qt::Checked:
-                for (size_t i = 0; i < container.size(); ++i) {
-                    auto figure = container.Get(i);
+    const auto& types = FigureFactory::availableTypes();
+    const FigureType type = m_selectedFigureType.value_or(
+        types.at(static_cast<std::size_t>(randomInt(0, static_cast<int>(types.size() - 1)))));
+    const auto geometry = randomFigureGeometry(type);
 
-                    // Если m_currentFigure равен nullptr, выделяем все фигуры
-                    if (m_currentFigure == nullptr) {
-                        figure->SetPen(QColor(QString("#e9a000")), 5);
-                        is_found = true;
-                    }
-                    // Иначе выделяем только те фигуры, которые соответствуют типу m_currentFigure
-                    else if (typeid(*figure) == typeid(*m_currentFigure)) {
-                        figure->SetPen(QColor(QString("#e9a000")), 5);
-                        is_found = true;
-                    }
-                    figure->Show();
-                }
-                // Если выбран чек-бокс «Все», значит запрещаем осуществлять ввод индекса конкретной фигуры
-                // до тех пор, пока чек-бокс не перейдёт в состояние Qt::Unchecked
-                m_ui->lineEdit_rotate->setReadOnly(true);
-                clearLineEdit();
-
-                if (!is_found) {
-                    QMessageBox::warning(this,
-                                         "Фигуры не выделены",
-                                         "Проверьте схождение выбранного типа фигуры с тем типом, "
-                                         "что в данный момент находится на холсте.");
-                    m_ui->checkBox_all_size->setCheckState(Qt::Unchecked);
-                }
-                break;
-
-            case Qt::Unchecked:
-                // Сбрасываем стиль для всех фигур
-                for (size_t i = 0; i < container.size(); ++i) {
-                    container.at(i).SetPen(QColor(QString("#7b6f5d")), 3);
-                    container.at(i).Show();
-                }
-                // Снова разрешаем ввод в индекс фигуры для поиска, так как работа идёт не над всеми фигурами в массиве,
-                // а над конкретной
-                m_ui->lineEdit_rotate->setReadOnly(false);
-                break;
-            }
-        },
-        m_figures.value());
+    m_ui->lineEditNewW->setText(QString::number(std::get<2>(geometry)));
+    m_ui->lineEditNewH->setText(QString::number(std::get<3>(geometry)));
+    m_ui->lineEditDx->setText(QString::number(randomInt(-kRandomOffset, kRandomOffset)));
+    m_ui->lineEditDy->setText(QString::number(randomInt(-kRandomOffset, kRandomOffset)));
 }
 
-void MainWindow::onRotateFigure()
+void MainWindow::onApplySize()
 {
-    std::visit(
-        [&](auto &container) {
-            if (container.empty()) {
-                QMessageBox::critical(this,
-                                      "Ошибка",
-                                      "Массив фигур пуст. Добавьте фигуры для поворота.");
-                return;
-            }
+    if (!m_figures || container().empty()) {
+        QMessageBox::critical(this,
+                              QStringLiteral("Ошибка"),
+                              QStringLiteral("Массив фигур пуст. Добавьте фигуры для изменения."));
+        return;
+    }
 
-            // Если выбран чек-бокс "Все фигуры"
-            if (m_ui->checkBox_all_rotate->isChecked()) {
-                for (size_t i = 0; i < container.size(); ++i) {
-                    // Проверяем, совпадает ли тип фигуры с текущим выбранным типом (если m_currentFigure не nullptr)
-                    if (m_currentFigure == nullptr
-                        || container.at(i).GetFigureType() == m_currentFigure->GetFigureType()) {
-                        container.at(i).Rotate(-90);
-                    }
-                }
-            }
-            // Если выбран конкретный индекс
-            else if (!m_ui->lineEdit_rotate->text().isEmpty()) {
-                size_t target_index = static_cast<size_t>(m_ui->lineEdit_rotate->text().toInt() - 1);
-                size_t current_type_count = 0; // Счетчик для индекса конкретного типа
+    const bool newWEmpty = m_ui->lineEditNewW->text().isEmpty();
+    const bool newHEmpty = m_ui->lineEditNewH->text().isEmpty();
+    const bool dxEmpty = m_ui->lineEditDx->text().isEmpty();
+    const bool dyEmpty = m_ui->lineEditDy->text().isEmpty();
 
-                for (size_t i = 0; i < container.size(); ++i) {
-                    // Проверяем, совпадает ли тип фигуры с текущим выбранным типом (если m_currentFigure не nullptr)
-                    if (m_currentFigure == nullptr
-                        || container.at(i).GetFigureType() == m_currentFigure->GetFigureType()) {
-                        if (current_type_count == target_index) {
-                            container.at(i).Rotate(-90);
-                            break;
-                        }
-                        current_type_count++;
-                    }
-                }
-            }
-        },
-        m_figures.value());
+    if (newWEmpty != newHEmpty || dxEmpty != dyEmpty) {
+        QMessageBox::warning(this,
+                             QStringLiteral("Ошибка"),
+                             QStringLiteral("Заполняйте размеры и смещение парами полей."));
+        return;
+    }
+    if (newWEmpty && dxEmpty) {
+        QMessageBox::warning(this,
+                             QStringLiteral("Ошибка"),
+                             QStringLiteral("Укажите новые размеры или смещение."));
+        return;
+    }
+
+    int newW = 0;
+    int newH = 0;
+    int dx = 0;
+    int dy = 0;
+    if (!newWEmpty
+        && (!readInteger(m_ui->lineEditNewW, newW)
+            || !readInteger(m_ui->lineEditNewH, newH)
+            || !sizeIsValid(newW, newH))) {
+        QMessageBox::warning(this,
+                             QStringLiteral("Ошибка"),
+                             QStringLiteral("Некорректные размеры фигуры."));
+        return;
+    }
+    if (!dxEmpty && (!readInteger(m_ui->lineEditDx, dx) || !readInteger(m_ui->lineEditDy, dy))) {
+        QMessageBox::warning(this, QStringLiteral("Ошибка"), QStringLiteral("Некорректное смещение."));
+        return;
+    }
+
+    std::vector<std::size_t> targets;
+    if (m_ui->checkBoxAllSize->isChecked()) {
+        forEachMatchingFigure(container(), m_selectedFigureType, [&](std::size_t index, Figure&) {
+            targets.push_back(index);
+        });
+    } else {
+        int index = 0;
+        if (!readInteger(m_ui->lineEditIndexSize, index) || index <= 0) {
+            QMessageBox::warning(this,
+                                 QStringLiteral("Ошибка"),
+                                 QStringLiteral("Введите корректный индекс или выберите «Все»."));
+            return;
+        }
+        const auto found = findFigureIndex(index);
+        if (!found) {
+            QMessageBox::warning(this,
+                                 QStringLiteral("Ошибка"),
+                                 QStringLiteral("Фигура с данным индексом не найдена."));
+            return;
+        }
+        targets.push_back(*found);
+    }
+
+    if (targets.empty()) {
+        QMessageBox::warning(this,
+                             QStringLiteral("Ошибка"),
+                             QStringLiteral("Фигуры выбранного типа отсутствуют."));
+        return;
+    }
+
+    resetFigurePens();
+    auto& figures = container();
+    bool hasInvalidFigure = false;
+    for (std::size_t index : targets) {
+        Figure& figure = figures.at(index);
+        int targetW = newWEmpty ? figure.GetW() : newW;
+        int targetH = newHEmpty ? figure.GetH() : newH;
+        if (!newWEmpty && requiresEqualSides(figure.GetFigureType())) {
+            targetH = targetW;
+        }
+
+        if (!moveIsValid(figure.GetX(), figure.GetY(), targetW, targetH, dx, dy)) {
+            hasInvalidFigure = true;
+            continue;
+        }
+
+        if (!dxEmpty) {
+            figures.Iterate(ActionType::MOVE, index, dx, dy);
+        }
+        if (!newWEmpty) {
+            figure.SetSize(targetW, targetH);
+            figure.Show();
+        }
+        setFigureSelected(figure, true);
+        showFigureInfo(figure);
+    }
+
+    if (hasInvalidFigure) {
+        QMessageBox::warning(this,
+                             QStringLiteral("Ошибка"),
+                             QStringLiteral("Некоторые фигуры не помещаются на холсте."));
+    }
 }
 
-// void MainWindow::on_pushButton_rotate_right_clicked()
-// {
-//     std::visit(
-//         [&](auto &container) {
-//             if (container.empty()) {
-//                 QMessageBox::critical(this,
-//                                       "Ошибка",
-//                                       "Массив фигур пуст. Добавьте фигуры для поворота.");
-//                 return;
-//             }
+void MainWindow::onAllSizeChanged(int state)
+{
+    if (!m_figures) {
+        return;
+    }
 
-//             // Если выбран чек-бокс "Все фигуры"
-//             if (m_ui->checkBox_all_rotate->isChecked()) {
-//                 for (size_t i = 0; i < container.size(); ++i) {
-//                     // Проверяем, совпадает ли тип фигуры с текущим выбранным типом (если m_currentFigure не nullptr)
-//                     if (m_currentFigure == nullptr
-//                         || container.at(i).GetFigureType() == m_currentFigure->GetFigureType()) {
-//                         container.at(i).Rotate(90);
-//                     }
-//                 }
-//             }
-//             // Если выбран конкретный индекс
-//             else if (!m_ui->lineEdit_rotate->text().isEmpty()) {
-//                 size_t target_index = static_cast<size_t>(m_ui->lineEdit_rotate->text().toInt() - 1);
-//                 size_t current_type_count = 0; // Счетчик для индекса конкретного типа
+    const bool selectAll = state == Qt::Checked;
+    m_ui->lineEditIndexSize->setReadOnly(selectAll);
 
-//                 for (size_t i = 0; i < container.size(); ++i) {
-//                     // Проверяем, совпадает ли тип фигуры с текущим выбранным типом (если m_currentFigure не nullptr)
-//                     if (m_currentFigure == nullptr
-//                         || container.at(i).GetFigureType() == m_currentFigure->GetFigureType()) {
-//                         if (current_type_count == target_index) {
-//                             container.at(i).Rotate(90);
-//                             break;
-//                         }
-//                         current_type_count++;
-//                     }
-//                 }
-//             }
-//         },
-//         m_figures.value());
-// }
+    if (!selectAll) {
+        resetFigurePens();
+        clearCurrentFigureInfo();
+        return;
+    }
 
-int GetRandomNumber(const int min, const int max) {
-    static std::mt19937 engine{ std::random_device{}() };
-    std::uniform_int_distribution<int> distribution(min, max);
-    return distribution(engine);
+    m_ui->lineEditIndexSize->clear();
+    bool found = false;
+    forEachMatchingFigure(container(), m_selectedFigureType, [&](std::size_t, Figure& figure) {
+        setFigureSelected(figure, true);
+        found = true;
+    });
+
+    if (!found) {
+        QMessageBox::warning(this,
+                             QStringLiteral("Фигуры не выделены"),
+                             QStringLiteral("Фигуры выбранного типа отсутствуют на холсте."));
+        const QSignalBlocker blocker(m_ui->checkBoxAllSize);
+        m_ui->checkBoxAllSize->setChecked(false);
+        m_ui->lineEditIndexSize->setReadOnly(false);
+    }
+}
+
+void MainWindow::onSearchFigureForRotate()
+{
+    if (!m_figures || container().empty()) {
+        QMessageBox::critical(this,
+                              QStringLiteral("Ошибка"),
+                              QStringLiteral("Массив фигур пуст. Добавьте фигуры для поиска."));
+        return;
+    }
+
+    resetFigurePens();
+    int index = 0;
+    if (!readInteger(m_ui->lineEditRotate, index) || index <= 0) {
+        QMessageBox::warning(this, QStringLiteral("Ошибка"), QStringLiteral("Введите корректный индекс."));
+        return;
+    }
+
+    const auto found = findFigureIndex(index);
+    if (!found) {
+        QMessageBox::warning(this,
+                             QStringLiteral("Ошибка"),
+                             QStringLiteral("Фигура с данным индексом не найдена."));
+        return;
+    }
+
+    Figure& figure = container().at(*found);
+    setFigureSelected(figure, true);
+    showFigureInfo(figure);
+}
+
+void MainWindow::onAllRotateChanged(int state)
+{
+    if (!m_figures) {
+        return;
+    }
+
+    const bool selectAll = state == Qt::Checked;
+    m_ui->lineEditRotate->setReadOnly(selectAll);
+
+    if (!selectAll) {
+        resetFigurePens();
+        return;
+    }
+
+    m_ui->lineEditRotate->clear();
+    bool found = false;
+    forEachMatchingFigure(container(), m_selectedFigureType, [&](std::size_t, Figure& figure) {
+        setFigureSelected(figure, true);
+        found = true;
+    });
+
+    if (!found) {
+        QMessageBox::warning(this,
+                             QStringLiteral("Фигуры не выделены"),
+                             QStringLiteral("Фигуры выбранного типа отсутствуют на холсте."));
+        const QSignalBlocker blocker(m_ui->checkBoxAllRotate);
+        m_ui->checkBoxAllRotate->setChecked(false);
+        m_ui->lineEditRotate->setReadOnly(false);
+    }
+}
+
+void MainWindow::rotateSelectedFigures(int degrees)
+{
+    if (!m_figures || container().empty()) {
+        QMessageBox::critical(this,
+                              QStringLiteral("Ошибка"),
+                              QStringLiteral("Массив фигур пуст. Добавьте фигуры для поворота."));
+        return;
+    }
+
+    if (m_ui->checkBoxAllRotate->isChecked()) {
+        forEachMatchingFigure(container(), m_selectedFigureType, [&](std::size_t, Figure& figure) {
+            figure.Rotate(degrees);
+            figure.Show();
+        });
+        return;
+    }
+
+    int index = 0;
+    if (!readInteger(m_ui->lineEditRotate, index) || index <= 0) {
+        QMessageBox::warning(this,
+                             QStringLiteral("Ошибка"),
+                             QStringLiteral("Введите корректный индекс или выберите «Все»."));
+        return;
+    }
+
+    const auto found = findFigureIndex(index);
+    if (!found) {
+        QMessageBox::warning(this,
+                             QStringLiteral("Ошибка"),
+                             QStringLiteral("Фигура с данным индексом не найдена."));
+        return;
+    }
+
+    Figure& figure = container().at(*found);
+    figure.Rotate(degrees);
+    figure.Show();
+}
+
+void MainWindow::onRotateLeft()
+{
+    rotateSelectedFigures(-kRotationStep);
+}
+
+void MainWindow::onRotateRight()
+{
+    rotateSelectedFigures(kRotationStep);
+}
+
+bool MainWindow::figureFits(int x, int y, int w, int h) const
+{
+    const QRectF bounds = QRectF(x, y, w, h).normalized();
+    return m_scene.sceneRect().contains(bounds);
+}
+
+bool MainWindow::sizeIsValid(int w, int h) const
+{
+    return w > 0 && h > 0 && w <= m_scene.sceneRect().width() && h <= m_scene.sceneRect().height();
+}
+
+bool MainWindow::moveIsValid(int x, int y, int w, int h, int dx, int dy) const
+{
+    const QRectF moved = QRectF(x, y, w, h).translated(dx, dy).normalized();
+    return m_scene.sceneRect().contains(moved);
+}
+
+std::tuple<int, int, int, int> MainWindow::randomFigureGeometry(FigureType type) const
+{
+    if (type == FigureType::NotDefined || type == FigureType::AllFigures) {
+        const auto& types = FigureFactory::availableTypes();
+        type = types.at(static_cast<std::size_t>(randomInt(0, static_cast<int>(types.size() - 1))));
+    }
+
+    const int maxWidth = static_cast<int>(m_scene.sceneRect().width());
+    const int maxHeight = static_cast<int>(m_scene.sceneRect().height());
+    int w = kMinFigureSize;
+    int h = kMinFigureSize;
+
+    if (requiresEqualSides(type)) {
+        const int maxSide = std::max(kMinFigureSize, std::min(maxWidth, maxHeight) / 2);
+        w = h = randomInt(kMinFigureSize, maxSide);
+    } else if (type == FigureType::House) {
+        const int maxBase = std::max(kMinFigureSize, std::min(maxWidth, (maxHeight * 2) / 3));
+        w = randomInt(kMinFigureSize, maxBase);
+        h = w + w / 2;
+    } else {
+        w = randomInt(kMinFigureSize, std::max(kMinFigureSize, maxWidth / 3));
+        h = randomInt(kMinFigureSize, std::max(kMinFigureSize, maxHeight / 3));
+    }
+
+    w = std::min(w, maxWidth);
+    h = std::min(h, maxHeight);
+    const int maxX = std::max(0, maxWidth - w);
+    const int maxY = std::max(0, maxHeight - h);
+    return {randomInt(0, maxX), randomInt(0, maxY), w, h};
+}
+
+void MainWindow::keyPressEvent(QKeyEvent* event)
+{
+    int dx = 0;
+    int dy = 0;
+    switch (event->key()) {
+    case Qt::Key_Left:
+    case Qt::Key_A:
+        dx = -kMoveStep;
+        break;
+    case Qt::Key_Right:
+    case Qt::Key_D:
+        dx = kMoveStep;
+        break;
+    case Qt::Key_Up:
+    case Qt::Key_W:
+        dy = -kMoveStep;
+        break;
+    case Qt::Key_Down:
+    case Qt::Key_S:
+        dy = kMoveStep;
+        break;
+    default:
+        QMainWindow::keyPressEvent(event);
+        return;
+    }
+
+    if (!m_figures) {
+        QMainWindow::keyPressEvent(event);
+        return;
+    }
+
+    auto& figures = container();
+    for (std::size_t i = 0; i < figures.size(); ++i) {
+        Figure& figure = figures.at(i);
+        if (matchesType(figure, m_selectedFigureType)
+            && moveIsValid(figure.GetX(), figure.GetY(), figure.GetW(), figure.GetH(), dx, dy)) {
+            figures.Iterate(ActionType::MOVE, i, dx, dy);
+        }
+    }
+    event->accept();
+}
+
+void MainWindow::resizeEvent(QResizeEvent* event)
+{
+    QMainWindow::resizeEvent(event);
+    if (m_ui && m_ui->graphicsView && m_ui->graphicsView->scene()) {
+        m_ui->graphicsView->fitInView(m_scene.sceneRect(), Qt::KeepAspectRatio);
+    }
 }

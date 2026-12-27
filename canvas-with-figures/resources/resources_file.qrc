@@ -1,13 +1,27 @@
 <RCC>
     <qresource prefix="/">
-        <file>icons/Box.png</file>
-        <file>icons/Check.svg</file>
-        <file>icons/Corner up-left.svg</file>
-        <file>icons/Corner up-right.svg</file>
-        <file>icons/Eye off.svg</file>
-        <file>icons/Eye.svg</file>
-        <file>icons/Refresh ccw.svg</file>
-        <file>icons/Search.svg</file>
-        <file>icons/Trash.svg</file>
+        <file>icons/app-icon.svg</file>
+        <file>icons/create.svg</file>
+        <file>icons/random.svg</file>
+        <file>icons/delete.svg</file>
+        <file>icons/visibility.svg</file>
+        <file>icons/search.svg</file>
+        <file>icons/apply.svg</file>
+        <file>icons/check-white.svg</file>
+        <file>icons/rotate-left.svg</file>
+        <file>icons/rotate-right.svg</file>
+
+        <file>qss/QMainWindow.qss</file>
+        <file>qss/QWidget.qss</file>
+        <file>qss/widgets/QGroupBox.qss</file>
+        <file>qss/widgets/QLabel.qss</file>
+        <file>qss/widgets/QLineEdit.qss</file>
+        <file>qss/widgets/QCheckBox.qss</file>
+        <file>qss/widgets/QPushButton.qss</file>
+        <file>qss/widgets/QTreeView.qss</file>
+        <file>qss/widgets/QGraphicsView.qss</file>
+        <file>qss/widgets/QSplitter.qss</file>
+        <file>qss/widgets/QScrollBar.qss</file>
+        <file>qss/widgets/QStatusBar.qss</file>
     </qresource>
 </RCC>

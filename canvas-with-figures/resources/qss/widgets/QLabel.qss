@@ -1,0 +1,19 @@
+QLabel {
+    background-color: transparent;
+    color: #475569;
+    font-weight: 500;
+}
+
+QLabel#countLabel,
+QLabel#coordinatesLabel,
+QLabel#sizeLabel,
+QLabel#sizeIndexLabel,
+QLabel#rotateIndexLabel {
+    color: #334155;
+}
+
+QLabel#currentSizeLabel,
+QLabel#newSizeLabel {
+    color: #64748b;
+    font-size: 9pt;
+}

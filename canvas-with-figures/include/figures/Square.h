@@ -1,20 +1,20 @@
-#ifndef SquareH
-#define SquareH
-#pragma once
+#ifndef SQUARE_H
+#define SQUARE_H
 
 #include "Quadrilateral.h"
 
-class Square : public Quadrilateral {
+class Square final : public Quadrilateral
+{
 public:
-    Square();
-    Square(QGraphicsScene* scene, int x, int y, int width, const QPen& pen = QPen(QColor(123, 111, 93), 3));
-    ~Square();
-    void SetSize(const int w, const int h) override;
-    void Show() override;
-    void RemoveFromScene() override;
+    Square() = default;
+    Square(QGraphicsScene* scene,
+           int x,
+           int y,
+           int width,
+           const QPen& pen = FigureStyle::normalPen());
+    ~Square() override = default;
 
-    void SetVisible(bool visible) override;
-    bool GetVisible() const override;
+    void SetSize(int w, int h) override;
 };
 
-#endif // SquareH
+#endif // SQUARE_H

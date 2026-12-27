@@ -1,41 +1,38 @@
-#pragma once
-
-#ifndef RingH
-#define RingH
-
-#include <QGraphicsScene>
-#include <QGraphicsPathItem>
-#include <QMessageBox>
+#ifndef RING_H
+#define RING_H
 
 #include "Circle.h"
 
-class Ring : public Circle {
-private:
-    Circle outer_Circle;  // Внешний круг
-    Circle inner_Circle;  // Внутренний круг
-
+class Ring final : public Figure
+{
 public:
-    Ring();
-    Ring(QGraphicsScene* scene, int x, int y, int outer_radius_1, int inner_radius_1, const QPen& pen = QPen(QColor(123, 111, 93), 3));
-    ~Ring();
+    Ring() = default;
+    Ring(QGraphicsScene* scene,
+         int x,
+         int y,
+         int outerRadius,
+         int innerRadius,
+         const QPen& pen = FigureStyle::normalPen());
 
-    void SetCoords(const int x, const int y) override;
-    void SetSize(int outer_radius, int inner_radius) override;
-    void UpdatePoints(const int dx, const int dy) override;
-    int GetX() const override;
-    int GetY() const override;
-    int GetW() const override;
-    int GetH() const override;
-
+    void SetCoords(int x, int y) override;
+    void SetSize(int w, int h) override;
+    void UpdatePoints(int dx, int dy) override;
     void Show() override;
-
-    void SetPen(const QPen& pen, const int m_penwidth) override;
-
-    void SetVisible(bool visible) override;
-    bool GetVisible() const override;
-
     void RemoveFromScene() override;
+    void SetPen(const QPen& pen, int penWidth) override;
+    void SetVisible(bool visible) override;
 
+    [[nodiscard]] int GetX() const override;
+    [[nodiscard]] int GetY() const override;
+    [[nodiscard]] int GetW() const override;
+    [[nodiscard]] int GetH() const override;
+    [[nodiscard]] bool GetVisible() const override;
+
+private:
+    void UpdateInnerPosition();
+
+    Circle m_outerCircle;
+    Circle m_innerCircle;
 };
 
-#endif // RingH
+#endif // RING_H

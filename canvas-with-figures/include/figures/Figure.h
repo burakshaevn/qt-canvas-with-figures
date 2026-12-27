@@ -1,11 +1,12 @@
 #ifndef FIGURE_H
 #define FIGURE_H
 
+#include "FigureStyle.h"
 #include "Point.h"
 
-#include <QGraphicsGridLayout>
+#include <QGraphicsItem>
+#include <QGraphicsScene>
 #include <QPen>
-#include <QMessageBox>
 
 enum class FigureType {
     NotDefined,
@@ -26,70 +27,76 @@ enum class ActionType {
     MOVE,
     SHOW,
     HIDE,
+    TOGGLE_VISIBLE,
     ERASE,
     CLEAR
 };
 
-class Figure {
+class Figure
+{
 public:
     Figure();
-    Figure(QGraphicsScene *scene,
+    Figure(QGraphicsScene* scene,
            Point position,
            int w,
            int h,
-           const QPen &pen = QPen(QColor(123, 111, 93), 3),
-           const int m_penwidth = 3,
-           const FigureType &figure_type = FigureType::NotDefined);
+           const QPen& pen = FigureStyle::normalPen(),
+           int penWidth = FigureStyle::kPenWidth,
+           FigureType figureType = FigureType::NotDefined);
+    virtual ~Figure();
 
-    ~Figure();
+    Figure(const Figure&) = delete;
+    Figure& operator=(const Figure&) = delete;
+    Figure(Figure&&) = delete;
+    Figure& operator=(Figure&&) = delete;
 
-    void MoveTo(const int dx, const int dy);
+    void MoveTo(int dx, int dy);
 
-    // Чисто виртуальные методы, которые обязан реализовать каждый наследник Figure
-    // Чисто виртуальные методы это которые имеют вид virtual ... =0
     virtual void RemoveFromScene() = 0;
+    virtual void UpdatePoints(int dx, int dy);
+    virtual void Show() = 0;
+    virtual void Rotate(int degrees);
 
-    // Обычные виртуальные методы, которые имеют свою реализацию, но
-    // классы наследники могут её как переопределять, так и оставить такой, какой она написана в базовом классе.
-    // Если класс наследник не переопределил реализацию обычной функции virtual (которая без =0),
-    // то он будет использовать определение метода из базового класса
-    virtual void UpdatePoints(const int dx, const int dy);
-    virtual void Show();
-    virtual void Rotate(const int degrees);
+    virtual void SetCoords(int x, int y);
+    [[nodiscard]] virtual int GetX() const;
+    [[nodiscard]] virtual int GetY() const;
 
-    virtual void SetCoords(const int x, const int y);
-    virtual int GetX() const;
-    virtual int GetY() const;
+    virtual void SetSize(int w, int h);
+    [[nodiscard]] virtual int GetW() const;
+    [[nodiscard]] virtual int GetH() const;
 
-    virtual void SetSize(const int w, const int h);
-    virtual int GetW() const;
-    virtual int GetH() const;
-
-    // Pen отвечает за цвет и толщину обводки фигуры.
-    // Эти методы мы позволяем переопределить потому что, например, House состоит из нескольких фигур: линия и квдарат,
-    // или, например, Circle состоит из двух окружностей разных размеров.
-    // Поэтому, чтобы задать им нужную обводку, нужно обработать каждую фигуру,
-    // которая входит в композицию. Поэтому сделать «общую» реализацию здесь нельзя,
-    // нужно каждому классу свою реализацию этих методов
-    virtual void SetPen(const QPen &pen, const int m_penwidth);
-    virtual QPen GetPen() const;
+    virtual void SetPen(const QPen& pen, int penWidth);
+    [[nodiscard]] virtual QPen GetPen() const;
 
     virtual void SetVisible(bool visible);
-    virtual bool GetVisible() const;
+    [[nodiscard]] virtual bool GetVisible() const;
 
-    void SetFigureType(const FigureType& figure_type);
-    FigureType GetFigureType() const;
+    void SetFigureType(FigureType figureType);
+    [[nodiscard]] FigureType GetFigureType() const;
 
 protected:
-    Point m_position;
-    int m_w;
-    int m_h;
-    bool m_isVisible;
-    QPen m_pen;
-    FigureType m_figureType;
+    void RotateItem(QGraphicsItem* item, int degrees);
 
-    // Указатель на сцену, где будет расположена фигура
-    QGraphicsScene *m_scene;
+    template<typename T>
+    static void DeleteItem(T*& item)
+    {
+        if (!item) {
+            return;
+        }
+        if (item->scene()) {
+            item->scene()->removeItem(item);
+        }
+        delete item;
+        item = nullptr;
+    }
+
+    QGraphicsScene* m_scene = nullptr;
+    Point m_position;
+    int m_w = 0;
+    int m_h = 0;
+    bool m_isVisible = true;
+    QPen m_pen = FigureStyle::normalPen();
+    FigureType m_figureType = FigureType::NotDefined;
 };
 
 #endif // FIGURE_H

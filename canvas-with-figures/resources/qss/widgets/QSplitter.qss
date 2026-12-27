@@ -1,0 +1,8 @@
+QSplitter::handle {
+    background-color: #e2e8f0;
+    width: 1px;
+}
+
+QSplitter::handle:hover {
+    background-color: #6366f1;
+}

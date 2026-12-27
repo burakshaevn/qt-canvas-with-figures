@@ -1,43 +1,58 @@
-#ifndef DYNAMICLIST_H
-#define DYNAMICLIST_H
+#ifndef DYNAMIC_LIST_H
+#define DYNAMIC_LIST_H
 
-#include "figures/Figure.h"
+#include "FigureContainer.h"
 
+#include <cstddef>
 #include <memory>
-#include <functional>
+#include <utility>
 
-// Узел списка
-struct Node {
-    std::unique_ptr<Figure> figure;
-    std::unique_ptr<Node> next;
-
-    Node(std::unique_ptr<Figure> fig)
-        : figure(std::move(fig))
-        , next(nullptr)
-    {}
-};
-
-// Динамический линейный список
-class DynamicList {
+class DynamicList final : public FigureContainer
+{
 public:
-    DynamicList();
-    void pusm_hback(std::unique_ptr<Figure> figure);
-    void erase(size_t index);
-    Figure* Get(size_t index) const;
-    void Iterate(const ActionType action, const size_t index, const int dx = 0, const int dy = 0);
-    void Iterate(const ActionType action, const int dx = 0, const int dy = 0);
-    size_t size() const;
-    bool empty() const;
-    Figure& at(size_t index);
-    const Figure& at(size_t index) const;
-    ~DynamicList();
+    DynamicList() = default;
+    ~DynamicList() override;
+
+    DynamicList(const DynamicList&) = delete;
+    DynamicList& operator=(const DynamicList&) = delete;
+    DynamicList(DynamicList&& other) noexcept;
+    DynamicList& operator=(DynamicList&& other) noexcept;
+
+    void push_back(std::unique_ptr<Figure> figure) override;
+    void erase(std::size_t index) override;
+
+    Figure* Get(std::size_t index) override;
+    const Figure* Get(std::size_t index) const override;
+
+    using FigureContainer::Iterate;
+
+    void Iterate(ActionType action, std::size_t index, int dx = 0, int dy = 0) override;
+    void IterateAll(ActionType action, int dx = 0, int dy = 0) override;
+
+    [[nodiscard]] std::size_t size() const override;
+    [[nodiscard]] bool empty() const override;
+
+    Figure& at(std::size_t index) override;
+    const Figure& at(std::size_t index) const override;
 
 private:
-    std::unique_ptr<Node> head = nullptr; // Указатель на начало списка
-    Node* tail = nullptr;                // Указатель на конец списка
-    size_t size_ = 0;                    // Количество элементов в списке
+    struct Node {
+        explicit Node(std::unique_ptr<Figure> figure)
+            : figure(std::move(figure))
+        {
+        }
 
-    Node* GetNode(size_t index) const;
+        std::unique_ptr<Figure> figure;
+        std::unique_ptr<Node> next;
+    };
+
+    std::unique_ptr<Node> head_ = nullptr;
+    Node* tail_ = nullptr;
+    std::size_t size_ = 0;
+
+    Node* GetNode(std::size_t index);
+    const Node* GetNode(std::size_t index) const;
+    void clearNodes() noexcept;
 };
 
-#endif // DYNAMICLIST_H
+#endif // DYNAMIC_LIST_H

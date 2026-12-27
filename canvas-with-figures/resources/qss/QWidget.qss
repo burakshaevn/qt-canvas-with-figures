@@ -1,0 +1,9 @@
+/* Only the containers used by MainWindow.ui are styled here. */
+QWidget#centralwidget {
+    background-color: #f1f5f9;
+}
+
+QWidget#leftPanel,
+QWidget#workspace {
+    background-color: #f8fafc;
+}

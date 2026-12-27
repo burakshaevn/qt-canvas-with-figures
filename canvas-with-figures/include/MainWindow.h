@@ -1,22 +1,28 @@
-#ifndef MAINWINDOm_wH
-#define MAINWINDOm_wH
-
-#pragma once
+#ifndef MAIN_WINDOW_H
+#define MAIN_WINDOW_H
 
 #include "DynamicArray.h"
 #include "DynamicList.h"
-#include "figures/Figure.h"
+#include "FigureContainer.h"
 
-#include <QInputDialog>
-#include <QKeyEvent>
+#include <QGraphicsScene>
 #include <QMainWindow>
-#include <QMessageBox>
+#include <QModelIndex>
+
+#include <cstddef>
+#include <memory>
+#include <optional>
+#include <tuple>
+#include <variant>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
 }
 QT_END_NAMESPACE
+
+class QKeyEvent;
+class QResizeEvent;
 
 class MainWindow : public QMainWindow
 {
@@ -25,73 +31,55 @@ class MainWindow : public QMainWindow
     using Container = std::variant<DynamicArray, DynamicList>;
 
 public:
-    MainWindow(QWidget *parent = nullptr);
-    ~MainWindow();
-
-private slots:
-    void onComboBoxCurrentIndexChanged(int index);
-
-    void onRandomCreate();
-
-    void onCreate();
-
-    void onDeleteFigure();
-
-    void onVisibleChanged();
-
-    void onSearchFigureSize();
-
-    void onApplyRandomSize();
-
-    void onApplySize();
-
-    void onCheckBoxAllSizeStateChanged(int arg1);
-
-    void onCheckBoxAllRotateStateChanged(int arg1);
-
-    void onSearchFigureForRotate();
-
-    void onRotateFigure();
+    explicit MainWindow(QWidget* parent = nullptr);
+    ~MainWindow() override;
 
 protected:
     void keyPressEvent(QKeyEvent* event) override;
+    void resizeEvent(QResizeEvent* event) override;
+
+private slots:
+    void onFigureTypeChanged(const QModelIndex& index);
+    void onRandomCreate();
+    void onCreate();
+    void onDeleteFigures();
+    void onToggleVisibility();
+    void onSearchFigureSize();
+    void onRandomSize();
+    void onApplySize();
+    void onAllSizeChanged(int state);
+    void onSearchFigureForRotate();
+    void onAllRotateChanged(int state);
+    void onRotateLeft();
+    void onRotateRight();
 
 private:
-    void fillComboBox();
-    void setLineEditSettings();
-    void clearLineEdit();
+    FigureContainer& container();
 
+    void fillFigureTree();
+    void connectUi();
     void chooseContainerType();
+    void setLineEditSettings();
+    void clearInputFields();
+    void clearCurrentFigureInfo();
+    void resetFigurePens();
+    void showFigureInfo(const Figure& figure);
 
     void createRandomFigures();
-    std::unique_ptr<Figure> createFigure(FigureType type, int x, int y, int w, int h);
+    bool createAndAddFigure(FigureType type, int x, int y, int w, int h);
 
-    bool coordsIsCorrect(const int x, const int y) const;
-    bool sizeIsCorrect(const int w, const int h) const;
-    bool moveIsCorrect(const int x,
-                       const int y,
-                       const int w,
-                       const int h,
-                       const int move_x,
-                       const int move_y) const;
-    bool applyChangesToFigure(std::unique_ptr<Figure>& figure,
-                              int dx,
-                              int dy,
-                              int nem_ww,
-                              int nem_wh,
-                              bool size_fields_filled,
-                              bool coord_fields_filled);
+    [[nodiscard]] bool figureFits(int x, int y, int w, int h) const;
+    [[nodiscard]] bool sizeIsValid(int w, int h) const;
+    [[nodiscard]] bool moveIsValid(int x, int y, int w, int h, int dx, int dy) const;
+    [[nodiscard]] std::tuple<int, int, int, int> randomFigureGeometry(FigureType type) const;
+    [[nodiscard]] std::optional<std::size_t> findFigureIndex(int oneBasedIndex);
 
-    std::tuple<int, int, int, int> getCorrectFigure() const;
+    void rotateSelectedFigures(int degrees);
 
-private:
-    Ui::MainWindow* m_ui;
-
-    std::unique_ptr<QGraphicsScene> m_scene;
-    std::unique_ptr<Figure> m_currentFigure;
+    std::unique_ptr<Ui::MainWindow> m_ui;
+    QGraphicsScene m_scene;
+    std::optional<FigureType> m_selectedFigureType;
     std::optional<Container> m_figures;
 };
 
-int GetRandomNumber(const int min, const int max);
-
-#endif // MAINWINDOm_wH
+#endif // MAIN_WINDOW_H

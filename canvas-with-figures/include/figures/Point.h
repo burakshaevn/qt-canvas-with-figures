@@ -1,42 +1,27 @@
 #ifndef POINT_H
 #define POINT_H
 
-#include <QDebug>
-
-class Point {
+class Point
+{
 public:
-    Point(const int x = 0, const int y = 0)
+    Point(int x = 0, int y = 0) noexcept
         : x_(x)
         , y_(y)
     {
-        qDebug() << "Создана точка: X=" << x << ", Y=" << y;
     }
 
-    inline int GetX() const {
-        return x_;
-    }
-    inline int GetY() const {
-        return y_;
-    }
+    [[nodiscard]] int GetX() const noexcept { return x_; }
+    [[nodiscard]] int GetY() const noexcept { return y_; }
 
-    inline void SetX(int x) {
-        x_ = x;
-    }
-    inline void SetY(int y) {
-        y_ = y;
-    }
+    void SetX(int x) noexcept { x_ = x; }
+    void SetY(int y) noexcept { y_ = y; }
 
-    inline void MoveToX(const int x) {
-        x_ += x;
-    }
-    inline void MoveToY(const int y) {
-        y_ += y;
-    }
+    void MoveToX(int dx) noexcept { x_ += dx; }
+    void MoveToY(int dy) noexcept { y_ += dy; }
 
 private:
     int x_;
     int y_;
 };
-
 
 #endif // POINT_H
