@@ -20,6 +20,7 @@ const QStringList& styleFiles()
         QStringLiteral(":/qss/widgets/QTreeView.qss"),
         QStringLiteral(":/qss/widgets/QGraphicsView.qss"),
         QStringLiteral(":/qss/widgets/QSplitter.qss"),
+        QStringLiteral(":/qss/widgets/QScrollArea.qss"),
         QStringLiteral(":/qss/widgets/QScrollBar.qss"),
         QStringLiteral(":/qss/widgets/QStatusBar.qss"),
     };

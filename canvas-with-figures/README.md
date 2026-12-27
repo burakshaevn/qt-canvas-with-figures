@@ -21,9 +21,9 @@ cmake --build build
 
 ## Интерфейс
 
-`MainWindow.ui` построен на layouts и `QSplitter`:
+`MainWindow.ui` построен на layouts, `QSplitter` и `QScrollArea`:
 
-- `leftPanel` содержит `QTreeView` с доступными типами фигур и левое меню с панелями создания, изменения размеров и поворота;
+- `leftScrollArea` — прокручиваемая вниз левая область; внутри неё `leftPanel` содержит `QTreeView` с доступными типами фигур и меню с панелями создания, изменения размеров и поворота;
 - `workspace` содержит только `QGraphicsView`.
 
 Дерево заполняется через `QStandardItemModel`: тип фигуры хранится в роли `Qt::UserRole`, а выбор обрабатывается через `QItemSelectionModel::currentChanged`.

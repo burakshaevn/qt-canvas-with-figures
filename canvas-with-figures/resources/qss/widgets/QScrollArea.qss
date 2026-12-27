@@ -1,0 +1,10 @@
+/* Left sidebar: the whole control panel scrolls vertically. */
+QScrollArea {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+QScrollArea#leftScrollArea {
+    background-color: #f8fafc;
+}

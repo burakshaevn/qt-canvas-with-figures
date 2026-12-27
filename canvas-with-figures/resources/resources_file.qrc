@@ -21,6 +21,7 @@
         <file>qss/widgets/QTreeView.qss</file>
         <file>qss/widgets/QGraphicsView.qss</file>
         <file>qss/widgets/QSplitter.qss</file>
+        <file>qss/widgets/QScrollArea.qss</file>
         <file>qss/widgets/QScrollBar.qss</file>
         <file>qss/widgets/QStatusBar.qss</file>
     </qresource>
