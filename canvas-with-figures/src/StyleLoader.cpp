@@ -16,6 +16,7 @@ const QStringList& styleFiles()
         QStringLiteral(":/qss/widgets/QLabel.qss"),
         QStringLiteral(":/qss/widgets/QLineEdit.qss"),
         QStringLiteral(":/qss/widgets/QCheckBox.qss"),
+        QStringLiteral(":/qss/widgets/QComboBox.qss"),
         QStringLiteral(":/qss/widgets/QPushButton.qss"),
         QStringLiteral(":/qss/widgets/QTreeView.qss"),
         QStringLiteral(":/qss/widgets/QGraphicsView.qss"),

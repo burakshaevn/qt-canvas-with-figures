@@ -17,6 +17,7 @@
         <file>qss/widgets/QLabel.qss</file>
         <file>qss/widgets/QLineEdit.qss</file>
         <file>qss/widgets/QCheckBox.qss</file>
+        <file>qss/widgets/QComboBox.qss</file>
         <file>qss/widgets/QPushButton.qss</file>
         <file>qss/widgets/QTreeView.qss</file>
         <file>qss/widgets/QGraphicsView.qss</file>

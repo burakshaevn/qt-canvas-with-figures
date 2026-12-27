@@ -16,15 +16,15 @@ cmake --build build
 - `MainWindow` связывает виджеты, сцену и выбранный контейнер фигур.
 - `FigureFactory` создаёт фигуры и предоставляет `availableTypes()` и `typeName()` — каталог типов можно использовать для будущего дерева.
 - `FigureContainer` — общий интерфейс для `DynamicArray` и `DynamicList`.
-- `DynamicArray` и `DynamicList` реализуют хранилище фигур; выбор контейнера происходит при запуске.
+- `DynamicArray` и `DynamicList` реализуют хранилище фигур; выбор контейнера доступен в левой панели, а смена блокируется при непустом холсте.
 - `FigureStyle` централизует цвета и толщину пера.
 
 ## Интерфейс
 
 `MainWindow.ui` построен на layouts, `QSplitter` и `QScrollArea`:
 
-- `leftScrollArea` — прокручиваемая вниз левая область; внутри неё `leftPanel` содержит `QTreeView` с доступными типами фигур и меню с панелями создания, изменения размеров и поворота;
-- `workspace` содержит только `QGraphicsView`.
+- `leftScrollArea` — прокручиваемая вниз левая область; внутри неё `leftPanel` содержит `QTreeView`, видимый выбор `DynamicArray`/`DynamicList`, счётчик фигур и панели создания, изменения размеров и поворота;
+- `workspace` содержит заголовок холста и `QGraphicsView`; Startup-диалог выбора контейнера больше не используется.
 
 Дерево заполняется через `QStandardItemModel`: тип фигуры хранится в роли `Qt::UserRole`, а выбор обрабатывается через `QItemSelectionModel::currentChanged`.
 

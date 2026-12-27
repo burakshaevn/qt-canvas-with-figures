@@ -39,6 +39,7 @@ protected:
     void resizeEvent(QResizeEvent* event) override;
 
 private slots:
+    void onContainerTypeChanged(int index);
     void onFigureTypeChanged(const QModelIndex& index);
     void onRandomCreate();
     void onCreate();
@@ -58,7 +59,8 @@ private:
 
     void fillFigureTree();
     void connectUi();
-    void chooseContainerType();
+    void initializeContainer();
+    void updateFigureCount();
     void setLineEditSettings();
     void clearInputFields();
     void clearCurrentFigureInfo();
@@ -80,6 +82,7 @@ private:
     QGraphicsScene m_scene;
     std::optional<FigureType> m_selectedFigureType;
     std::optional<Container> m_figures;
+    int m_containerIndex = 0;
 };
 
 #endif // MAIN_WINDOW_H

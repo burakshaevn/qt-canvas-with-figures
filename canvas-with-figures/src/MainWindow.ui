@@ -6,106 +6,276 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1280</width>
-    <height>800</height>
+    <width>1440</width>
+    <height>900</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Canvas with figures</string>
+   <string>Canvas with figures — редактор</string>
   </property>
   <property name="windowIcon">
    <iconset resource="../resources/resources_file.qrc">
     <normaloff>:/icons/app-icon.svg</normaloff>:/icons/app-icon.svg</iconset>
   </property>
   <widget class="QWidget" name="centralwidget" native="true">
-   <layout class="QHBoxLayout" name="mainLayout">
+   <layout class="QVBoxLayout" name="mainLayout">
     <property name="leftMargin">
-     <number>12</number>
+     <number>16</number>
     </property>
     <property name="topMargin">
-     <number>12</number>
+     <number>16</number>
     </property>
     <property name="rightMargin">
-     <number>12</number>
+     <number>16</number>
     </property>
     <property name="bottomMargin">
-     <number>12</number>
+     <number>16</number>
     </property>
     <property name="spacing">
      <number>12</number>
     </property>
     <item>
+     <widget class="QWidget" name="headerBar" native="true">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <layout class="QHBoxLayout" name="headerLayout">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="titleLabel">
+         <property name="text">
+          <string>Canvas with figures</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="subtitleLabel">
+         <property name="text">
+          <string>Редактор фигур</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="headerSpacer">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="canvasInfoLabel">
+         <property name="text">
+          <string>1260 × 557 px</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
      <widget class="QSplitter" name="mainSplitter">
       <property name="orientation">
        <enum>Qt::Horizontal</enum>
       </property>
+      <property name="childrenCollapsible">
+       <bool>false</bool>
+      </property>
       <widget class="QScrollArea" name="leftScrollArea">
-       <property name="verticalScrollBarPolicy">
-        <enum>Qt::ScrollBarAsNeeded</enum>
+       <property name="minimumSize">
+        <size>
+         <width>340</width>
+         <height>0</height>
+        </size>
        </property>
-       <property name="horizontalScrollBarPolicy">
-        <enum>Qt::ScrollBarAlwaysOff</enum>
-       </property>
-       <property name="frameShape">
-        <enum>QFrame::NoFrame</enum>
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
        </property>
        <property name="widgetResizable">
         <bool>true</bool>
        </property>
-       <property name="minimumSize">
-        <size>
-         <width>320</width>
-         <height>0</height>
-        </size>
+       <property name="frameShape">
+        <enum>QFrame::NoFrame</enum>
+       </property>
+       <property name="horizontalScrollBarPolicy">
+        <enum>Qt::ScrollBarAlwaysOff</enum>
+       </property>
+       <property name="verticalScrollBarPolicy">
+        <enum>Qt::ScrollBarAsNeeded</enum>
        </property>
        <widget class="QWidget" name="leftPanel" native="true">
         <property name="minimumSize">
          <size>
-          <width>280</width>
+          <width>300</width>
           <height>0</height>
          </size>
         </property>
         <layout class="QVBoxLayout" name="leftPanelLayout">
          <property name="leftMargin">
-          <number>0</number>
+          <number>12</number>
          </property>
          <property name="topMargin">
-          <number>0</number>
+          <number>12</number>
          </property>
          <property name="rightMargin">
-          <number>0</number>
+          <number>12</number>
          </property>
          <property name="bottomMargin">
-          <number>0</number>
+          <number>12</number>
          </property>
          <property name="spacing">
           <number>12</number>
          </property>
          <item>
           <widget class="QGroupBox" name="figuresTreeGroup">
-           <property name="minimumSize">
-            <size>
-             <width>0</width>
-             <height>240</height>
-            </size>
-           </property>
-           <property name="sizePolicy">
-            <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
-             <horstretch>0</horstretch>
-             <verstretch>1</verstretch>
-            </sizepolicy>
-           </property>
            <property name="title">
-            <string>Фигуры</string>
+            <string>1. Тип фигур</string>
            </property>
            <layout class="QVBoxLayout" name="figuresTreeLayout">
+            <property name="leftMargin">
+             <number>12</number>
+            </property>
+            <property name="topMargin">
+             <number>28</number>
+            </property>
+            <property name="rightMargin">
+             <number>12</number>
+            </property>
+            <property name="bottomMargin">
+             <number>12</number>
+            </property>
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="selectedTypeLabel">
+              <property name="text">
+               <string>Все типы</string>
+              </property>
+             </widget>
+            </item>
             <item>
              <widget class="QTreeView" name="treeViewFigures">
               <property name="minimumSize">
                <size>
                 <width>0</width>
-                <height>180</height>
+                <height>220</height>
                </size>
+              </property>
+              <property name="alternatingRowColors">
+               <bool>true</bool>
+              </property>
+              <property name="uniformRowHeights">
+               <bool>true</bool>
+              </property>
+              <property name="horizontalScrollBarPolicy">
+               <enum>Qt::ScrollBarAlwaysOff</enum>
+              </property>
+              <property name="verticalScrollBarPolicy">
+               <enum>Qt::ScrollBarAsNeeded</enum>
+              </property>
+              <property name="toolTip">
+               <string>Выбор типа определяет, какие фигуры будут обрабатываться.</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="treeHintLabel">
+              <property name="text">
+               <string>Операции применяются к выбранному типу.</string>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QGroupBox" name="storageGroup">
+           <property name="title">
+            <string>Хранилище</string>
+           </property>
+           <layout class="QGridLayout" name="storageLayout">
+            <property name="leftMargin">
+             <number>12</number>
+            </property>
+            <property name="topMargin">
+             <number>28</number>
+            </property>
+            <property name="rightMargin">
+             <number>12</number>
+            </property>
+            <property name="bottomMargin">
+             <number>12</number>
+            </property>
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item row="0" column="0">
+             <widget class="QLabel" name="storageLabel">
+              <property name="text">
+               <string>Тип хранилища</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QComboBox" name="containerComboBox">
+              <property name="toolTip">
+               <string>DynamicArray или DynamicList. Сменить можно, когда холст пуст.</string>
+              </property>
+              <item>
+               <property name="text">
+                <string>DynamicArray</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>DynamicList</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+            <item row="1" column="0" colspan="2">
+             <widget class="QLabel" name="figureCountLabel">
+              <property name="text">
+               <string>Фигур: 0</string>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="0" colspan="2">
+             <widget class="QLabel" name="storageHintLabel">
+              <property name="text">
+               <string>Сменить хранилище можно, когда холст пуст.</string>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
               </property>
              </widget>
             </item>
@@ -115,20 +285,44 @@
          <item>
           <widget class="QGroupBox" name="menuGroup">
            <property name="title">
-            <string>Меню</string>
+            <string>Управление</string>
            </property>
            <layout class="QVBoxLayout" name="menuLayout">
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>28</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
             <property name="spacing">
              <number>12</number>
             </property>
-            <item row="0" column="0">
+            <item>
              <widget class="QGroupBox" name="creationGroup">
               <property name="title">
-               <string>Создание</string>
+               <string>2. Создание фигур</string>
               </property>
               <layout class="QGridLayout" name="creationLayout">
+               <property name="leftMargin">
+                <number>12</number>
+               </property>
+               <property name="topMargin">
+                <number>28</number>
+               </property>
+               <property name="rightMargin">
+                <number>12</number>
+               </property>
+               <property name="bottomMargin">
+                <number>12</number>
+               </property>
                <property name="spacing">
-                <number>6</number>
+                <number>8</number>
                </property>
                <item row="0" column="0">
                 <widget class="QLabel" name="countLabel">
@@ -138,12 +332,86 @@
                 </widget>
                </item>
                <item row="0" column="1">
-                <widget class="QLineEdit" name="lineEditCount" />
+                <widget class="QLineEdit" name="lineEditCount">
+                 <property name="placeholderText">
+                  <string>1–1000</string>
+                 </property>
+                </widget>
                </item>
-               <item row="0" column="2">
+               <item row="1" column="0" colspan="2">
+                <widget class="QLabel" name="coordinatesLabel">
+                 <property name="text">
+                  <string>Координаты</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="0">
+                <widget class="QLabel" name="xLabel">
+                 <property name="text">
+                  <string>X</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QLabel" name="yLabel">
+                 <property name="text">
+                  <string>Y</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="0">
+                <widget class="QLineEdit" name="lineEditX">
+                 <property name="placeholderText">
+                  <string>0</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="1">
+                <widget class="QLineEdit" name="lineEditY">
+                 <property name="placeholderText">
+                  <string>0</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="4" column="0" colspan="2">
+                <widget class="QLabel" name="sizeLabel">
+                 <property name="text">
+                  <string>Размеры</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="5" column="0">
+                <widget class="QLabel" name="widthLabel">
+                 <property name="text">
+                  <string>Ширина</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="5" column="1">
+                <widget class="QLabel" name="heightLabel">
+                 <property name="text">
+                  <string>Высота</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="6" column="0">
+                <widget class="QLineEdit" name="lineEditW">
+                 <property name="placeholderText">
+                  <string>10</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="6" column="1">
+                <widget class="QLineEdit" name="lineEditH">
+                 <property name="placeholderText">
+                  <string>10</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="7" column="0" colspan="2">
                 <widget class="QPushButton" name="randomCreateButton">
                  <property name="text">
-                  <string>Случайно</string>
+                  <string>Случайные параметры</string>
                  </property>
                  <property name="icon">
                   <iconset resource="../resources/resources_file.qrc">
@@ -151,10 +419,10 @@
                  </property>
                 </widget>
                </item>
-               <item row="0" column="3">
+               <item row="8" column="0" colspan="2">
                 <widget class="QPushButton" name="createButton">
                  <property name="text">
-                  <string>Создать</string>
+                  <string>Создать фигуры</string>
                  </property>
                  <property name="icon">
                   <iconset resource="../resources/resources_file.qrc">
@@ -162,52 +430,10 @@
                  </property>
                 </widget>
                </item>
-               <item row="1" column="0">
-                <widget class="QLabel" name="coordinatesLabel">
-                 <property name="text">
-                  <string>Координаты</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="1">
-                <widget class="QLineEdit" name="lineEditX">
-                 <property name="placeholderText">
-                  <string>x</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="1" column="2" colspan="2">
-                <widget class="QLineEdit" name="lineEditY">
-                 <property name="placeholderText">
-                  <string>y</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="2" column="0">
-                <widget class="QLabel" name="sizeLabel">
-                 <property name="text">
-                  <string>Размеры</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="2" column="1">
-                <widget class="QLineEdit" name="lineEditW">
-                 <property name="placeholderText">
-                  <string>w</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="2" column="2" colspan="2">
-                <widget class="QLineEdit" name="lineEditH">
-                 <property name="placeholderText">
-                  <string>h</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="3" column="0" colspan="2">
+               <item row="9" column="0" colspan="2">
                 <widget class="QPushButton" name="deleteButton">
                  <property name="text">
-                  <string>Удалить</string>
+                  <string>Удалить выбранные</string>
                  </property>
                  <property name="icon">
                   <iconset resource="../resources/resources_file.qrc">
@@ -215,7 +441,7 @@
                  </property>
                 </widget>
                </item>
-               <item row="3" column="2" colspan="2">
+               <item row="10" column="0" colspan="2">
                 <widget class="QPushButton" name="visibilityButton">
                  <property name="text">
                   <string>Показать / скрыть</string>
@@ -229,106 +455,195 @@
               </layout>
              </widget>
             </item>
-            <item row="0" column="1">
+            <item>
              <widget class="QGroupBox" name="sizeGroup">
               <property name="title">
-               <string>Размеры и смещение</string>
+               <string>3. Размер и перемещение</string>
               </property>
               <layout class="QGridLayout" name="sizeLayout">
+               <property name="leftMargin">
+                <number>12</number>
+               </property>
+               <property name="topMargin">
+                <number>28</number>
+               </property>
+               <property name="rightMargin">
+                <number>12</number>
+               </property>
+               <property name="bottomMargin">
+                <number>12</number>
+               </property>
                <property name="spacing">
-                <number>6</number>
+                <number>8</number>
                </property>
                <item row="0" column="0">
                 <widget class="QLabel" name="sizeIndexLabel">
                  <property name="text">
-                  <string>№</string>
+                  <string>Номер фигуры</string>
                  </property>
                 </widget>
                </item>
                <item row="0" column="1">
-                <widget class="QLineEdit" name="lineEditIndexSize" />
+                <widget class="QLineEdit" name="lineEditIndexSize">
+                 <property name="placeholderText">
+                  <string>1…</string>
+                 </property>
+                </widget>
                </item>
-               <item row="0" column="2" colspan="2">
+               <item row="1" column="0" colspan="2">
                 <widget class="QCheckBox" name="checkBoxAllSize">
                  <property name="text">
-                  <string>Все</string>
+                  <string>Все фигуры</string>
+                 </property>
+                 <property name="toolTip">
+                  <string>Применять операцию ко всем фигурам выбранного типа.</string>
                  </property>
                 </widget>
                </item>
-               <item row="1" column="0" colspan="4">
+               <item row="2" column="0" colspan="2">
+                <widget class="QPushButton" name="searchSizeButton">
+                 <property name="text">
+                  <string>Показать параметры</string>
+                 </property>
+                 <property name="icon">
+                  <iconset resource="../resources/resources_file.qrc">
+                   <normaloff>:/icons/search.svg</normaloff>:/icons/search.svg</iconset>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="0" colspan="2">
                 <widget class="QLabel" name="currentSizeLabel">
                  <property name="text">
-                  <string>Текущие: w / h / x / y</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="2" column="0">
-                <widget class="QLineEdit" name="lineEditCurrentW">
-                 <property name="placeholderText">
-                  <string>w</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="2" column="1">
-                <widget class="QLineEdit" name="lineEditCurrentH">
-                 <property name="placeholderText">
-                  <string>h</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="2" column="2">
-                <widget class="QLineEdit" name="lineEditCurrentX">
-                 <property name="placeholderText">
-                  <string>x</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="2" column="3">
-                <widget class="QLineEdit" name="lineEditCurrentY">
-                 <property name="placeholderText">
-                  <string>y</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="3" column="0" colspan="4">
-                <widget class="QLabel" name="newSizeLabel">
-                 <property name="text">
-                  <string>Новые: w / h / dx / dy</string>
+                  <string>Текущие параметры</string>
                  </property>
                 </widget>
                </item>
                <item row="4" column="0">
-                <widget class="QLineEdit" name="lineEditNewW">
-                 <property name="placeholderText">
-                  <string>w</string>
+                <widget class="QLabel" name="currentWLabel">
+                 <property name="text">
+                  <string>Ширина</string>
                  </property>
                 </widget>
                </item>
                <item row="4" column="1">
+                <widget class="QLabel" name="currentHLabel">
+                 <property name="text">
+                  <string>Высота</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="5" column="0">
+                <widget class="QLineEdit" name="lineEditCurrentW">
+                 <property name="placeholderText">
+                  <string>—</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="5" column="1">
+                <widget class="QLineEdit" name="lineEditCurrentH">
+                 <property name="placeholderText">
+                  <string>—</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="6" column="0">
+                <widget class="QLabel" name="currentXLabel">
+                 <property name="text">
+                  <string>X</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="6" column="1">
+                <widget class="QLabel" name="currentYLabel">
+                 <property name="text">
+                  <string>Y</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="7" column="0">
+                <widget class="QLineEdit" name="lineEditCurrentX">
+                 <property name="placeholderText">
+                  <string>—</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="7" column="1">
+                <widget class="QLineEdit" name="lineEditCurrentY">
+                 <property name="placeholderText">
+                  <string>—</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="8" column="0" colspan="2">
+                <widget class="QLabel" name="newSizeLabel">
+                 <property name="text">
+                  <string>Новые значения (пустое поле — без изменения)</string>
+                 </property>
+                 <property name="wordWrap">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="9" column="0">
+                <widget class="QLabel" name="newWLabel">
+                 <property name="text">
+                  <string>Новая ширина</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="9" column="1">
+                <widget class="QLabel" name="newHLabel">
+                 <property name="text">
+                  <string>Новая высота</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="10" column="0">
+                <widget class="QLineEdit" name="lineEditNewW">
+                 <property name="placeholderText">
+                  <string>не менять</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="10" column="1">
                 <widget class="QLineEdit" name="lineEditNewH">
                  <property name="placeholderText">
-                  <string>h</string>
+                  <string>не менять</string>
                  </property>
                 </widget>
                </item>
-               <item row="4" column="2">
+               <item row="11" column="0">
+                <widget class="QLabel" name="dxLabel">
+                 <property name="text">
+                  <string>Сдвиг X</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="11" column="1">
+                <widget class="QLabel" name="dyLabel">
+                 <property name="text">
+                  <string>Сдвиг Y</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="12" column="0">
                 <widget class="QLineEdit" name="lineEditDx">
                  <property name="placeholderText">
-                  <string>dx</string>
+                  <string>0</string>
                  </property>
                 </widget>
                </item>
-               <item row="4" column="3">
+               <item row="12" column="1">
                 <widget class="QLineEdit" name="lineEditDy">
                  <property name="placeholderText">
-                  <string>dy</string>
+                  <string>0</string>
                  </property>
                 </widget>
                </item>
-               <item row="5" column="0" colspan="2">
+               <item row="13" column="0">
                 <widget class="QPushButton" name="randomSizeButton">
                  <property name="text">
-                  <string>Случайные параметры</string>
+                  <string>Случайно</string>
                  </property>
                  <property name="icon">
                   <iconset resource="../resources/resources_file.qrc">
@@ -336,7 +651,7 @@
                  </property>
                 </widget>
                </item>
-               <item row="5" column="2">
+               <item row="13" column="1">
                 <widget class="QPushButton" name="applySizeButton">
                  <property name="text">
                   <string>Применить</string>
@@ -347,50 +662,58 @@
                  </property>
                 </widget>
                </item>
-               <item row="5" column="3">
-                <widget class="QPushButton" name="searchSizeButton">
-                 <property name="text">
-                  <string>Найти</string>
-                 </property>
-                 <property name="icon">
-                  <iconset resource="../resources/resources_file.qrc">
-                   <normaloff>:/icons/search.svg</normaloff>:/icons/search.svg</iconset>
-                 </property>
-                </widget>
-               </item>
               </layout>
              </widget>
             </item>
-            <item row="0" column="2">
+            <item>
              <widget class="QGroupBox" name="rotateGroup">
               <property name="title">
-               <string>Поворот на 90°</string>
+               <string>4. Поворот на 90°</string>
               </property>
               <layout class="QGridLayout" name="rotateLayout">
+               <property name="leftMargin">
+                <number>12</number>
+               </property>
+               <property name="topMargin">
+                <number>28</number>
+               </property>
+               <property name="rightMargin">
+                <number>12</number>
+               </property>
+               <property name="bottomMargin">
+                <number>12</number>
+               </property>
                <property name="spacing">
-                <number>6</number>
+                <number>8</number>
                </property>
                <item row="0" column="0">
                 <widget class="QLabel" name="rotateIndexLabel">
                  <property name="text">
-                  <string>№</string>
+                  <string>Номер фигуры</string>
                  </property>
                 </widget>
                </item>
                <item row="0" column="1">
-                <widget class="QLineEdit" name="lineEditRotate" />
-               </item>
-               <item row="0" column="2">
-                <widget class="QCheckBox" name="checkBoxAllRotate">
-                 <property name="text">
-                  <string>Все</string>
+                <widget class="QLineEdit" name="lineEditRotate">
+                 <property name="placeholderText">
+                  <string>1…</string>
                  </property>
                 </widget>
                </item>
-               <item row="1" column="0">
+               <item row="1" column="0" colspan="2">
+                <widget class="QCheckBox" name="checkBoxAllRotate">
+                 <property name="text">
+                  <string>Все фигуры</string>
+                 </property>
+                 <property name="toolTip">
+                  <string>Применять поворот ко всем фигурам выбранного типа.</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="0" colspan="2">
                 <widget class="QPushButton" name="searchRotateButton">
                  <property name="text">
-                  <string>Найти</string>
+                  <string>Показать параметры</string>
                  </property>
                  <property name="icon">
                   <iconset resource="../resources/resources_file.qrc">
@@ -398,7 +721,7 @@
                  </property>
                 </widget>
                </item>
-               <item row="1" column="1">
+               <item row="3" column="0">
                 <widget class="QPushButton" name="rotateLeftButton">
                  <property name="text">
                   <string>Влево</string>
@@ -409,7 +732,7 @@
                  </property>
                 </widget>
                </item>
-               <item row="1" column="2">
+               <item row="3" column="1">
                 <widget class="QPushButton" name="rotateRightButton">
                  <property name="text">
                   <string>Вправо</string>
@@ -430,22 +753,82 @@
        </widget>
       </widget>
       <widget class="QWidget" name="workspace" native="true">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+         <horstretch>1</horstretch>
+         <verstretch>1</verstretch>
+        </sizepolicy>
+       </property>
        <layout class="QVBoxLayout" name="workspaceLayout">
         <property name="leftMargin">
-         <number>0</number>
+         <number>12</number>
         </property>
         <property name="topMargin">
-         <number>0</number>
+         <number>12</number>
         </property>
         <property name="rightMargin">
-         <number>0</number>
+         <number>12</number>
         </property>
         <property name="bottomMargin">
-         <number>0</number>
+         <number>12</number>
         </property>
         <property name="spacing">
          <number>8</number>
         </property>
+        <item>
+         <widget class="QWidget" name="canvasHeader" native="true">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <layout class="QHBoxLayout" name="canvasHeaderLayout">
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <property name="spacing">
+            <number>8</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="canvasTitleLabel">
+             <property name="text">
+              <string>Холст</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="canvasHintLabel">
+             <property name="text">
+              <string>Стрелки / WASD — перемещение</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="canvasHeaderSpacer">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </item>
         <item>
          <widget class="QGraphicsView" name="graphicsView">
           <property name="minimumSize">
@@ -459,6 +842,9 @@
             <horstretch>1</horstretch>
             <verstretch>1</verstretch>
            </sizepolicy>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::NoFrame</enum>
           </property>
          </widget>
         </item>

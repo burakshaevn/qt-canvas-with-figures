@@ -1,0 +1,21 @@
+QComboBox {
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 1px solid #d9e2ec;
+    border-radius: 6px;
+    padding: 7px 9px;
+    min-height: 30px;
+}
+
+QComboBox:hover {
+    border-color: #94a3b8;
+}
+
+QComboBox:focus {
+    border: 1px solid #6366f1;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 26px;
+}

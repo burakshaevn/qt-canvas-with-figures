@@ -6,8 +6,8 @@
 
 #include <QAbstractItemView>
 #include <QCheckBox>
+#include <QComboBox>
 #include <QIntValidator>
-#include <QInputDialog>
 #include <QItemSelectionModel>
 #include <QLineEdit>
 #include <QList>
@@ -20,7 +20,6 @@
 #include <QStandardItem>
 #include <QStandardItemModel>
 #include <QStatusBar>
-#include <QTimer>
 #include <QTreeView>
 #include <QVariant>
 
@@ -35,10 +34,10 @@ namespace {
 
 constexpr int kCanvasWidth = 1260;
 constexpr int kCanvasHeight = 557;
-constexpr int kWindowWidth = 1280;
-constexpr int kWindowHeight = 800;
-constexpr int kMinimumWindowWidth = 960;
-constexpr int kMinimumWindowHeight = 640;
+constexpr int kWindowWidth = 1440;
+constexpr int kWindowHeight = 900;
+constexpr int kMinimumWindowWidth = 1100;
+constexpr int kMinimumWindowHeight = 700;
 constexpr int kMoveStep = 10;
 constexpr int kRotationStep = 90;
 constexpr int kMinFigureSize = 10;
@@ -93,6 +92,7 @@ void setIntegerValidator(QLineEdit* edit, int minimum, int maximum)
 {
     edit->setValidator(new QIntValidator(minimum, maximum, edit));
     edit->setAlignment(Qt::AlignCenter);
+    edit->setClearButtonEnabled(true);
 }
 
 bool readInteger(const QLineEdit* edit, int& value)
@@ -137,11 +137,11 @@ MainWindow::MainWindow(QWidget* parent)
         button->setIconSize(QSize(18, 18));
     }
 
+    initializeContainer();
     fillFigureTree();
     connectUi();
     setLineEditSettings();
     onFigureTypeChanged(m_ui->treeViewFigures->currentIndex());
-    chooseContainerType();
 
     statusBar()->showMessage(
         QStringLiteral("Холст: %1 × %2").arg(kCanvasWidth).arg(kCanvasHeight));
@@ -196,6 +196,10 @@ void MainWindow::connectUi()
             [this](const QModelIndex& current, const QModelIndex&) {
                 onFigureTypeChanged(current);
             });
+    connect(m_ui->containerComboBox,
+            &QComboBox::currentIndexChanged,
+            this,
+            &MainWindow::onContainerTypeChanged);
     connect(m_ui->randomCreateButton, &QPushButton::clicked, this, &MainWindow::onRandomCreate);
     connect(m_ui->createButton, &QPushButton::clicked, this, &MainWindow::onCreate);
     connect(m_ui->deleteButton, &QPushButton::clicked, this, &MainWindow::onDeleteFigures);
@@ -230,26 +234,58 @@ void MainWindow::connectUi()
     connect(m_ui->rotateRightButton, &QPushButton::clicked, this, &MainWindow::onRotateRight);
 }
 
-void MainWindow::chooseContainerType()
+void MainWindow::initializeContainer()
 {
-    const QStringList options = {QStringLiteral("DynamicArray"), QStringLiteral("DynamicList")};
-    bool ok = false;
-    const QString choice = QInputDialog::getItem(
-        this, QStringLiteral("Выбор контейнера"), QStringLiteral("Выберите контейнер:"), options, 0, false, &ok);
+    m_containerIndex = m_ui->containerComboBox->currentIndex();
+    if (m_containerIndex == 1) {
+        m_figures.emplace(std::in_place_type<DynamicList>);
+    } else {
+        m_containerIndex = 0;
+        m_ui->containerComboBox->setCurrentIndex(0);
+        m_figures.emplace(std::in_place_type<DynamicArray>);
+    }
+    updateFigureCount();
+}
 
-    if (!ok) {
-        QMessageBox::warning(this,
-                             QStringLiteral("Ошибка"),
-                             QStringLiteral("Контейнер не выбран. Приложение будет закрыто."));
-        QTimer::singleShot(0, this, &QWidget::close);
+void MainWindow::onContainerTypeChanged(int index)
+{
+    if (!m_figures || index == m_containerIndex) {
         return;
     }
 
-    if (choice == options.at(0)) {
+    const bool validIndex = index == 0 || index == 1;
+    if (!validIndex || !container().empty()) {
+        const QSignalBlocker blocker(m_ui->containerComboBox);
+        m_ui->containerComboBox->setCurrentIndex(m_containerIndex);
+        if (validIndex) {
+            QMessageBox::information(
+                this,
+                QStringLiteral("Хранилище не изменено"),
+                QStringLiteral("Сначала удалите все фигуры с холста."));
+        }
+        return;
+    }
+
+    if (index == 0) {
         m_figures.emplace(std::in_place_type<DynamicArray>);
-    } else if (choice == options.at(1)) {
+    } else {
         m_figures.emplace(std::in_place_type<DynamicList>);
     }
+    m_containerIndex = index;
+    updateFigureCount();
+    statusBar()->showMessage(
+        QStringLiteral("Хранилище: %1").arg(m_ui->containerComboBox->currentText()), 3000);
+}
+
+void MainWindow::updateFigureCount()
+{
+    if (!m_figures) {
+        m_ui->figureCountLabel->setText(QStringLiteral("Фигур: —"));
+        return;
+    }
+
+    m_ui->figureCountLabel->setText(
+        QStringLiteral("Фигур: %1").arg(static_cast<qulonglong>(container().size())));
 }
 
 void MainWindow::setLineEditSettings()
@@ -352,6 +388,8 @@ void MainWindow::onFigureTypeChanged(const QModelIndex& index)
         return;
     }
 
+    m_ui->selectedTypeLabel->setText(FigureFactory::typeName(type));
+
     const QSignalBlocker sizeBlocker(m_ui->checkBoxAllSize);
     const QSignalBlocker rotateBlocker(m_ui->checkBoxAllRotate);
     m_ui->checkBoxAllSize->setChecked(false);
@@ -391,6 +429,7 @@ bool MainWindow::createAndAddFigure(FigureType type, int x, int y, int w, int h)
 
         figure->Show();
         container().push_back(std::move(figure));
+        updateFigureCount();
         return true;
     } catch (const std::exception& error) {
         QMessageBox::critical(this, QStringLiteral("Ошибка"), QString::fromUtf8(error.what()));
@@ -525,6 +564,7 @@ void MainWindow::onDeleteFigures()
             ++i;
         }
     }
+    updateFigureCount();
 
     if (oldSize == figures.size()) {
         QMessageBox::information(this,
