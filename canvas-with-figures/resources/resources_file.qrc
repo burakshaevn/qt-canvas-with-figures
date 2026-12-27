@@ -1,0 +1,13 @@
+<RCC>
+    <qresource prefix="/">
+        <file>icons/Box.png</file>
+        <file>icons/Check.svg</file>
+        <file>icons/Corner up-left.svg</file>
+        <file>icons/Corner up-right.svg</file>
+        <file>icons/Eye off.svg</file>
+        <file>icons/Eye.svg</file>
+        <file>icons/Refresh ccw.svg</file>
+        <file>icons/Search.svg</file>
+        <file>icons/Trash.svg</file>
+    </qresource>
+</RCC>

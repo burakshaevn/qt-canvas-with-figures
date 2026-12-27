@@ -1,0 +1,114 @@
+
+# ==============================
+# C++ / CMake
+# ==============================
+
+build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+Testing/
+CTestTestfile.cmake
+
+# Compiled files
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+*.app/
+*.framework/
+*.bundle/
+
+# ==============================
+# Qt
+# ==============================
+
+.moc/
+.moc_*/
+.rcc/
+.uic/
+qrc_*.cpp
+moc_*.cpp
+ui_*.h
+*.qmlc
+*.jsc
+.qmlcache/
+
+# Qt Creator
+*.pro.user
+*.pro.user.*
+*.qbs.user
+*.qbs.user.*
+*.qmlproject.user
+*.qmlproject.user.*
+CMakeLists.txt.user
+CMakeLists.txt.user.*
+
+# ==============================
+# macOS
+# ==============================
+
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.VolumeIcon.icns
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# ==============================
+# Xcode
+# ==============================
+
+DerivedData/
+*.xcuserstate
+*.xcuserdata/
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM/
+*.xcarchive/
+
+# ==============================
+# IDEs
+# ==============================
+
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ==============================
+# Logs and temporary files
+# ==============================
+
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+
+# ==============================
+# User-specific files
+# ==============================
+
+.env
+.env.*
+!.env.example

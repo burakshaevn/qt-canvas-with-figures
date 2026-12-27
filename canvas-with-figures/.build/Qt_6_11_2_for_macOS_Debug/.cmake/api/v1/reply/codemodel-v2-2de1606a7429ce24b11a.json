@@ -1,0 +1,79 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Debug-bf55dd984815307400cf.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "canvas-with-figures",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "canvas-with-figures::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-canvas-with-figures-Debug-9cf7f066baa25b8d1606.json",
+					"name" : "canvas-with-figures",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "canvas-with-figures_autogen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-canvas-with-figures_autogen-Debug-56afa5fb0ab31d761ed2.json",
+					"name" : "canvas-with-figures_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "canvas-with-figures_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-canvas-with-figures_autogen_timestamp_deps-Debug-de99f76206d48e7634c3.json",
+					"name" : "canvas-with-figures_autogen_timestamp_deps",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/.build/Qt_6_11_2_for_macOS_Debug",
+		"source" : "/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 7
+	}
+}
