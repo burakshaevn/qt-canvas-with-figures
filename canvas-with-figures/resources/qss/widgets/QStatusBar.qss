@@ -1,0 +1,10 @@
+QStatusBar {
+    background-color: #f5f5f7;
+    color: #86868b;
+    border-top: 1px solid #e5e5ea;
+    font-size: 9pt;
+}
+
+QStatusBar::item {
+    border: none;
+}

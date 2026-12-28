@@ -1,32 +1,47 @@
-#ifndef DYNAMICARRAY_H
-#define DYNAMICARRAY_H
+#ifndef DYNAMIC_ARRAY_H
+#define DYNAMIC_ARRAY_H
 
-#include "figures/Figure.h"
+#include "FigureContainer.h"
+
+#include <cstddef>
 #include <memory>
 
-class DynamicArray {
+class DynamicArray final : public FigureContainer
+{
 public:
-    DynamicArray();
-    void pusm_hback(std::unique_ptr<Figure> figure);
-    void erase(int index);
-    Figure* Get(int index) const;
-    void Iterate(const ActionType action, const size_t index, const int dx = 0, const int dy = 0);
-    void Iterate(const ActionType action, const int dx = 0, const int dy = 0);
-    size_t size() const;
-    bool empty() const;
-    Figure& at(size_t index);
-    const Figure& at(size_t index) const;
-    ~DynamicArray();
+    DynamicArray() = default;
+    ~DynamicArray() override = default;
+
+    DynamicArray(const DynamicArray&) = delete;
+    DynamicArray& operator=(const DynamicArray&) = delete;
+    DynamicArray(DynamicArray&& other) noexcept;
+    DynamicArray& operator=(DynamicArray&& other) noexcept;
+
+    void push_back(std::unique_ptr<Figure> figure) override;
+    void erase(std::size_t index) override;
+
+    Figure* Get(std::size_t index) override;
+    const Figure* Get(std::size_t index) const override;
+
+    using FigureContainer::Iterate;
+
+    void Iterate(ActionType action, std::size_t index, int dx = 0, int dy = 0) override;
+    void IterateAll(ActionType action, int dx = 0, int dy = 0) override;
+
+    [[nodiscard]] std::size_t size() const override;
+    [[nodiscard]] bool empty() const override;
+
+    Figure& at(std::size_t index) override;
+    const Figure& at(std::size_t index) const override;
 
 private:
-    // Динамический массив. Указатель на него не обычный «сырой», а «умный».
-    // То есть, выполняет роль «деструктора» (освобождает занимаемые ресурсы)
-    std::unique_ptr<Figure>* data_ = nullptr;
-    size_t size_ = 0;
-    size_t capacity_ = 0;
+    using FigurePtr = std::unique_ptr<Figure>;
 
-    void Resize(size_t nem_wcapacity);
+    std::unique_ptr<FigurePtr[]> data_ = nullptr;
+    std::size_t size_ = 0;
+    std::size_t capacity_ = 0;
+
+    void resize(std::size_t newCapacity);
 };
 
-
-#endif // DYNAMICARRAY_H
+#endif // DYNAMIC_ARRAY_H

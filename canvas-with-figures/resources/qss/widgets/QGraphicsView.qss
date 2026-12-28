@@ -1,0 +1,5 @@
+QGraphicsView {
+    background-color: #fbfbfd;
+    border: 1px solid #e5e5ea;
+    border-radius: 14px;
+}

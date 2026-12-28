@@ -1,0 +1,27 @@
+QTreeView {
+    background-color: #ffffff;
+    alternate-background-color: #f5f5f7;
+    border: 1px solid #e5e5ea;
+    border-radius: 10px;
+    color: #3a3a3c;
+    selection-background-color: #007aff;
+    selection-color: #ffffff;
+    outline: none;
+}
+
+QTreeView::item {
+    padding: 6px 4px;
+}
+
+QTreeView::item:selected {
+    background-color: #007aff;
+    color: #ffffff;
+}
+
+QTreeView::branch {
+    background-color: transparent;
+}
+
+QTreeView::branch:hover {
+    background-color: #f5f5f7;
+}

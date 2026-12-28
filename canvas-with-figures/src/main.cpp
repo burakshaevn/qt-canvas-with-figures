@@ -1,11 +1,14 @@
 #include "MainWindow.h"
+#include "StyleLoader.h"
 
 #include <QApplication>
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
-    QApplication a(argc, argv);
-    MainWindow w;
-    w.show();
-    return a.exec();
+    QApplication application(argc, argv);
+    StyleLoader::apply(application);
+
+    MainWindow window;
+    window.show();
+    return application.exec();
 }

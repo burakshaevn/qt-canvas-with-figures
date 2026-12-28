@@ -1,0 +1,22 @@
+QCheckBox {
+    color: #3a3a3c;
+    spacing: 8px;
+}
+
+QCheckBox::indicator {
+    width: 17px;
+    height: 17px;
+    background-color: #ffffff;
+    border: 1px solid #c7c7cc;
+    border-radius: 5px;
+}
+
+QCheckBox::indicator:hover {
+    border-color: #007aff;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #007aff;
+    border: 1px solid #007aff;
+    image: url(:/icons/check-white.svg);
+}

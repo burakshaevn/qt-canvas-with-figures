@@ -1,0 +1,8 @@
+QScrollArea {
+    background-color: #f5f5f7;
+    border: none;
+}
+
+QScrollArea#leftScrollArea {
+    background-color: #f5f5f7;
+}

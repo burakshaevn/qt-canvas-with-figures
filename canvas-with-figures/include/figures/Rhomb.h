@@ -1,25 +1,28 @@
-#ifndef RhombH
-#define RhombH
+#ifndef RHOMB_H
+#define RHOMB_H
 
-#include "Quadrilateral.h"
-#include <QGraphicsPolygonItem>
+#include "PolygonFigure.h"
 
-class Rhomb : public Quadrilateral {
+class Rhomb final : public PolygonFigure
+{
 public:
-    Rhomb();
-    Rhomb(QGraphicsScene* scene, int x, int y, int side, int height, const QPen& pen = QPen(QColor(123, 111, 93), 3), const FigureType& figure_type = FigureType::Rhomb);
-    ~Rhomb();
+    Rhomb() = default;
+    Rhomb(QGraphicsScene* scene,
+          int x,
+          int y,
+          int side,
+          int height,
+          const QPen& pen = FigureStyle::normalPen(),
+          FigureType figureType = FigureType::Rhomb);
 
-    void SetSize(const int side, const int height) override;
-    void Show() override;
-    void RemoveFromScene() override;
-
-    void Rotate(const int degrees) override;
+    void SetSize(int side, int height) override;
 
 protected:
-    QGraphicsPolygonItem* Rhombitem_;
-    int side_;  // Длина стороны ромба
-    int height_; // Высота ромба
+    [[nodiscard]] QPolygonF MakePolygon() const override;
+
+private:
+    int m_side = 0;
+    int m_height = 0;
 };
 
-#endif // RhombH
+#endif // RHOMB_H

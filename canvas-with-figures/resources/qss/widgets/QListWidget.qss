@@ -1,0 +1,26 @@
+QListWidget {
+    background-color: #ffffff;
+    alternate-background-color: #f5f5f7;
+    border: 1px solid #e5e5ea;
+    border-radius: 10px;
+    color: #1d1d1f;
+    selection-background-color: #007aff;
+    selection-color: #ffffff;
+    outline: none;
+}
+
+QListWidget::item {
+    padding: 4px 8px;
+    border-radius: 7px;
+}
+
+QListWidget::item:hover {
+    background-color: #f5f5f7;
+}
+
+QListWidget::item:selected,
+QListWidget::item:selected:hover {
+    background-color: #007aff;
+    color: #ffffff;
+    selection-color: #ffffff;
+}

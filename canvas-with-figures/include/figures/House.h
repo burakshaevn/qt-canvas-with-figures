@@ -1,39 +1,41 @@
-#ifndef HouseH
-#define HouseH
+#ifndef HOUSE_H
+#define HOUSE_H
 
-#include <QGraphicsScene>
-#include <QPen>
-
-#include "Figure.h"
 #include "Line.h"
 #include "Square.h"
 
-class House final : public Figure {
+class House final : public Figure
+{
 public:
-    House();
-    House(QGraphicsScene* scene, int x, int y, int size, const QPen& pen = QPen(QColor(123, 111, 93), 3));
-    ~House();
+    House() = default;
+    House(QGraphicsScene* scene,
+          int x,
+          int y,
+          int size,
+          const QPen& pen = FigureStyle::normalPen());
+
+    void SetCoords(int x, int y) override;
     void SetSize(int w, int h) override;
-    void UpdatePoints(const int dx, const int dy) override;
+    void UpdatePoints(int dx, int dy) override;
     void Show() override;
     void RemoveFromScene() override;
-
+    void SetPen(const QPen& pen, int penWidth) override;
     void SetVisible(bool visible) override;
-    bool GetVisible() const override;
 
-    int GetX() const override;
-    int GetY() const override;
-    int GetW() const override;
-    int GetH() const override;
-
-    void SetPen(const QPen& pen, const int m_penwidth) override;
+    [[nodiscard]] int GetX() const override;
+    [[nodiscard]] int GetY() const override;
+    [[nodiscard]] int GetW() const override;
+    [[nodiscard]] int GetH() const override;
+    [[nodiscard]] bool GetVisible() const override;
 
 private:
-    Square base_;       // Основание дома (квадрат)
-    Line roof_left_;    // Левая сторона крыши (линия)
-    Line roof_right_;   // Правая сторона крыши (линия)
-    Line roof_top_;     // Верхняя сторона крыши (линия)
-    int roof_height_;   // Высота треугольной крыши
+    void UpdateGeometry();
+
+    Square m_base;
+    Line m_roofLeft;
+    Line m_roofRight;
+    Line m_roofBottom;
+    int m_roofHeight = 0;
 };
 
-#endif // HouseH
+#endif // HOUSE_H

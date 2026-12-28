@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
  <class>MainWindow</class>
  <widget class="QMainWindow" name="MainWindow">
@@ -6,957 +6,912 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1300</width>
-    <height>760</height>
+    <width>1440</width>
+    <height>900</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>MainWindow</string>
+   <string>Figures — редактор холста</string>
   </property>
   <property name="windowIcon">
-   <iconset>
-    <normaloff>:/Box.png</normaloff>:/Box.png</iconset>
+   <iconset resource="../resources/resources_file.qrc">
+    <normaloff>:/icons/app-icon.svg</normaloff>:/icons/app-icon.svg</iconset>
   </property>
-  <property name="styleSheet">
-   <string notr="true"/>
-  </property>
-  <widget class="QWidget" name="centralwidget">
-   <layout class="QGridLayout" name="gridLayout">
+  <widget class="QWidget" name="centralwidget" native="true">
+   <layout class="QVBoxLayout" name="mainLayout">
     <property name="leftMargin">
-     <number>0</number>
+     <number>22</number>
     </property>
     <property name="topMargin">
-     <number>0</number>
+     <number>18</number>
     </property>
     <property name="rightMargin">
-     <number>0</number>
+     <number>22</number>
     </property>
     <property name="bottomMargin">
-     <number>0</number>
+     <number>16</number>
     </property>
     <property name="spacing">
-     <number>0</number>
+     <number>14</number>
     </property>
-    <item row="1" column="0">
-     <widget class="QLabel" name="label_23">
-      <property name="styleSheet">
-       <string notr="true">QLabel {
-	color: rgb(54, 54, 54);
-	font: 500 9pt &quot;JetBrains Mono&quot;;
-}</string>
+    <item>
+     <widget class="QWidget" name="headerBar" native="true">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
       </property>
-      <property name="text">
-       <string>W: 1260</string>
-      </property>
-      <property name="alignment">
-       <set>Qt::AlignmentFlag::AlignCenter</set>
-      </property>
+      <layout class="QHBoxLayout" name="headerLayout">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <property name="spacing">
+        <number>10</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="titleLabel">
+         <property name="text">
+          <string>Figures</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="subtitleLabel">
+         <property name="text">
+          <string>Редактор холста</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="headerSpacer">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint">
+          <size stdset="0">
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="figureTypeLabel">
+         <property name="text">
+          <string>Тип фигуры</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="figureTypeComboBox">
+         <property name="toolTip">
+          <string>Тип для создания и групповых операций</string>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>170</width>
+           <height>0</height>
+          </size>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="canvasInfoLabel">
+         <property name="text">
+          <string>1260 × 557 px</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
      </widget>
     </item>
-    <item row="8" column="0">
-     <widget class="QLabel" name="label_24">
-      <property name="styleSheet">
-       <string notr="true">QLabel {
-	color: rgb(54, 54, 54);
-	font: 500 9pt &quot;JetBrains Mono&quot;;
-}</string>
+    <item>
+     <widget class="QSplitter" name="mainSplitter">
+      <property name="orientation">
+       <enum>Qt::Horizontal</enum>
       </property>
-      <property name="text">
-       <string>H: 557</string>
+      <property name="childrenCollapsible">
+       <bool>false</bool>
       </property>
-      <property name="alignment">
-       <set>Qt::AlignmentFlag::AlignCenter</set>
+      <property name="handleWidth">
+       <number>6</number>
       </property>
-     </widget>
-    </item>
-    <item row="7" column="0">
-     <widget class="QStackedWidget" name="stackedWidget">
-      <property name="styleSheet">
-       <string notr="true"/>
-      </property>
-      <widget class="QWidget" name="page">
-       <layout class="QGridLayout" name="gridLayout_5">
-        <item row="0" column="0">
-         <layout class="QVBoxLayout" name="verticalLayout_2">
-          <item>
-           <widget class="QLabel" name="label_2">
-            <property name="styleSheet">
-             <string notr="true">QLabel {
-	color: rgb(0, 0, 0);
-	font: 500 12pt &quot;JetBrains Mono&quot;;
-}</string>
+      <widget class="QScrollArea" name="leftScrollArea">
+       <property name="minimumSize">
+        <size>
+         <width>380</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>460</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="widgetResizable">
+        <bool>true</bool>
+       </property>
+       <property name="frameShape">
+        <enum>QFrame::NoFrame</enum>
+       </property>
+       <property name="horizontalScrollBarPolicy">
+        <enum>Qt::ScrollBarAlwaysOff</enum>
+       </property>
+       <property name="verticalScrollBarPolicy">
+        <enum>Qt::ScrollBarAsNeeded</enum>
+       </property>
+       <widget class="QWidget" name="leftPanel" native="true">
+        <property name="minimumSize">
+         <size>
+          <width>360</width>
+          <height>0</height>
+         </size>
+        </property>
+        <layout class="QVBoxLayout" name="leftPanelLayout">
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <property name="spacing">
+          <number>12</number>
+         </property>
+         <item>
+          <widget class="QGroupBox" name="figuresGroup">
+           <property name="title">
+            <string>Фигуры на холсте</string>
+           </property>
+           <layout class="QVBoxLayout" name="figuresLayout">
+            <property name="leftMargin">
+             <number>12</number>
             </property>
-            <property name="text">
-             <string>Создание</string>
+            <property name="topMargin">
+             <number>26</number>
             </property>
-            <property name="alignment">
-             <set>Qt::AlignmentFlag::AlignCenter</set>
+            <property name="rightMargin">
+             <number>12</number>
             </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QGroupBox" name="groupBox">
-            <property name="styleSheet">
-             <string notr="true"/>
+            <property name="bottomMargin">
+             <number>12</number>
             </property>
-            <property name="title">
-             <string/>
+            <property name="spacing">
+             <number>6</number>
             </property>
-            <layout class="QVBoxLayout" name="verticalLayout">
-             <item>
-              <widget class="QLabel" name="label">
-               <property name="styleSheet">
-                <string notr="true">QLabel { 
-	color: rgb(0, 0, 0);
-	font: 500 11pt &quot;JetBrains Mono&quot;;
-}</string>
-               </property>
-               <property name="text">
-                <string>Фигура</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QComboBox" name="comboBox">
-               <property name="styleSheet">
-                <string notr="true">QComboBox {
-	background-color: #ebebeb;
-	color: rgb(54, 54, 54);
-	font: 500 10pt &quot;JetBrains Mono&quot;;
-	border-radius: 5px;
-}
-
-QComboBox::drop-down { border-width: 0px; };
-QComboBox::down-arrow { image: none; border-width: 0px; };</string>
-               </property>
-               <property name="frame">
-                <bool>true</bool>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </widget>
-          </item>
-         </layout>
-        </item>
-        <item row="0" column="1">
-         <layout class="QVBoxLayout" name="verticalLayout_3">
-          <item>
-           <layout class="QHBoxLayout" name="horizontalLayout_3">
             <item>
-             <layout class="QHBoxLayout" name="horizontalLayout">
-              <item>
-               <widget class="QLabel" name="label_13">
-                <property name="styleSheet">
-                 <string notr="true">QLabel {
-	color: rgb(0, 0, 0);
-	font: 500 12pt &quot;JetBrains Mono&quot;;
-}</string>
-                </property>
-                <property name="text">
-                 <string>Количество</string>
-                </property>
-                <property name="alignment">
-                 <set>Qt::AlignmentFlag::AlignCenter</set>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLineEdit" name="lineEdit_count">
-                <property name="styleSheet">
-                 <string notr="true">QLineEdit { 
-	background-color: #ebebeb;
-	border: 0px solid;
-    border-radius: 5px; 
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: rgb(0, 0, 0);
-}</string>
-                </property>
-                <property name="text">
-                 <string/>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </item>
-            <item>
-             <layout class="QHBoxLayout" name="horizontalLayout_2">
-              <item>
-               <widget class="QPushButton" name="pushButton_trash">
-                <property name="styleSheet">
-                 <string notr="true">QPushButton { 
-	background-color: rgb(255, 255, 255);
-	border: 0px solid;
-    border-radius: 8px; 
-}</string>
-                </property>
-                <property name="text">
-                 <string/>
-                </property>
-                <property name="icon">
-                 <iconset resource="../resources/resources_file.qrc">
-                  <normaloff>:/icons/Trash.svg</normaloff>:/icons/Trash.svg</iconset>
-                </property>
-                <property name="iconSize">
-                 <size>
-                  <width>23</width>
-                  <height>23</height>
-                 </size>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QPushButton" name="pushButton_eye">
-                <property name="styleSheet">
-                 <string notr="true">QPushButton { 
-	background-color: rgb(255, 255, 255);
-	border: 0px solid;
-    border-radius: 8px; 
-}
-
-</string>
-                </property>
-                <property name="text">
-                 <string/>
-                </property>
-                <property name="icon">
-                 <iconset resource="../resources/resources_file.qrc">
-                  <normaloff>:/icons/Eye.svg</normaloff>:/icons/Eye.svg</iconset>
-                </property>
-                <property name="iconSize">
-                 <size>
-                  <width>23</width>
-                  <height>23</height>
-                 </size>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </item>
-           </layout>
-          </item>
-          <item>
-           <widget class="QGroupBox" name="groupBox_2">
-            <property name="title">
-             <string/>
-            </property>
-            <layout class="QGridLayout" name="gridLayout_2">
-             <item row="0" column="2" colspan="2">
-              <widget class="QLabel" name="label_17">
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-	color: rgb(0, 0, 0);
-	font: 500 11pt &quot;JetBrains Mono&quot;;
-}</string>
-               </property>
-               <property name="text">
-                <string>Размеры</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="1">
-              <widget class="QLineEdit" name="lineEdit_y">
-               <property name="styleSheet">
-                <string notr="true">QLineEdit { 
-	background-color: #ebebeb;
-	border: 0px solid;
-    border-radius: 5px; 
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: rgb(0, 0, 0);
-}</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="2">
-              <widget class="QLineEdit" name="lineEdit_w">
-               <property name="styleSheet">
-                <string notr="true">QLineEdit { 
-	background-color: #ebebeb;
-	border: 0px solid;
-    border-radius: 5px; 
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: rgb(0, 0, 0);
-}</string>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="2" colspan="2">
-              <widget class="QPushButton" name="pushButton_random_create">
-               <property name="styleSheet">
-                <string notr="true">QPushButton { 
-	background-color: #FFFFFF;
-	border: 1px solid #ebebeb;
-    border-radius: 8px;
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: #ffffff;
-}
-
-</string>
-               </property>
-               <property name="text">
-                <string/>
-               </property>
-               <property name="icon">
-                <iconset>
-                 <normaloff>:/Refresh ccw.svg</normaloff>:/Refresh ccw.svg</iconset>
-               </property>
-               <property name="iconSize">
-                <size>
-                 <width>16</width>
-                 <height>16</height>
-                </size>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="0" colspan="2">
-              <widget class="QPushButton" name="pushButton_ok_create">
-               <property name="styleSheet">
-                <string notr="true">QPushButton { 
-	background-color: #FFFFFF;
-	border: 1px solid #ebebeb;
-    border-radius: 8px;
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: #ffffff;
-}
-
-</string>
-               </property>
-               <property name="text">
-                <string/>
-               </property>
-               <property name="icon">
-                <iconset>
-                 <normaloff>:/Check.svg</normaloff>:/Check.svg</iconset>
-               </property>
-               <property name="iconSize">
-                <size>
-                 <width>16</width>
-                 <height>16</height>
-                </size>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="0" colspan="2">
-              <widget class="QLabel" name="label_16">
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-	color: rgb(0, 0, 0);
-	font: 500 11pt &quot;JetBrains Mono&quot;;
-}</string>
-               </property>
-               <property name="text">
-                <string>Координаты</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="0">
-              <widget class="QLineEdit" name="lineEdit_x">
-               <property name="styleSheet">
-                <string notr="true">QLineEdit { 
-	background-color: #ebebeb;
-	border: 0px solid;
-    border-radius: 5px; 
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: rgb(0, 0, 0);
-}</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="3">
-              <widget class="QLineEdit" name="lineEdit_h">
-               <property name="styleSheet">
-                <string notr="true">QLineEdit { 
-	background-color: #ebebeb;
-	border: 0px solid;
-    border-radius: 5px; 
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: rgb(0, 0, 0);
-}</string>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </widget>
-          </item>
-         </layout>
-        </item>
-        <item row="0" column="2">
-         <layout class="QVBoxLayout" name="verticalLayout_4">
-          <item>
-           <layout class="QHBoxLayout" name="horizontalLayout_5">
-            <item>
-             <layout class="QHBoxLayout" name="horizontalLayout_4">
-              <item>
-               <widget class="QLabel" name="label_10">
-                <property name="styleSheet">
-                 <string notr="true">QLabel {
-	color: rgb(0, 0, 0);
-	font: 500 12pt &quot;JetBrains Mono&quot;;
-}</string>
-                </property>
-                <property name="text">
-                 <string>Размеры и смещение</string>
-                </property>
-                <property name="alignment">
-                 <set>Qt::AlignmentFlag::AlignCenter</set>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLineEdit" name="lineEdit_index_size">
-                <property name="styleSheet">
-                 <string notr="true">QLineEdit { 
-	background-color: #ebebeb;
-	border: 0px solid;
-    border-radius: 5px; 
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: rgb(0, 0, 0);
-}</string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="label_14">
-                <property name="styleSheet">
-                 <string notr="true">QLabel {
-	color: rgb(0, 0, 0);
-	font: 500 12pt &quot;JetBrains Mono&quot;;
-}</string>
-                </property>
-                <property name="text">
-                 <string>№</string>
-                </property>
-                <property name="alignment">
-                 <set>Qt::AlignmentFlag::AlignCenter</set>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </item>
-            <item>
-             <widget class="QCheckBox" name="checkBox_all_size">
-              <property name="styleSheet">
-               <string notr="true">QCheckBox {
-	color: rgb(0, 0, 0);
-	font: 500 12pt &quot;JetBrains Mono&quot;;
-}</string>
+             <layout class="QHBoxLayout" name="storageRow">
+              <property name="leftMargin">
+               <number>0</number>
               </property>
-              <property name="text">
-               <string>Все</string>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <property name="spacing">
+               <number>8</number>
+              </property>
+              <item>
+               <widget class="QComboBox" name="containerComboBox">
+                <property name="toolTip">
+                 <string>DynamicArray или DynamicList. Сменить можно, пока холст пуст.</string>
+                </property>
+                <item>
+                 <property name="text">
+                  <string>DynamicArray</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>DynamicList</string>
+                 </property>
+                </item>
+               </widget>
+              </item>
+              <item>
+               <spacer name="storageSpacer">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint">
+                 <size stdset="0">
+                  <width>40</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QLabel" name="figureCountLabel">
+                <property name="text">
+                 <string>Фигур: 0</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QListWidget" name="figuresList">
+              <property name="toolTip">
+               <string>Нажмите на фигуру на холсте или в этом списке</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>124</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>156</height>
+               </size>
+              </property>
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                <horstretch>0</horstretch>
+                <verstretch>1</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="alternatingRowColors">
+               <bool>false</bool>
+              </property>
+              <property name="uniformItemSizes">
+               <bool>false</bool>
+              </property>
+              <property name="spacing">
+               <number>2</number>
+              </property>
+              <property name="horizontalScrollBarPolicy">
+               <enum>Qt::ScrollBarAlwaysOff</enum>
+              </property>
+              <property name="verticalScrollBarPolicy">
+               <enum>Qt::ScrollBarAsNeeded</enum>
               </property>
              </widget>
             </item>
+            <item>
+             <layout class="QHBoxLayout" name="figureSelectionRow">
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <property name="spacing">
+               <number>6</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="figureSelectionLabel">
+                <property name="text">
+                 <string>Нажмите на фигуру</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="figureSelectionSpacer">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint">
+                 <size stdset="0">
+                  <width>40</width>
+                  <height>20</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="figureNavigationLayout">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <property name="spacing">
+                 <number>6</number>
+                </property>
+                <item>
+                 <widget class="QPushButton" name="previousFigureButton">
+                  <property name="text">
+                   <string>‹</string>
+                  </property>
+                  <property name="toolTip">
+                   <string>Предыдущая фигура</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="nextFigureButton">
+                  <property name="text">
+                   <string>›</string>
+                  </property>
+                  <property name="toolTip">
+                   <string>Следующая фигура</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="clearSelectionButton">
+                  <property name="text">
+                   <string>Сброс</string>
+                  </property>
+                  <property name="toolTip">
+                   <string>Снять выбор с фигуры</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </item>
            </layout>
-          </item>
-          <item>
-           <widget class="QGroupBox" name="groupBox_3">
-            <property name="title">
-             <string/>
-            </property>
-            <layout class="QGridLayout" name="gridLayout_3">
-             <item row="0" column="0" colspan="2">
-              <widget class="QLabel" name="label_18">
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-	color: rgb(0, 0, 0);
-	font: 500 11pt &quot;JetBrains Mono&quot;;
-}</string>
+          </widget>
+         </item>
+         <item>
+          <widget class="QTabWidget" name="operationsTabs">
+           <property name="documentMode">
+            <bool>true</bool>
+           </property>
+           <property name="usesScrollButtons">
+            <bool>false</bool>
+           </property>
+           <widget class="QWidget" name="creationTab">
+            <attribute name="title">
+             <string>Создание</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="creationTabLayout">
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <property name="spacing">
+              <number>10</number>
+             </property>
+             <item>
+              <widget class="QGroupBox" name="creationGroup">
+               <property name="title">
+                <string>Новая фигура</string>
                </property>
-               <property name="text">
-                <string>Текущие</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="2" colspan="2">
-              <widget class="QLabel" name="label_19">
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-	color: rgb(0, 0, 0);
-	font: 500 11pt &quot;JetBrains Mono&quot;;
-}</string>
-               </property>
-               <property name="text">
-                <string>Новые</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="4" colspan="2">
-              <widget class="QLabel" name="label_20">
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-	color: rgb(0, 0, 0);
-	font: 500 11pt &quot;JetBrains Mono&quot;;
-}</string>
-               </property>
-               <property name="text">
-                <string>Текущие</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item row="0" column="6" colspan="2">
-              <widget class="QLabel" name="label_21">
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-	color: rgb(0, 0, 0);
-	font: 500 11pt &quot;JetBrains Mono&quot;;
-}</string>
-               </property>
-               <property name="text">
-                <string>Смещение</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="0">
-              <widget class="QLineEdit" name="lineEdit_current_w">
-               <property name="styleSheet">
-                <string notr="true">QLineEdit { 
-	background-color: #ebebeb;
-	border: 0px solid;
-    border-radius: 5px; 
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: rgb(0, 0, 0);
-}</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="1">
-              <widget class="QLineEdit" name="lineEdit_current_h">
-               <property name="styleSheet">
-                <string notr="true">QLineEdit { 
-	background-color: #ebebeb;
-	border: 0px solid;
-    border-radius: 5px; 
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: rgb(0, 0, 0);
-}</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="2">
-              <widget class="QLineEdit" name="lineEdit_nem_ww">
-               <property name="styleSheet">
-                <string notr="true">QLineEdit { 
-	background-color: #ebebeb;
-	border: 0px solid;
-    border-radius: 5px; 
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: rgb(0, 0, 0);
-}</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="3">
-              <widget class="QLineEdit" name="lineEdit_nem_wh">
-               <property name="styleSheet">
-                <string notr="true">QLineEdit { 
-	background-color: #ebebeb;
-	border: 0px solid;
-    border-radius: 5px; 
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: rgb(0, 0, 0);
-}</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="4">
-              <widget class="QLineEdit" name="lineEdit_current_x">
-               <property name="styleSheet">
-                <string notr="true">QLineEdit { 
-	background-color: #ebebeb;
-	border: 0px solid;
-    border-radius: 5px; 
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: rgb(0, 0, 0);
-}</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="5">
-              <widget class="QLineEdit" name="lineEdit_current_y">
-               <property name="styleSheet">
-                <string notr="true">QLineEdit { 
-	background-color: #ebebeb;
-	border: 0px solid;
-    border-radius: 5px; 
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: rgb(0, 0, 0);
-}</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="6">
-              <widget class="QLineEdit" name="lineEdit_dx">
-               <property name="styleSheet">
-                <string notr="true">QLineEdit { 
-	background-color: #ebebeb;
-	border: 0px solid;
-    border-radius: 5px; 
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: rgb(0, 0, 0);
-}</string>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="7">
-              <widget class="QLineEdit" name="lineEdit_dy">
-               <property name="styleSheet">
-                <string notr="true">QLineEdit { 
-	background-color: #ebebeb;
-	border: 0px solid;
-    border-radius: 5px; 
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: rgb(0, 0, 0);
-}</string>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="0">
-              <widget class="QLabel" name="label_22">
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-	color: rgb(0, 0, 0);
-	font: 500 11pt &quot;JetBrains Mono&quot;;
-}</string>
-               </property>
-               <property name="text">
-                <string>w</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="1">
-              <widget class="QLabel" name="label_25">
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-	color: rgb(0, 0, 0);
-	font: 500 11pt &quot;JetBrains Mono&quot;;
-}</string>
-               </property>
-               <property name="text">
-                <string>h</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="2">
-              <widget class="QLabel" name="label_27">
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-	color: rgb(0, 0, 0);
-	font: 500 11pt &quot;JetBrains Mono&quot;;
-}</string>
-               </property>
-               <property name="text">
-                <string>w</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="3">
-              <widget class="QLabel" name="label_26">
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-	color: rgb(0, 0, 0);
-	font: 500 11pt &quot;JetBrains Mono&quot;;
-}</string>
-               </property>
-               <property name="text">
-                <string>h</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="4">
-              <widget class="QLabel" name="label_28">
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-	color: rgb(0, 0, 0);
-	font: 500 11pt &quot;JetBrains Mono&quot;;
-}</string>
-               </property>
-               <property name="text">
-                <string>x</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="5">
-              <widget class="QLabel" name="label_29">
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-	color: rgb(0, 0, 0);
-	font: 500 11pt &quot;JetBrains Mono&quot;;
-}</string>
-               </property>
-               <property name="text">
-                <string>y</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="6">
-              <widget class="QLabel" name="label_30">
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-	color: rgb(0, 0, 0);
-	font: 500 11pt &quot;JetBrains Mono&quot;;
-}</string>
-               </property>
-               <property name="text">
-                <string>dx</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="7">
-              <widget class="QLabel" name="label_31">
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-	color: rgb(0, 0, 0);
-	font: 500 11pt &quot;JetBrains Mono&quot;;
-}</string>
-               </property>
-               <property name="text">
-                <string>dy</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item row="3" column="3">
-              <widget class="QPushButton" name="pushButton_ok_size">
-               <property name="styleSheet">
-                <string notr="true">QPushButton { 
-	background-color: #FFFFFF;
-	border: 1px solid #ebebeb;
-    border-radius: 8px;
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: #ffffff;
-}
-
-</string>
-               </property>
-               <property name="text">
-                <string/>
-               </property>
-               <property name="icon">
-                <iconset>
-                 <normaloff>:/Check.svg</normaloff>:/Check.svg</iconset>
-               </property>
-              </widget>
-             </item>
-             <item row="3" column="4">
-              <widget class="QPushButton" name="pushButton_random_size">
-               <property name="styleSheet">
-                <string notr="true">QPushButton { 
-	background-color: #FFFFFF;
-	border: 1px solid #ebebeb;
-    border-radius: 8px;
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: #ffffff;
-}
-
-</string>
-               </property>
-               <property name="text">
-                <string/>
-               </property>
-               <property name="icon">
-                <iconset>
-                 <normaloff>:/Refresh ccw.svg</normaloff>:/Refresh ccw.svg</iconset>
+               <layout class="QGridLayout" name="creationLayout">
+                <property name="leftMargin">
+                 <number>12</number>
+                </property>
+                <property name="topMargin">
+                 <number>26</number>
+                </property>
+                <property name="rightMargin">
+                 <number>12</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>12</number>
+                </property>
+                <property name="spacing">
+                 <number>6</number>
+                </property>
+                <item row="0" column="0">
+                 <widget class="QLabel" name="countLabel">
+                  <property name="text">
+                   <string>Количество</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="1" colspan="3">
+                 <widget class="QLineEdit" name="lineEditCount">
+                  <property name="placeholderText">
+                   <string>1</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QLabel" name="xLabel">
+                  <property name="text">
+                   <string>X</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="1">
+                 <widget class="QLineEdit" name="lineEditX">
+                  <property name="placeholderText">
+                   <string>0</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="2">
+                 <widget class="QLabel" name="yLabel">
+                  <property name="text">
+                   <string>Y</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="3">
+                 <widget class="QLineEdit" name="lineEditY">
+                  <property name="placeholderText">
+                   <string>0</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="0">
+                 <widget class="QLabel" name="widthLabel">
+                  <property name="text">
+                   <string>Ширина</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="1">
+                 <widget class="QLineEdit" name="lineEditW">
+                  <property name="placeholderText">
+                   <string>10</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="2">
+                 <widget class="QLabel" name="heightLabel">
+                  <property name="text">
+                   <string>Высота</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="3">
+                 <widget class="QLineEdit" name="lineEditH">
+                  <property name="placeholderText">
+                   <string>10</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="0" colspan="2">
+                 <widget class="QPushButton" name="randomCreateButton">
+                  <property name="text">
+                   <string>Случайно</string>
+                  </property>
+                  <property name="icon">
+                   <iconset resource="../resources/resources_file.qrc">
+                    <normaloff>::/icons/random.svg</normaloff>::/icons/random.svg</iconset>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="2" colspan="2">
+                 <widget class="QPushButton" name="createButton">
+                  <property name="text">
+                   <string>Создать</string>
+                  </property>
+                  <property name="icon">
+                   <iconset resource="../resources/resources_file.qrc">
+                    <normaloff>::/icons/create.svg</normaloff>::/icons/create.svg</iconset>
+                  </property>
+                 </widget>
+                </item>
+                <item row="4" column="0" colspan="2">
+                 <widget class="QPushButton" name="deleteButton">
+                  <property name="text">
+                   <string>Удалить</string>
+                  </property>
+                  <property name="toolTip">
+                   <string>Удалить выбранную фигуру или фигуры выбранного типа.</string>
+                  </property>
+                  <property name="icon">
+                   <iconset resource="../resources/resources_file.qrc">
+                    <normaloff>::/icons/delete.svg</normaloff>::/icons/delete.svg</iconset>
+                  </property>
+                 </widget>
+                </item>
+                <item row="4" column="2" colspan="2">
+                 <widget class="QPushButton" name="visibilityButton">
+                  <property name="text">
+                   <string>Видимость</string>
+                  </property>
+                  <property name="toolTip">
+                   <string>Переключить видимость выбранной фигуры или группы выбранного типа.</string>
+                  </property>
+                  <property name="icon">
+                   <iconset resource="../resources/resources_file.qrc">
+                    <normaloff>::/icons/visibility.svg</normaloff>::/icons/visibility.svg</iconset>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+               <property name="toolTip">
+                <string>Пустые поля позиции или размера дают случайные значения.</string>
                </property>
               </widget>
              </item>
             </layout>
            </widget>
-          </item>
-         </layout>
-        </item>
-        <item row="0" column="3">
-         <layout class="QVBoxLayout" name="verticalLayout_5">
-          <item>
-           <widget class="QLabel" name="label_8">
-            <property name="styleSheet">
-             <string notr="true">QLabel {
-	color: rgb(0, 0, 0);
-	font: 500 12pt &quot;JetBrains Mono&quot;;
-}</string>
-            </property>
-            <property name="text">
-             <string>Поворот на 90 градусов</string>
-            </property>
-            <property name="alignment">
-             <set>Qt::AlignmentFlag::AlignCenter</set>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QGroupBox" name="groupBox_4">
-            <property name="title">
-             <string/>
-            </property>
-            <layout class="QGridLayout" name="gridLayout_4">
-             <item row="0" column="1" colspan="2">
-              <widget class="QLineEdit" name="lineEdit_rotate">
-               <property name="styleSheet">
-                <string notr="true">QLineEdit { 
-	background-color: #ebebeb;
-	border: 0px solid;
-    border-radius: 5px; 
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: rgb(0, 0, 0);
-}</string>
+           <widget class="QWidget" name="editTab">
+            <attribute name="title">
+             <string>Изменение</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="editTabLayout">
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <property name="spacing">
+              <number>10</number>
+             </property>
+             <item>
+              <widget class="QGroupBox" name="sizeGroup">
+               <property name="title">
+                <string>Размер и перемещение</string>
+               </property>
+               <layout class="QGridLayout" name="sizeLayout">
+                <property name="leftMargin">
+                 <number>12</number>
+                </property>
+                <property name="topMargin">
+                 <number>26</number>
+                </property>
+                <property name="rightMargin">
+                 <number>12</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>12</number>
+                </property>
+                <property name="spacing">
+                 <number>6</number>
+                </property>
+                <item row="0" column="0">
+                 <widget class="QLabel" name="currentWLabel">
+                  <property name="text">
+                   <string>Ширина</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="1">
+                 <widget class="QLineEdit" name="lineEditCurrentW">
+                  <property name="placeholderText">
+                   <string>—</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="2">
+                 <widget class="QLabel" name="currentHLabel">
+                  <property name="text">
+                   <string>Высота</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="3">
+                 <widget class="QLineEdit" name="lineEditCurrentH">
+                  <property name="placeholderText">
+                   <string>—</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QLabel" name="currentXLabel">
+                  <property name="text">
+                   <string>X</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="1">
+                 <widget class="QLineEdit" name="lineEditCurrentX">
+                  <property name="placeholderText">
+                   <string>—</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="2">
+                 <widget class="QLabel" name="currentYLabel">
+                  <property name="text">
+                   <string>Y</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="3">
+                 <widget class="QLineEdit" name="lineEditCurrentY">
+                  <property name="placeholderText">
+                   <string>—</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="0" colspan="4">
+                 <widget class="QCheckBox" name="checkBoxAllSize">
+                  <property name="text">
+                   <string>Применить ко всем фигурам типа</string>
+                  </property>
+                  <property name="toolTip">
+                   <string>Групповая операция по фильтру типа. Снимите выбор, чтобы работать с одной фигурой.</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="0">
+                 <widget class="QLabel" name="newWLabel">
+                  <property name="text">
+                   <string>Новая ширина</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="1">
+                 <widget class="QLineEdit" name="lineEditNewW">
+                  <property name="placeholderText">
+                   <string>не менять</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="2">
+                 <widget class="QLabel" name="newHLabel">
+                  <property name="text">
+                   <string>Новая высота</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="3">
+                 <widget class="QLineEdit" name="lineEditNewH">
+                  <property name="placeholderText">
+                   <string>не менять</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="4" column="0">
+                 <widget class="QLabel" name="dxLabel">
+                  <property name="text">
+                   <string>Сдвиг X</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="4" column="1">
+                 <widget class="QLineEdit" name="lineEditDx">
+                  <property name="placeholderText">
+                   <string>0</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="4" column="2">
+                 <widget class="QLabel" name="dyLabel">
+                  <property name="text">
+                   <string>Сдвиг Y</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="4" column="3">
+                 <widget class="QLineEdit" name="lineEditDy">
+                  <property name="placeholderText">
+                   <string>0</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="5" column="0" colspan="2">
+                 <widget class="QPushButton" name="randomSizeButton">
+                  <property name="text">
+                   <string>Случайно</string>
+                  </property>
+                  <property name="icon">
+                   <iconset resource="../resources/resources_file.qrc">
+                    <normaloff>::/icons/random.svg</normaloff>::/icons/random.svg</iconset>
+                  </property>
+                 </widget>
+                </item>
+                <item row="5" column="2" colspan="2">
+                 <widget class="QPushButton" name="applySizeButton">
+                  <property name="text">
+                   <string>Применить</string>
+                  </property>
+                  <property name="icon">
+                   <iconset resource="../resources/resources_file.qrc">
+                    <normaloff>::/icons/apply.svg</normaloff>::/icons/apply.svg</iconset>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+               <property name="toolTip">
+                <string>Текущие параметры выбранной фигуры. Пустые новые значения оставляют параметры без изменений.</string>
                </property>
               </widget>
              </item>
-             <item row="0" column="0">
-              <widget class="QLabel" name="label_32">
-               <property name="styleSheet">
-                <string notr="true">QLabel {
-	color: rgb(0, 0, 0);
-	font: 500 11pt &quot;JetBrains Mono&quot;;
-}</string>
+             <item>
+              <widget class="QGroupBox" name="rotateGroup">
+               <property name="title">
+                <string>Поворот на 90°</string>
                </property>
-               <property name="text">
-                <string>№</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignCenter</set>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="0" colspan="2">
-              <widget class="QPushButton" name="pushButton_rotate_left">
-               <property name="styleSheet">
-                <string notr="true">QPushButton { 
-	background-color: #FFFFFF;
-	border: 1px solid #ebebeb;
-    border-radius: 8px;
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: #ffffff;
-}
-
-</string>
-               </property>
-               <property name="text">
-                <string/>
-               </property>
-               <property name="icon">
-                <iconset>
-                 <normaloff>:/Corner up-left.svg</normaloff>:/Corner up-left.svg</iconset>
-               </property>
-              </widget>
-             </item>
-             <item row="2" column="2">
-              <widget class="QPushButton" name="pushButton_rotate_right">
-               <property name="styleSheet">
-                <string notr="true">QPushButton { 
-	background-color: #FFFFFF;
-	border: 1px solid #ebebeb;
-    border-radius: 8px;
-	font: 9pt &quot;JetBrains Mono&quot;;
-	color: #ffffff;
-}
-
-</string>
-               </property>
-               <property name="text">
-                <string/>
-               </property>
-               <property name="icon">
-                <iconset>
-                 <normaloff>:/Corner up-right.svg</normaloff>:/Corner up-right.svg</iconset>
-               </property>
-              </widget>
-             </item>
-             <item row="1" column="0" colspan="3">
-              <widget class="QCheckBox" name="checkBox_all_rotate">
-               <property name="styleSheet">
-                <string notr="true">QCheckBox {
-	color: rgb(0, 0, 0);
-	font: 500 11pt &quot;JetBrains Mono&quot;;
-}</string>
-               </property>
-               <property name="text">
-                <string>Выбрать все</string>
-               </property>
+               <layout class="QGridLayout" name="rotateLayout">
+                <property name="leftMargin">
+                 <number>12</number>
+                </property>
+                <property name="topMargin">
+                 <number>26</number>
+                </property>
+                <property name="rightMargin">
+                 <number>12</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>12</number>
+                </property>
+                <property name="spacing">
+                 <number>6</number>
+                </property>
+                <item row="0" column="0" colspan="2">
+                 <widget class="QCheckBox" name="checkBoxAllRotate">
+                  <property name="text">
+                   <string>Применить ко всем фигурам типа</string>
+                  </property>
+                  <property name="toolTip">
+                   <string>Повернуть все фигуры выбранного типа.</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QPushButton" name="rotateLeftButton">
+                  <property name="text">
+                   <string>Влево</string>
+                  </property>
+                  <property name="icon">
+                   <iconset resource="../resources/resources_file.qrc">
+                    <normaloff>::/icons/rotate-left.svg</normaloff>::/icons/rotate-left.svg</iconset>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="1">
+                 <widget class="QPushButton" name="rotateRightButton">
+                  <property name="text">
+                   <string>Вправо</string>
+                  </property>
+                  <property name="icon">
+                   <iconset resource="../resources/resources_file.qrc">
+                    <normaloff>::/icons/rotate-right.svg</normaloff>::/icons/rotate-right.svg</iconset>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
               </widget>
              </item>
             </layout>
            </widget>
-          </item>
-         </layout>
-        </item>
-        <item row="0" column="4">
-         <widget class="QPushButton" name="pushButton_searcm_hfor_rotate">
-          <property name="styleSheet">
-           <string notr="true">QPushButton { 
-	background-color: transparent;
-	border: 0px solid;
-    border-radius: 8px; 
-}
-
-</string>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="workspace" native="true">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+         <horstretch>1</horstretch>
+         <verstretch>1</verstretch>
+        </sizepolicy>
+       </property>
+       <layout class="QVBoxLayout" name="workspaceLayout">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <property name="spacing">
+         <number>10</number>
+        </property>
+        <item>
+         <widget class="QWidget" name="canvasHeader" native="true">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
           </property>
-          <property name="text">
-           <string/>
-          </property>
-          <property name="icon">
-           <iconset>
-            <normaloff>:/Search.svg</normaloff>:/Search.svg</iconset>
-          </property>
-          <property name="iconSize">
-           <size>
-            <width>23</width>
-            <height>23</height>
-           </size>
-          </property>
+          <layout class="QHBoxLayout" name="canvasHeaderLayout">
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <property name="spacing">
+            <number>8</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="canvasTitleLabel">
+             <property name="text">
+              <string>Холст</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="canvasHintLabel">
+             <property name="text">
+              <string>Клик — выбор · стрелки / WASD — перемещение</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="canvasHeaderSpacer">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint">
+              <size stdset="0">
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
          </widget>
         </item>
-        <item row="1" column="0" colspan="5">
+        <item>
          <widget class="QGraphicsView" name="graphicsView">
-          <property name="styleSheet">
-           <string notr="true">QGraphicsView {
-	background-color: rgb(255, 255, 255);
-	border: 0px solid ;
-    border-radius: 0px;
-}</string>
+          <property name="minimumSize">
+           <size>
+            <width>560</width>
+            <height>360</height>
+           </size>
+          </property>
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+            <horstretch>1</horstretch>
+            <verstretch>1</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::NoFrame</enum>
           </property>
          </widget>
         </item>
@@ -966,9 +921,10 @@ QComboBox::down-arrow { image: none; border-width: 0px; };</string>
     </item>
    </layout>
   </widget>
+  <widget class="QStatusBar" name="statusbar" />
  </widget>
  <resources>
-  <include location="../resources/resources_file.qrc"/>
+  <include location="../resources/resources_file.qrc" />
  </resources>
- <connections/>
+ <connections />
 </ui>

@@ -1,111 +1,148 @@
 #include "DynamicArray.h"
 
-DynamicArray::DynamicArray(){
-    qDebug() << "Создан контейнер DynamicArray";
+#include <stdexcept>
+#include <utility>
+
+DynamicArray::DynamicArray(DynamicArray&& other) noexcept
+    : data_(std::move(other.data_))
+    , size_(std::exchange(other.size_, 0))
+    , capacity_(std::exchange(other.capacity_, 0))
+{
 }
 
-void DynamicArray::pusm_hback(std::unique_ptr<Figure> figure) {
-    if (size_ >= capacity_) {
-        Resize(capacity_ == 0 ? 1 : capacity_ * 2);
+DynamicArray& DynamicArray::operator=(DynamicArray&& other) noexcept
+{
+    if (this != &other) {
+        data_ = std::move(other.data_);
+        size_ = std::exchange(other.size_, 0);
+        capacity_ = std::exchange(other.capacity_, 0);
+    }
+    return *this;
+}
+
+void DynamicArray::push_back(std::unique_ptr<Figure> figure)
+{
+    if (!figure) {
+        throw std::invalid_argument("Cannot add a null figure");
+    }
+
+    if (size_ == capacity_) {
+        resize(capacity_ == 0 ? 1 : capacity_ * 2);
     }
     data_[size_++] = std::move(figure);
 }
 
-void DynamicArray::erase(int index) {
-    if (index < 0 || index >= size_) return;
+void DynamicArray::erase(std::size_t index)
+{
+    if (index >= size_) {
+        throw std::out_of_range("DynamicArray index out of range");
+    }
+
+    data_[index]->RemoveFromScene();
     data_[index].reset();
-    for (size_t i = index; i < size_ - 1; ++i) {
+
+    for (std::size_t i = index; i + 1 < size_; ++i) {
         data_[i] = std::move(data_[i + 1]);
     }
     --size_;
+    data_[size_].reset();
 }
 
-Figure* DynamicArray::Get(int index) const {
-    if (index < 0 || index >= size_) return nullptr;
-    return data_[index].get();
+Figure* DynamicArray::Get(std::size_t index)
+{
+    return index < size_ ? data_[index].get() : nullptr;
 }
 
-void DynamicArray::Iterate(const ActionType action, const size_t index, const int dx, const int dy) {
-    if (index >= 0 && index < size_){
-        switch (action) {
-        case ActionType::MOVE:
-            data_[index]->MoveTo(dx, dy);
-            break;
-        case ActionType::SHOW:
-            data_[index]->Show();
-            break;
-        case ActionType::HIDE:
-            data_[index]->SetVisible(!data_[index]->GetVisible());
-            data_[index]->Show();
-            break;
-        case ActionType::ERASE:
-            data_[index]->RemoveFromScene();
-            erase(index);
-            break;
-        case ActionType::CLEAR:
-            data_[index].reset();
-            break;
-        }
+const Figure* DynamicArray::Get(std::size_t index) const
+{
+    return index < size_ ? data_[index].get() : nullptr;
+}
+
+void DynamicArray::Iterate(ActionType action, std::size_t index, int dx, int dy)
+{
+    if (index >= size_) {
+        return;
+    }
+
+    if (action == ActionType::ERASE || action == ActionType::CLEAR) {
+        erase(index);
+        return;
+    }
+
+    FigurePtr& figure = data_[index];
+    switch (action) {
+    case ActionType::MOVE:
+        figure->MoveTo(dx, dy);
+        break;
+    case ActionType::SHOW:
+        figure->SetVisible(true);
+        figure->Show();
+        break;
+    case ActionType::HIDE:
+        figure->SetVisible(false);
+        figure->Show();
+        break;
+    case ActionType::TOGGLE_VISIBLE:
+        figure->SetVisible(!figure->GetVisible());
+        figure->Show();
+        break;
+    case ActionType::ERASE:
+    case ActionType::CLEAR:
+        break;
     }
 }
 
-void DynamicArray::Iterate(const ActionType action, const int dx, const int dy) {
-    for(size_t i = 0; i < size_; ++i) {
-        switch (action) {
-        case ActionType::MOVE:
-            data_[i]->MoveTo(dx, dy);
-            break;
-        case ActionType::SHOW:
-            data_[i]->Show();
-            break;
-        case ActionType::HIDE:
-            data_[i]->SetVisible(!data_[i]->GetVisible());
-            data_[i]->Show();
-            break;
-        case ActionType::ERASE:
-            data_[i]->RemoveFromScene();
-            data_[i].reset();
-            break;
-        case ActionType::CLEAR:
-            data_[i].reset();
-            break;
+void DynamicArray::IterateAll(ActionType action, int dx, int dy)
+{
+    if (action == ActionType::ERASE || action == ActionType::CLEAR) {
+        while (size_ > 0) {
+            erase(size_ - 1);
         }
+        return;
+    }
+
+    for (std::size_t i = 0; i < size_; ++i) {
+        Iterate(action, i, dx, dy);
     }
 }
 
-size_t DynamicArray::size() const {
+std::size_t DynamicArray::size() const
+{
     return size_;
 }
 
-bool DynamicArray::empty() const {
+bool DynamicArray::empty() const
+{
     return size_ == 0;
 }
 
-Figure& DynamicArray::at(size_t index) {
+Figure& DynamicArray::at(std::size_t index)
+{
     if (index >= size_) {
-        throw std::out_of_range("Index out of range");
+        throw std::out_of_range("DynamicArray index out of range");
     }
     return *data_[index];
 }
 
-const Figure& DynamicArray::at(size_t index) const {
+const Figure& DynamicArray::at(std::size_t index) const
+{
     if (index >= size_) {
-        throw std::out_of_range("Index out of range");
+        throw std::out_of_range("DynamicArray index out of range");
     }
     return *data_[index];
 }
 
-DynamicArray::~DynamicArray() {
-    Iterate(ActionType::CLEAR);
-    delete[] data_;
-}
-
-void DynamicArray::Resize(size_t nem_wcapacity) {
-    auto nem_wdata = new std::unique_ptr<Figure>[nem_wcapacity];
-    for (size_t i = 0; i < size_; ++i) {
-        nem_wdata[i] = std::move(data_[i]);
+void DynamicArray::resize(std::size_t newCapacity)
+{
+    if (newCapacity <= capacity_) {
+        return;
     }
-    delete[] data_;
-    data_ = nem_wdata;
-    capacity_ = nem_wcapacity;
+
+    auto newData = std::make_unique<FigurePtr[]>(newCapacity);
+    for (std::size_t i = 0; i < size_; ++i) {
+        newData[i] = std::move(data_[i]);
+    }
+
+    data_ = std::move(newData);
+    capacity_ = newCapacity;
 }

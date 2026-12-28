@@ -1,0 +1,80 @@
+QPushButton {
+    background-color: #ffffff;
+    color: #1d1d1f;
+    border: 1px solid #d2d2d7;
+    border-radius: 8px;
+    padding: 6px 10px;
+    min-height: 26px;
+    font-weight: 500;
+}
+
+QPushButton:hover {
+    background-color: #f5f5f7;
+    border-color: #aeaeb2;
+}
+
+QPushButton:pressed {
+    background-color: #e5e5ea;
+}
+
+QPushButton:focus {
+    border: 1px solid #007aff;
+}
+
+QPushButton:disabled {
+    background-color: #f5f5f7;
+    color: #aeaeb2;
+    border-color: #e5e5ea;
+}
+
+QPushButton#createButton,
+QPushButton#applySizeButton {
+    background-color: #007aff;
+    color: #ffffff;
+    border: 1px solid #007aff;
+    font-weight: 600;
+}
+
+QPushButton#createButton:hover,
+QPushButton#applySizeButton:hover {
+    background-color: #0071e3;
+    border-color: #0071e3;
+}
+
+QPushButton#createButton:pressed,
+QPushButton#applySizeButton:pressed {
+    background-color: #0062cc;
+    border-color: #0062cc;
+}
+
+QPushButton#deleteButton {
+    color: #ff3b30;
+}
+
+QPushButton#deleteButton:hover {
+    background-color: #fff5f4;
+    border-color: #ffb3b0;
+}
+
+QPushButton#deleteButton:pressed {
+    background-color: #ffe5e3;
+}
+
+QPushButton#previousFigureButton,
+QPushButton#nextFigureButton {
+    min-width: 32px;
+    max-width: 32px;
+    padding: 2px;
+    font-size: 16pt;
+}
+
+QPushButton#clearSelectionButton {
+    color: #86868b;
+    background-color: transparent;
+    border: none;
+}
+
+QPushButton#clearSelectionButton:hover {
+    color: #007aff;
+    background-color: #f5f5f7;
+}

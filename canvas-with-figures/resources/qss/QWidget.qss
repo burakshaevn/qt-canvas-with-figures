@@ -1,0 +1,10 @@
+QWidget#centralwidget,
+QWidget#leftPanel,
+QWidget#workspace {
+    background-color: #f5f5f7;
+}
+
+QWidget#headerBar,
+QWidget#canvasHeader {
+    background-color: transparent;
+}

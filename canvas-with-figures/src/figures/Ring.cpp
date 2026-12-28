@@ -1,76 +1,102 @@
 #include "figures/Ring.h"
 
-Ring::Ring() = default;
+#include <algorithm>
 
-Ring::Ring(QGraphicsScene* scene, int x, int y, int outer_radius_1, int inner_radius_1, const QPen& pen)
-    : outer_Circle(scene, x, y, outer_radius_1, outer_radius_1, pen)
-    , inner_Circle(scene, x, y, inner_radius_1, inner_radius_1, pen)
+Ring::Ring(QGraphicsScene* scene,
+           int x,
+           int y,
+           int outerRadius,
+           int innerRadius,
+           const QPen& pen)
+    : Figure(scene, {x, y}, outerRadius * 2, outerRadius * 2, pen, FigureStyle::kPenWidth, FigureType::Ring)
+    , m_outerCircle(scene, x, y, outerRadius, outerRadius, pen, FigureType::Circle)
+    , m_innerCircle(scene, x, y, innerRadius, innerRadius, pen, FigureType::Circle)
 {
-    SetFigureType(FigureType::Ring);
-    qDebug() << "Создано кольцо с центром в (" << x << ',' << y << "), внешним радиусом "
-             << outer_radius_1 << " и внутренним радиусом " << inner_radius_1 << '.';
+    UpdateInnerPosition();
 }
 
-Ring::~Ring() = default;
-
-void Ring::UpdatePoints(const int dx, const int dy) {
-    outer_Circle.MoveTo(dx, dy);
-    int innerX = outer_Circle.GetX() + (outer_Circle.GetW() - inner_Circle.GetW()) / 2;
-    int innerY = outer_Circle.GetY() + (outer_Circle.GetH() - inner_Circle.GetH()) / 2;
-    inner_Circle.SetCoords(innerX, innerY);
+void Ring::SetCoords(int x, int y)
+{
+    Figure::SetCoords(x, y);
+    m_outerCircle.SetCoords(x, y);
+    UpdateInnerPosition();
 }
 
-void Ring::SetCoords(const int x, const int y) {
-    outer_Circle.SetSize(x, y);
-    int innerX = outer_Circle.GetX() + outer_Circle.GetW() / 2 - inner_Circle.GetW() / 2;
-    int innerY = outer_Circle.GetY() + outer_Circle.GetH() / 2 - inner_Circle.GetH() / 2;
-    inner_Circle.SetCoords(innerX, innerY);
-}
-int Ring::GetX() const {
-    return outer_Circle.GetX();
-}
-int Ring::GetY() const {
-    return outer_Circle.GetY();
+void Ring::SetSize(int w, int h)
+{
+    const int diameter = std::max(0, std::min(w, h));
+    const int innerDiameter = diameter / 2;
+
+    Figure::SetSize(diameter, diameter);
+    m_outerCircle.SetSize(diameter, diameter);
+    m_innerCircle.SetSize(innerDiameter, innerDiameter);
+    UpdateInnerPosition();
 }
 
-void Ring::SetSize(int outer_radius, int inner_radius) {
-    m_w = outer_radius;
-    m_h = outer_radius;
-    inner_radius /= 2;
-    outer_Circle.SetSize(outer_radius, outer_radius);
-    inner_Circle.SetSize(inner_radius, inner_radius);
-}
-int Ring::GetW() const {
-    return outer_Circle.GetW();
-}
-int Ring::GetH() const {
-    return outer_Circle.GetH();
+void Ring::UpdatePoints(int dx, int dy)
+{
+    m_outerCircle.MoveTo(dx, dy);
+    m_innerCircle.MoveTo(dx, dy);
+    UpdateInnerPosition();
 }
 
-void Ring::Show() {
-    outer_Circle.Show();
-
-    int innerX = outer_Circle.GetX() + outer_Circle.GetW() / 2 - inner_Circle.GetW() / 2;
-    int innerY = outer_Circle.GetY() + outer_Circle.GetH() / 2 - inner_Circle.GetH() / 2;
-    inner_Circle.SetCoords(innerX, innerY);
-
-    inner_Circle.Show();
+void Ring::Show()
+{
+    UpdateInnerPosition();
+    m_outerCircle.Show();
+    m_innerCircle.Show();
 }
 
-void Ring::SetPen(const QPen& pen, const int m_penwidth) {
-    outer_Circle.SetPen(pen, m_penwidth);
-    inner_Circle.SetPen(pen, m_penwidth);
+void Ring::RemoveFromScene()
+{
+    m_outerCircle.RemoveFromScene();
+    m_innerCircle.RemoveFromScene();
 }
 
-void Ring::SetVisible(bool visible) {
-    outer_Circle.SetVisible(visible);
-    inner_Circle.SetVisible(visible);
-}
-bool Ring::GetVisible() const {
-    return outer_Circle.GetVisible();
+void Ring::SetPen(const QPen& pen, int penWidth)
+{
+    Figure::SetPen(pen, penWidth);
+    m_outerCircle.SetPen(pen, penWidth);
+    m_innerCircle.SetPen(pen, penWidth);
 }
 
-void Ring::RemoveFromScene() {
-    outer_Circle.RemoveFromScene();
-    inner_Circle.RemoveFromScene();
+void Ring::SetVisible(bool visible)
+{
+    Figure::SetVisible(visible);
+    m_outerCircle.SetVisible(visible);
+    m_innerCircle.SetVisible(visible);
+}
+
+int Ring::GetX() const
+{
+    return m_outerCircle.GetX();
+}
+
+int Ring::GetY() const
+{
+    return m_outerCircle.GetY();
+}
+
+int Ring::GetW() const
+{
+    return m_outerCircle.GetW();
+}
+
+int Ring::GetH() const
+{
+    return m_outerCircle.GetH();
+}
+
+bool Ring::GetVisible() const
+{
+    return m_isVisible;
+}
+
+void Ring::UpdateInnerPosition()
+{
+    const int innerX = m_outerCircle.GetX()
+                       + (m_outerCircle.GetW() - m_innerCircle.GetW()) / 2;
+    const int innerY = m_outerCircle.GetY()
+                       + (m_outerCircle.GetH() - m_innerCircle.GetH()) / 2;
+    m_innerCircle.SetCoords(innerX, innerY);
 }

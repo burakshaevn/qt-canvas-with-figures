@@ -1,0 +1,33 @@
+QTabBar {
+    background-color: transparent;
+}
+
+QTabWidget::pane {
+    background-color: transparent;
+    border: none;
+    top: 0px;
+}
+
+QTabWidget::tab-bar {
+    alignment: left;
+}
+
+QTabBar::tab {
+    background-color: transparent;
+    color: #86868b;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    margin-right: 4px;
+    font-weight: 500;
+}
+
+QTabBar::tab:hover {
+    color: #1d1d1f;
+    background-color: #eaeaf0;
+}
+
+QTabBar::tab:selected {
+    color: #007aff;
+    background-color: #e5f0ff;
+}

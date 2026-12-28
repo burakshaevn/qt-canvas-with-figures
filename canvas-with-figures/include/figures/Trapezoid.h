@@ -1,27 +1,31 @@
-#ifndef TrapezoidH
-#define TrapezoidH
+#ifndef TRAPEZOID_H
+#define TRAPEZOID_H
 
-#include "Quadrilateral.h"
-#include <QGraphicsPolygonItem>
+#include "PolygonFigure.h"
 
-class Trapezoid : public Quadrilateral {
+class Trapezoid final : public PolygonFigure
+{
 public:
-    Trapezoid();
-    Trapezoid(QGraphicsScene* scene, int x, int y, int base1, int base2, int height, const QPen& pen = QPen(QColor(123, 111, 93), 3), const FigureType& figure_type = FigureType::Trapezoid);
-    virtual ~Trapezoid();
+    Trapezoid() = default;
+    Trapezoid(QGraphicsScene* scene,
+              int x,
+              int y,
+              int base1,
+              int base2,
+              int height,
+              const QPen& pen = FigureStyle::normalPen(),
+              FigureType figureType = FigureType::Trapezoid);
 
-    // void MoveTo(const int dx, const int dy) override;
-    void SetSize(const int base1, const int base2, const int height);
-    void Show() override;
-    void RemoveFromScene() override;
-
-    void Rotate(const int degrees) override;
+    void SetSize(int w, int h) override;
+    void SetSize(int base1, int base2, int height);
 
 protected:
-    QGraphicsPolygonItem* Trapezoiditem_;
-    int base1_;  // Длина первого основания
-    int base2_;  // Длина второго основания
-    int height_; // Высота трапеции
+    [[nodiscard]] QPolygonF MakePolygon() const override;
+
+private:
+    int m_base1 = 0;
+    int m_base2 = 0;
+    int m_height = 0;
 };
 
-#endif // TrapezoidH
+#endif // TRAPEZOID_H

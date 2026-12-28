@@ -1,35 +1,41 @@
-#ifndef LineH
-#define LineH
-
-#pragma once
-
-#include <QGraphicsScene>
-#include <QGraphicsLineItem>
-#include <QPen>
+#ifndef LINE_H
+#define LINE_H
 
 #include "Figure.h"
-#include "Point.h"
 
-class Line : public Figure {
+#include <QGraphicsLineItem>
+#include <QGraphicsScene>
+
+class Line final : public Figure
+{
 public:
-    Line();
-    Line(QGraphicsScene* scene, int x1, int y1, int x2, int y2, const QPen& pen = QPen(QColor(123, 111, 93), 3));
-    ~Line();
-    void SetCoords(const int x, const int y) override;
-    void SetSize(const int w, const int h) override;
-    void UpdatePoints(const int dx, const int dy) override;
+    Line() = default;
+    Line(QGraphicsScene* scene,
+         int x1,
+         int y1,
+         int x2,
+         int y2,
+         const QPen& pen = FigureStyle::normalPen());
+    ~Line() override;
+
+    void SetCoords(int x, int y) override;
+    void SetSize(int w, int h) override;
+    void UpdatePoints(int dx, int dy) override;
     void Show() override;
     void RemoveFromScene() override;
+    void Rotate(int degrees) override;
+    void SetPen(const QPen& pen, int penWidth) override;
+    void SetVisible(bool visible) override;
 
-    int GetX() const override;
-    int GetY() const override;
+    [[nodiscard]] int GetX() const override;
+    [[nodiscard]] int GetY() const override;
 
 private:
-    Point start_; // Начальная точка линии
-    Point end_;   // Конечная точка линии
-    int m_w;   // Ширина (разница по X)
-    int m_h;   // Высота (разница по Y)
-    QGraphicsLineItem* Lineitem_;
+    void SyncItem();
+
+    Point m_start;
+    Point m_end;
+    QGraphicsLineItem* m_lineItem = nullptr;
 };
 
-#endif // LineH
+#endif // LINE_H

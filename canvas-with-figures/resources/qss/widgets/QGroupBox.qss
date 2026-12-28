@@ -1,0 +1,33 @@
+QGroupBox {
+    background-color: #ffffff;
+    border: 1px solid #e5e5ea;
+    border-radius: 12px;
+    margin-top: 16px;
+    padding: 10px;
+    color: #1d1d1f;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 0 6px;
+    background-color: #ffffff;
+    color: #1d1d1f;
+    font-size: 10pt;
+    font-weight: 600;
+}
+
+QGroupBox#menuGroup {
+    background-color: transparent;
+    border: none;
+    margin-top: 0;
+    padding: 0;
+}
+
+QGroupBox#menuGroup::title {
+    background-color: transparent;
+    color: #86868b;
+    font-size: 10pt;
+    font-weight: 600;
+    padding: 0 0 4px 2px;
+}
