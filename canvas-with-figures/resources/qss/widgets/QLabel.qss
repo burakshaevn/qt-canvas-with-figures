@@ -1,65 +1,34 @@
 QLabel {
-    background-color: transparent;
-    color: #3a3a3c;
-    font-weight: 400;
+    color: #3A3A3C;
+    background: transparent;
+    font-size: 13px;
 }
 
 QLabel#titleLabel {
-    color: #1d1d1f;
-    font-size: 20pt;
+    color: #1D1D1F;
+    font-size: 20px;
     font-weight: 600;
 }
 
 QLabel#subtitleLabel,
-QLabel#canvasInfoLabel,
 QLabel#canvasHintLabel,
-QLabel#treeHintLabel,
-QLabel#storageHintLabel,
-QLabel#figureListHintLabel,
-QLabel#currentSizeLabel,
-QLabel#newSizeLabel {
-    color: #86868b;
-    font-size: 9pt;
-    font-weight: 400;
+QLabel#canvasInfoLabel {
+    color: #86868B;
+    font-size: 12px;
 }
 
-QLabel#selectedTypeLabel,
-QLabel#figureSelectionLabel {
-    color: #007aff;
-    font-size: 11pt;
+QLabel#canvasTitleLabel {
+    color: #1D1D1F;
+    font-size: 15px;
     font-weight: 600;
 }
 
 QLabel#figureCountLabel {
-    color: #1d1d1f;
-    font-size: 11pt;
-    font-weight: 600;
+    color: #6E6E73;
+    font-size: 12px;
 }
 
-QLabel#canvasTitleLabel {
-    color: #1d1d1f;
-    font-size: 15pt;
-    font-weight: 600;
-}
-
-QLabel#countLabel,
-QLabel#coordinatesLabel,
-QLabel#sizeLabel,
-QLabel#sizeIndexLabel,
-QLabel#rotateIndexLabel,
-QLabel#storageLabel,
-QLabel#currentWLabel,
-QLabel#currentHLabel,
-QLabel#currentXLabel,
-QLabel#currentYLabel,
-QLabel#newWLabel,
-QLabel#newHLabel,
-QLabel#dxLabel,
-QLabel#dyLabel,
-QLabel#widthLabel,
-QLabel#heightLabel,
-QLabel#xLabel,
-QLabel#yLabel {
-    color: #3a3a3c;
-    font-weight: 500;
+QLabel#figureSelectionLabel {
+    color: #86868B;
+    font-size: 12px;
 }

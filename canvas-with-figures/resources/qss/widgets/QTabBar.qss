@@ -1,0 +1,23 @@
+QTabBar::tab {
+    color: #6E6E73;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 8px 13px;
+    min-width: 62px;
+}
+
+QTabBar::tab:hover {
+    color: #1D1D1F;
+    background: #ECECEF;
+}
+
+QTabBar::tab:selected {
+    color: #007AFF;
+    border-bottom: 2px solid #007AFF;
+    font-weight: 600;
+}
+
+QTabBar::tab:disabled {
+    color: #C7C7CC;
+}

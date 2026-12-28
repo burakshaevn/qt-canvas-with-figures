@@ -10,7 +10,6 @@
         <file>icons/check-white.svg</file>
         <file>icons/rotate-left.svg</file>
         <file>icons/rotate-right.svg</file>
-
         <file>qss/QMainWindow.qss</file>
         <file>qss/QWidget.qss</file>
         <file>qss/widgets/QGroupBox.qss</file>
@@ -27,5 +26,6 @@
         <file>qss/widgets/QScrollArea.qss</file>
         <file>qss/widgets/QScrollBar.qss</file>
         <file>qss/widgets/QStatusBar.qss</file>
+        <file>qss/widgets/QTabBar.qss</file>
     </qresource>
 </RCC>

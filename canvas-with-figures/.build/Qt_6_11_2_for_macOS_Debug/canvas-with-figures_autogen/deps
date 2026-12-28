@@ -992,12 +992,6 @@ canvas-with-figures_autogen/timestamp: \
 	/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/limits.h \
 	/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/ptrcheck.h \
 	/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/stdarg.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/QDebug \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/QList \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/QObject \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/QRect \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/QSize \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/QSizeF \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/q17memory.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/q20bit.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/q20functional.h \
@@ -1007,7 +1001,6 @@ canvas-with-figures_autogen/timestamp: \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/q20utility.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/q23type_traits.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/q23utility.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qabstracteventdispatcher.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qalgorithms.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qalloc.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qanystringview.h \
@@ -1018,7 +1011,6 @@ canvas-with-figures_autogen/timestamp: \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qatomic.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qatomic_cxx11.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qbasicatomic.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qbasictimer.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qbindingstorage.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qbytearray.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qbytearrayalgorithms.h \
@@ -1036,15 +1028,10 @@ canvas-with-figures_autogen/timestamp: \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qcontainerinfo.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qcontainertools_impl.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qcontiguouscache.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qcoreapplication.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qcoreapplication_platform.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qcoreevent.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qdarwinhelpers.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qdatastream.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qdeadlinetimer.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qdebug.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qendian.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qeventloop.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qexceptionhandling.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qflags.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qfloat16.h \
@@ -1056,14 +1043,12 @@ canvas-with-figures_autogen/timestamp: \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qglobalstatic.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qhash.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qhashfunctions.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qiodevice.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qiodevicebase.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qiterable.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qiterator.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qlatin1stringview.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qline.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qlist.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qlocale.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qlogging.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qmalloc.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qmap.h \
@@ -1073,7 +1058,6 @@ canvas-with-figures_autogen/timestamp: \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qmetatype.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qminmax.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qnamespace.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qnativeinterface.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qnumeric.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qobject.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qobject_impl.h \
@@ -1130,33 +1114,25 @@ canvas-with-figures_autogen/timestamp: \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qtversionchecks.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qtypeinfo.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qtypes.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qurl.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qutf8stringview.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qvariant.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qvarlengtharray.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qversiontagging.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qxptype_traits.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtCore.framework/Versions/A/Headers/qyieldcpu.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/QKeyEvent \
+	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/QColor \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/QPen \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/QTransform \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qaction.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qbitmap.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qbrush.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qcolor.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qcursor.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qevent.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qeventpoint.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qfont.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qfontinfo.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qfontmetrics.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qfontvariableaxis.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qguiapplication.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qguiapplication_platform.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qicon.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qimage.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qinputdevice.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qinputmethod.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qkeysequence.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qpaintdevice.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qpainterpath.h \
@@ -1164,39 +1140,21 @@ canvas-with-figures_autogen/timestamp: \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qpen.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qpixelformat.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qpixmap.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qpointingdevice.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qpolygon.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qregion.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qrgb.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qrgba64.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qscreen.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qscreen_platform.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qtextcursor.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qtextdocument.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qtextformat.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qtextoption.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qtgui-config.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qtguiexports.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qtguiglobal.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qtransform.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qvector2d.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qvectornd.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtGui.framework/Versions/A/Headers/qwindowdefs.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/QGraphicsGridLayout \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/QInputDialog \
+	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/QGraphicsItem \
+	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/QGraphicsScene \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/QMainWindow \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/QMessageBox \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/qdialog.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/qdialogbuttonbox.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/qframe.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/qgraphicsgridlayout.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/qgraphicsitem.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/qgraphicslayout.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/qgraphicslayoutitem.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/qinputdialog.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/qlineedit.h \
+	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/qgraphicsscene.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/qmainwindow.h \
-	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/qmessagebox.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/qsizepolicy.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/qtabwidget.h \
 	/Users/nikita/Qt/6.11.2/macos/lib/QtWidgets.framework/Versions/A/Headers/qtwidgets-config.h \
@@ -1461,13 +1419,18 @@ canvas-with-figures_autogen/timestamp: \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/CMakeLists.txt \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/include/DynamicArray.h \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/include/DynamicList.h \
+	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/include/FigureContainer.h \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/include/MainWindow.h \
+	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/include/StyleLoader.h \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/include/figures/Circle.h \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/include/figures/Ellipse.h \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/include/figures/Figure.h \
+	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/include/figures/FigureFactory.h \
+	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/include/figures/FigureStyle.h \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/include/figures/House.h \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/include/figures/Line.h \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/include/figures/Point.h \
+	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/include/figures/PolygonFigure.h \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/include/figures/Quadrilateral.h \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/include/figures/Rectangle.h \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/include/figures/Rhomb.h \
@@ -1478,11 +1441,14 @@ canvas-with-figures_autogen/timestamp: \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/src/DynamicArray.cpp \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/src/DynamicList.cpp \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/src/MainWindow.cpp \
+	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/src/StyleLoader.cpp \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/src/figures/Circle.cpp \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/src/figures/Ellipse.cpp \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/src/figures/Figure.cpp \
+	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/src/figures/FigureFactory.cpp \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/src/figures/House.cpp \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/src/figures/Line.cpp \
+	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/src/figures/PolygonFigure.cpp \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/src/figures/Quadrilateral.cpp \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/src/figures/Rectangle.cpp \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/src/figures/Rhomb.cpp \
@@ -1490,5 +1456,5 @@ canvas-with-figures_autogen/timestamp: \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/src/figures/Square.cpp \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/src/figures/Trapezoid.cpp \
 	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/src/main.cpp \
-	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/src/mainwindow.ui \
+	/Users/nikita/dev/repos/qt-canvas-with-figures/canvas-with-figures/src/MainWindow.ui \
 	/Users/nikita/Qt/Tools/CMake/CMake.app/Contents/bin/cmake

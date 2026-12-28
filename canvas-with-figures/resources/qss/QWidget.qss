@@ -1,10 +1,15 @@
 QWidget#centralwidget,
 QWidget#leftPanel,
 QWidget#workspace {
-    background-color: #f5f5f7;
+    background: #F5F5F7;
+    color: #1D1D1F;
 }
 
 QWidget#headerBar,
 QWidget#canvasHeader {
-    background-color: transparent;
+    background: transparent;
+}
+
+QWidget#leftPanel {
+    background: #F5F5F7;
 }

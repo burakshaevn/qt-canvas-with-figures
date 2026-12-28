@@ -1,5 +1,10 @@
-QGraphicsView {
-    background-color: #fbfbfd;
-    border: 1px solid #e5e5ea;
-    border-radius: 14px;
+QGraphicsView#graphicsView {
+    background: #FFFFFF;
+    border: 1px solid #D2D2D7;
+    border-radius: 6px;
+    outline: none;
+}
+
+QGraphicsView#graphicsView:focus {
+    border-color: #A1A1A6;
 }
