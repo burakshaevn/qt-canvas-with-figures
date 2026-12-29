@@ -1,24 +1,31 @@
 QLineEdit {
-    min-height: 27px;
-    padding: 2px 8px;
-    color: #1D1D1F;
-    background: #FFFFFF;
-    border: 1px solid #D2D2D7;
-    border-radius: 5px;
-    selection-background-color: #007AFF;
-    selection-color: #FFFFFF;
+    min-height: 28px;
+    padding: 5px 10px;
+    color: #18181B;
+    background-color: #FFFFFF;
+    border: 1px solid #D4D4D8;
+    border-radius: 9px;
+    font-size: 14px;
+    selection-background-color: #C7D2FE;
+    selection-color: #18181B;
 }
 
 QLineEdit:hover {
-    border-color: #A1A1A6;
+    border-color: #A1A1AA;
 }
 
 QLineEdit:focus {
-    border: 1px solid #007AFF;
+    border: 1px solid #4F46E5;
+}
+
+QLineEdit:read-only {
+    color: #52525B;
+    background-color: #F4F4F5;
+    border-color: #E4E4E7;
 }
 
 QLineEdit:disabled {
-    color: #AEAEB2;
-    background: #F2F2F7;
-    border-color: #E5E5EA;
+    color: #A1A1AA;
+    background-color: #F4F4F5;
+    border-color: #E4E4E7;
 }

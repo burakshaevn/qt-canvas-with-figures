@@ -6,6 +6,9 @@
         <file>icons/delete.svg</file>
         <file>icons/visibility.svg</file>
         <file>icons/search.svg</file>
+        <file>icons/chevron-left.svg</file>
+        <file>icons/chevron-right.svg</file>
+        <file>icons/chevron-down.svg</file>
         <file>icons/apply.svg</file>
         <file>icons/check-white.svg</file>
         <file>icons/rotate-left.svg</file>

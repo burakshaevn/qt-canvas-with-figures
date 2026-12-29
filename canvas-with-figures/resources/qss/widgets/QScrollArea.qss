@@ -1,8 +1,12 @@
 QScrollArea {
-    background: transparent;
+    background-color: transparent;
     border: none;
 }
 
+QScrollArea#leftScrollArea {
+    background-color: transparent;
+}
+
 QScrollArea > QWidget > QWidget {
-    background: transparent;
+    background-color: transparent;
 }

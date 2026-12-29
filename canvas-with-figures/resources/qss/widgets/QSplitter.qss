@@ -1,15 +1,15 @@
 QSplitter::handle {
-    background: #E5E5EA;
+    background-color: transparent;
 }
 
 QSplitter::handle:horizontal {
-    width: 1px;
+    width: 8px;
 }
 
 QSplitter::handle:vertical {
-    height: 1px;
+    height: 8px;
 }
 
 QSplitter::handle:hover {
-    background: #C7C7CC;
+    background-color: #E0E7FF;
 }

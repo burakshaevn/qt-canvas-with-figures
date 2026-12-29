@@ -126,7 +126,7 @@ MainWindow::MainWindow(QWidget* parent)
     m_ui->graphicsView->viewport()->installEventFilter(this);
     m_ui->graphicsView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     m_ui->graphicsView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    m_ui->graphicsView->setBackgroundBrush(QColor(251, 251, 253));
+    m_ui->graphicsView->setBackgroundBrush(QColor(248, 250, 252));
     m_scene.setBackgroundBrush(Qt::white);
     m_ui->graphicsView->setRenderHint(QPainter::Antialiasing);
     m_ui->graphicsView->setAlignment(Qt::AlignCenter);
@@ -338,7 +338,7 @@ void MainWindow::updateFigureListSelection()
         QListWidgetItem* item = m_ui->figuresList->item(row);
         const bool selected = m_selectedFigureIndex
                               && static_cast<std::size_t>(row) == *m_selectedFigureIndex;
-        item->setForeground(QBrush(selected ? QColor(255, 255, 255) : QColor(29, 29, 31)));
+        item->setForeground(QBrush(selected ? QColor(67, 56, 202) : QColor(39, 39, 42)));
     }
 
     if (!m_figures || count == 0) {

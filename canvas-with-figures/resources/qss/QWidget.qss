@@ -1,15 +1,22 @@
 QWidget#centralwidget,
-QWidget#leftPanel,
 QWidget#workspace {
-    background: #F5F5F7;
-    color: #1D1D1F;
+    background-color: #F4F4F5;
+    color: #18181B;
+}
+
+QWidget#leftPanel {
+    background-color: transparent;
 }
 
 QWidget#headerBar,
 QWidget#canvasHeader {
-    background: transparent;
+    background-color: transparent;
 }
 
-QWidget#leftPanel {
-    background: #F5F5F7;
+QToolTip {
+    color: #27272A;
+    background-color: #FFFFFF;
+    border: 1px solid #E4E4E7;
+    border-radius: 8px;
+    padding: 6px;
 }

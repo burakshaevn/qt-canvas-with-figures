@@ -1,43 +1,56 @@
 QComboBox {
     min-height: 28px;
-    padding: 2px 8px;
-    padding-right: 25px;
-    color: #1D1D1F;
-    background: #FFFFFF;
-    border: 1px solid #D2D2D7;
-    border-radius: 5px;
+    padding: 5px 10px;
+    color: #18181B;
+    background-color: #FFFFFF;
+    border: 1px solid #D4D4D8;
+    border-radius: 9px;
+    font-size: 14px;
 }
 
 QComboBox:hover {
-    border-color: #A1A1A6;
+    border-color: #A1A1AA;
 }
 
 QComboBox:focus {
-    border-color: #007AFF;
-}
-
-QComboBox:disabled {
-    color: #AEAEB2;
-    background: #F2F2F7;
+    border: 1px solid #4F46E5;
 }
 
 QComboBox::drop-down {
-    width: 23px;
+    width: 28px;
     border: none;
-    border-left: 1px solid #E5E5EA;
+}
+
+QComboBox::down-arrow {
+    image: url(:/icons/chevron-down.svg);
+    width: 12px;
+    height: 12px;
 }
 
 QComboBox QAbstractItemView {
-    color: #1D1D1F;
-    background: #FFFFFF;
-    border: 1px solid #D2D2D7;
-    selection-background-color: #E8F1FF;
-    selection-color: #0066CC;
+    color: #27272A;
+    background-color: #FFFFFF;
+    border: 1px solid #E4E4E7;
+    border-radius: 8px;
+    padding: 4px;
+    selection-background-color: #EEF2FF;
+    selection-color: #4338CA;
     outline: none;
-    padding: 3px;
 }
 
 QComboBox QAbstractItemView::item {
-    min-height: 25px;
-    padding: 3px 7px;
+    min-height: 28px;
+    padding: 5px 8px;
+    border-radius: 6px;
+}
+
+QComboBox#containerComboBox {
+    background-color: #F4F4F5;
+    border-color: #E4E4E7;
+}
+
+QComboBox:disabled {
+    color: #A1A1AA;
+    background-color: #F4F4F5;
+    border-color: #E4E4E7;
 }

@@ -1,5 +1,9 @@
 QTabWidget::pane {
-    background: transparent;
+    background-color: transparent;
     border: none;
     top: 0;
+}
+
+QTabWidget::tab-bar {
+    alignment: left;
 }
