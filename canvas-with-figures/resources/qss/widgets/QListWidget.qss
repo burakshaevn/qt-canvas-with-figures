@@ -1,8 +1,8 @@
 QListWidget {
-    color: #27272A;
-    background-color: #FFFFFF;
-    border: 1px solid #E4E4E7;
-    border-radius: 12px;
+    color: #2F3833;
+    background-color: #F0EEE8;
+    border: 1px solid #D5D3CA;
+    border-radius: 9px;
     padding: 6px;
     outline: none;
     font-size: 13px;
@@ -15,12 +15,12 @@ QListWidget::item {
 }
 
 QListWidget::item:hover {
-    background-color: #F4F4F5;
+    background-color: #E6E4DD;
 }
 
 QListWidget::item:selected,
 QListWidget::item:selected:hover {
-    color: #4338CA;
-    background-color: #EEF2FF;
-    selection-color: #4338CA;
+    color: #46594E;
+    background-color: #DDE4DC;
+    selection-color: #46594E;
 }

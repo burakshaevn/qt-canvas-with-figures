@@ -1,0 +1,10 @@
+QStackedWidget {
+    color: #2F3833;
+    background-color: #E6E4DD;
+    border: none;
+}
+
+QStackedWidget > QWidget {
+    color: #2F3833;
+    background-color: #E6E4DD;
+}

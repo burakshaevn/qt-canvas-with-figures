@@ -30,5 +30,6 @@
         <file>qss/widgets/QScrollBar.qss</file>
         <file>qss/widgets/QStatusBar.qss</file>
         <file>qss/widgets/QTabBar.qss</file>
+        <file>qss/widgets/QStackedWidget.qss</file>
     </qresource>
 </RCC>

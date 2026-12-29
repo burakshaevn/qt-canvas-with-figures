@@ -1,7 +1,7 @@
 QStatusBar {
-    color: #71717A;
-    background-color: #FFFFFF;
-    border-top: 1px solid #E4E4E7;
+    color: #68716B;
+    background-color: #E9E7E0;
+    border-top: 1px solid #D5D3CA;
     font-size: 12px;
 }
 

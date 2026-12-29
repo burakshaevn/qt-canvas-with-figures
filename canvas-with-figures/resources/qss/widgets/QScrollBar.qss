@@ -6,12 +6,12 @@ QScrollBar:vertical {
 
 QScrollBar::handle:vertical {
     min-height: 24px;
-    background-color: #D4D4D8;
+    background-color: #B9BDB4;
     border-radius: 3px;
 }
 
 QScrollBar::handle:vertical:hover {
-    background-color: #A1A1AA;
+    background-color: #98A298;
 }
 
 QScrollBar::add-line:vertical,
@@ -33,12 +33,12 @@ QScrollBar:horizontal {
 
 QScrollBar::handle:horizontal {
     min-width: 24px;
-    background-color: #D4D4D8;
+    background-color: #B9BDB4;
     border-radius: 3px;
 }
 
 QScrollBar::handle:horizontal:hover {
-    background-color: #A1A1AA;
+    background-color: #98A298;
 }
 
 QScrollBar::add-line:horizontal,

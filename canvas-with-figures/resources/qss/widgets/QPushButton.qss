@@ -1,54 +1,54 @@
 QPushButton {
     min-height: 28px;
     padding: 5px 14px;
-    color: #27272A;
-    background-color: #FFFFFF;
-    border: 1px solid #D4D4D8;
-    border-radius: 9px;
+    color: #2F3833;
+    background-color: #F5F3EE;
+    border: 1px solid #C9C8BE;
+    border-radius: 7px;
     font-size: 14px;
     font-weight: 500;
 }
 
 QPushButton:hover {
-    background-color: #F4F4F5;
-    border-color: #A1A1AA;
+    background-color: #E6E4DD;
+    border-color: #8A918B;
 }
 
 QPushButton:pressed {
-    background-color: #E4E4E7;
+    background-color: #E1DFD8;
 }
 
 QPushButton:focus {
-    border: 1px solid #4F46E5;
+    border: 1px solid #65776B;
 }
 
 QPushButton:disabled {
-    color: #A1A1AA;
-    background-color: #F4F4F5;
-    border-color: #E4E4E7;
+    color: #8A918B;
+    background-color: #E6E4DD;
+    border-color: #D5D3CA;
 }
 
 QPushButton#createButton,
 QPushButton#applySizeButton {
     min-height: 30px;
     padding: 6px 16px;
-    color: #FFFFFF;
-    background-color: #4F46E5;
-    border: 1px solid #4F46E5;
-    border-radius: 10px;
+    color: #F0EEE8;
+    background-color: #65776B;
+    border: 1px solid #65776B;
+    border-radius: 7px;
     font-weight: 600;
 }
 
 QPushButton#createButton:hover,
 QPushButton#applySizeButton:hover {
-    background-color: #4338CA;
-    border-color: #4338CA;
+    background-color: #46594E;
+    border-color: #46594E;
 }
 
 QPushButton#createButton:pressed,
 QPushButton#applySizeButton:pressed {
-    background-color: #3730A3;
-    border-color: #3730A3;
+    background-color: #52645A;
+    border-color: #52645A;
 }
 
 QPushButton#randomCreateButton,
@@ -56,8 +56,8 @@ QPushButton#randomSizeButton,
 QPushButton#visibilityButton,
 QPushButton#rotateLeftButton,
 QPushButton#rotateRightButton {
-    background-color: #F4F4F5;
-    border-color: #E4E4E7;
+    background-color: #E0DED6;
+    border-color: #C9C8BE;
 }
 
 QPushButton#randomCreateButton:hover,
@@ -65,20 +65,20 @@ QPushButton#randomSizeButton:hover,
 QPushButton#visibilityButton:hover,
 QPushButton#rotateLeftButton:hover,
 QPushButton#rotateRightButton:hover {
-    background-color: #E4E4E7;
-    border-color: #D4D4D8;
+    background-color: #D4D2C9;
+    border-color: #B9BDB4;
 }
 
 QPushButton#deleteButton {
-    color: #DC2626;
-    background-color: #FEF2F2;
-    border-color: #FECACA;
+    color: #9B5D54;
+    background-color: #E9D9D3;
+    border-color: #D5B4AA;
 }
 
 QPushButton#deleteButton:hover {
-    color: #B91C1C;
-    background-color: #FEE2E2;
-    border-color: #FCA5A5;
+    color: #824A43;
+    background-color: #E2C9C1;
+    border-color: #C99E93;
 }
 
 QPushButton#previousFigureButton,
@@ -88,44 +88,44 @@ QPushButton#nextFigureButton {
     min-height: 32px;
     max-height: 32px;
     padding: 0;
-    color: #4F46E5;
-    background-color: #F4F4F5;
+    color: #52645A;
+    background-color: #E0DED6;
     border: none;
-    border-radius: 8px;
+    border-radius: 7px;
 }
 
 QPushButton#previousFigureButton:hover,
 QPushButton#nextFigureButton:hover {
-    background-color: #E0E7FF;
+    background-color: #DDE4DC;
 }
 
 QPushButton#clearSelectionButton {
     min-height: 32px;
     padding: 4px 8px;
-    color: #71717A;
+    color: #68716B;
     background-color: transparent;
     border: none;
 }
 
 QPushButton#clearSelectionButton:hover {
-    color: #4338CA;
-    background-color: #EEF2FF;
+    color: #46594E;
+    background-color: #DDE4DC;
 }
 
 QPushButton#createButton:disabled,
 QPushButton#applySizeButton:disabled {
-    color: #A1A1AA;
-    background-color: #E4E4E7;
-    border-color: #E4E4E7;
+    color: #8A918B;
+    background-color: #E1DFD8;
+    border-color: #D5D3CA;
 }
 
 QPushButton#previousFigureButton:disabled,
 QPushButton#nextFigureButton:disabled {
-    color: #A1A1AA;
-    background-color: #F4F4F5;
+    color: #8A918B;
+    background-color: #E6E4DD;
 }
 
 QPushButton#clearSelectionButton:disabled {
-    color: #A1A1AA;
+    color: #8A918B;
     background-color: transparent;
 }

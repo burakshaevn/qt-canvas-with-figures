@@ -192,7 +192,7 @@
          <item>
           <widget class="QGroupBox" name="figuresGroup">
            <property name="title">
-            <string>Фигуры</string>
+            <string>Созданные фигуры</string>
            </property>
            <layout class="QVBoxLayout" name="figuresLayout">
             <property name="leftMargin">
@@ -848,6 +848,89 @@
                    <iconset>
                     <normaloff>:/icons/rotate-right.svg</normaloff>:/icons/rotate-right.svg</iconset>
                   </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+           <widget class="QWidget" name="typesTab">
+            <attribute name="title">
+             <string>Типы</string>
+            </attribute>
+            <layout class="QVBoxLayout" name="typesTabLayout">
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <property name="spacing">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="QWidget" name="figureTypesGroup" native="true">
+               <layout class="QVBoxLayout" name="figureTypesLayout">
+                <property name="leftMargin">
+                 <number>14</number>
+                </property>
+                <property name="topMargin">
+                 <number>14</number>
+                </property>
+                <property name="rightMargin">
+                 <number>14</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>14</number>
+                </property>
+                <property name="spacing">
+                 <number>10</number>
+                </property>
+                <item>
+                 <widget class="QLabel" name="figureTypesTitle">
+                  <property name="text">
+                   <string>Доступные фигуры</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QTreeWidget" name="figureTypesTree">
+                  <property name="toolTip">
+                   <string>Выберите тип доступной фигуры</string>
+                  </property>
+                  <property name="alternatingRowColors">
+                   <bool>false</bool>
+                  </property>
+                  <property name="uniformRowHeights">
+                   <bool>true</bool>
+                  </property>
+                  <property name="headerHidden">
+                   <bool>true</bool>
+                  </property>
+                  <property name="sizePolicy">
+                   <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                    <horstretch>0</horstretch>
+                    <verstretch>1</verstretch>
+                   </sizepolicy>
+                  </property>
+                  <property name="minimumSize">
+                   <size>
+                    <width>0</width>
+                    <height>150</height>
+                   </size>
+                  </property>
+                  <column>
+                   <property name="text">
+                    <string>Тип фигуры</string>
+                   </property>
+                  </column>
                  </widget>
                 </item>
                </layout>

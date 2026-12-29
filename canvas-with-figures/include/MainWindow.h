@@ -62,6 +62,8 @@ private:
     FigureContainer& container();
 
     void fillFigureTypeFilter();
+    void fillFigureTypeTree();
+    void syncFigureTypeTreeSelection(int index);
     void connectUi();
     void initializeContainer();
     void refreshFigureList();

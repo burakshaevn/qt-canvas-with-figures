@@ -1,32 +1,32 @@
 QCheckBox {
     spacing: 9px;
-    color: #3F3F46;
+    color: #2F3833;
     font-size: 13px;
 }
 
 QCheckBox::indicator {
     width: 18px;
     height: 18px;
-    background-color: #FFFFFF;
-    border: 1px solid #D4D4D8;
+    background-color: #F0EEE8;
+    border: 1px solid #C9C8BE;
     border-radius: 5px;
 }
 
 QCheckBox::indicator:hover {
-    border-color: #4F46E5;
+    border-color: #65776B;
 }
 
 QCheckBox::indicator:checked {
-    background-color: #4F46E5;
-    border-color: #4F46E5;
+    background-color: #65776B;
+    border-color: #65776B;
     image: url(:/icons/check-white.svg);
 }
 
 QCheckBox::indicator:disabled {
-    background-color: #F4F4F5;
-    border-color: #E4E4E7;
+    background-color: #E6E4DD;
+    border-color: #D5D3CA;
 }
 
 QCheckBox:disabled {
-    color: #A1A1AA;
+    color: #8A918B;
 }

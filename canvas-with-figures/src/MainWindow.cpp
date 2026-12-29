@@ -24,6 +24,8 @@
 #include <QSize>
 #include <QStatusBar>
 #include <QTimer>
+#include <QTreeWidget>
+#include <QTreeWidgetItem>
 #include <QVariant>
 
 #include <algorithm>
@@ -126,8 +128,8 @@ MainWindow::MainWindow(QWidget* parent)
     m_ui->graphicsView->viewport()->installEventFilter(this);
     m_ui->graphicsView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     m_ui->graphicsView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    m_ui->graphicsView->setBackgroundBrush(QColor(248, 250, 252));
-    m_scene.setBackgroundBrush(Qt::white);
+    m_ui->graphicsView->setBackgroundBrush(QColor(221, 220, 212));
+    m_scene.setBackgroundBrush(QColor(240, 238, 232));
     m_ui->graphicsView->setRenderHint(QPainter::Antialiasing);
     m_ui->graphicsView->setAlignment(Qt::AlignCenter);
     m_ui->figuresList->setSelectionMode(QAbstractItemView::SingleSelection);
@@ -150,6 +152,7 @@ MainWindow::MainWindow(QWidget* parent)
 
     initializeContainer();
     fillFigureTypeFilter();
+    fillFigureTypeTree();
     connectUi();
     setLineEditSettings();
     onFigureTypeChanged(m_ui->figureTypeComboBox->currentIndex());
@@ -185,12 +188,109 @@ void MainWindow::fillFigureTypeFilter()
     combo->setCurrentIndex(0);
 }
 
+void MainWindow::fillFigureTypeTree()
+{
+    auto* tree = m_ui->figureTypesTree;
+    tree->clear();
+    tree->setSelectionMode(QAbstractItemView::SingleSelection);
+    tree->setEditTriggers(QAbstractItemView::NoEditTriggers);
+
+    auto* allItem = new QTreeWidgetItem(tree);
+    allItem->setText(0, FigureFactory::typeName(FigureType::AllFigures));
+    allItem->setData(0, Qt::UserRole, static_cast<int>(FigureType::AllFigures));
+    allItem->setToolTip(0, QStringLiteral("Показывать все типы фигур"));
+
+    const auto addCategory = [tree](const QString& title, const std::vector<FigureType>& types) {
+        auto* category = new QTreeWidgetItem(tree);
+        category->setText(0, title);
+        category->setFlags(category->flags() & ~Qt::ItemIsSelectable);
+        for (FigureType type : types) {
+            auto* item = new QTreeWidgetItem(category);
+            item->setText(0, FigureFactory::typeName(type));
+            item->setData(0, Qt::UserRole, static_cast<int>(type));
+            item->setToolTip(0, QStringLiteral("Выбрать тип: %1").arg(FigureFactory::typeName(type)));
+        }
+    };
+
+    const auto isGeometryType = [](FigureType type) {
+        return type == FigureType::Ellipse || type == FigureType::Circle
+               || type == FigureType::Rectangle || type == FigureType::Square
+               || type == FigureType::Line || type == FigureType::Ring;
+    };
+    std::vector<FigureType> geometryTypes;
+    std::vector<FigureType> complexTypes;
+    for (FigureType type : FigureFactory::availableTypes()) {
+        if (isGeometryType(type)) {
+            geometryTypes.push_back(type);
+        } else {
+            complexTypes.push_back(type);
+        }
+    }
+
+    addCategory(QStringLiteral("Геометрия"), geometryTypes);
+    addCategory(QStringLiteral("Сложные фигуры"), complexTypes);
+
+    tree->expandAll();
+    tree->setCurrentItem(allItem);
+}
+
+void MainWindow::syncFigureTypeTreeSelection(int index)
+{
+    if (!m_ui || index < 0) {
+        return;
+    }
+
+    bool ok = false;
+    const int typeValue = m_ui->figureTypeComboBox->itemData(index).toInt(&ok);
+    if (!ok) {
+        return;
+    }
+
+    const auto type = static_cast<FigureType>(typeValue);
+    const QSignalBlocker blocker(m_ui->figureTypesTree);
+    const QList<QTreeWidgetItem*> items = m_ui->figureTypesTree->findItems(
+        FigureFactory::typeName(type), Qt::MatchExactly | Qt::MatchRecursive);
+    for (QTreeWidgetItem* item : items) {
+        bool itemOk = false;
+        const int itemType = item->data(0, Qt::UserRole).toInt(&itemOk);
+        if (!itemOk || itemType != typeValue) {
+            continue;
+        }
+
+        if (item->parent()) {
+            item->parent()->setExpanded(true);
+        }
+        m_ui->figureTypesTree->setCurrentItem(item);
+        m_ui->figureTypesTree->scrollToItem(item);
+        return;
+    }
+}
+
 void MainWindow::connectUi()
 {
     connect(m_ui->figureTypeComboBox,
             QOverload<int>::of(&QComboBox::currentIndexChanged),
             this,
             &MainWindow::onFigureTypeChanged);
+    connect(m_ui->figureTypesTree,
+            &QTreeWidget::currentItemChanged,
+            this,
+            [this](QTreeWidgetItem* current, QTreeWidgetItem*) {
+                if (!current) {
+                    return;
+                }
+
+                bool ok = false;
+                const int typeValue = current->data(0, Qt::UserRole).toInt(&ok);
+                if (!ok) {
+                    return;
+                }
+
+                const int index = m_ui->figureTypeComboBox->findData(typeValue);
+                if (index >= 0 && index != m_ui->figureTypeComboBox->currentIndex()) {
+                    m_ui->figureTypeComboBox->setCurrentIndex(index);
+                }
+            });
     connect(m_ui->containerComboBox,
             QOverload<int>::of(&QComboBox::currentIndexChanged),
             this,
@@ -338,7 +438,7 @@ void MainWindow::updateFigureListSelection()
         QListWidgetItem* item = m_ui->figuresList->item(row);
         const bool selected = m_selectedFigureIndex
                               && static_cast<std::size_t>(row) == *m_selectedFigureIndex;
-        item->setForeground(QBrush(selected ? QColor(67, 56, 202) : QColor(39, 39, 42)));
+        item->setForeground(QBrush(selected ? QColor(70, 89, 78) : QColor(47, 56, 51)));
     }
 
     if (!m_figures || count == 0) {
@@ -597,6 +697,7 @@ void MainWindow::onFigureTypeChanged(int index)
     m_ui->checkBoxAllRotate->setText(groupText);
     clearInputFields();
     clearFigureSelection();
+    syncFigureTypeTreeSelection(index);
 }
 
 void MainWindow::onRandomCreate()

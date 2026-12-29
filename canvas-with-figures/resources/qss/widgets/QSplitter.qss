@@ -11,5 +11,5 @@ QSplitter::handle:vertical {
 }
 
 QSplitter::handle:hover {
-    background-color: #E0E7FF;
+    background-color: #DDE4DC;
 }

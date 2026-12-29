@@ -1,7 +1,18 @@
+QTabWidget {
+    color: #2F3833;
+    background-color: #E6E4DD;
+}
+
 QTabWidget::pane {
-    background-color: transparent;
+    color: #2F3833;
+    background-color: #E6E4DD;
     border: none;
     top: 0;
+}
+
+QTabWidget > QWidget {
+    color: #2F3833;
+    background-color: #E6E4DD;
 }
 
 QTabWidget::tab-bar {

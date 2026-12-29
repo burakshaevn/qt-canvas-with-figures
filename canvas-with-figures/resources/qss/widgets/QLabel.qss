@@ -1,11 +1,11 @@
 QLabel {
     background-color: transparent;
-    color: #27272A;
+    color: #2F3833;
     font-size: 14px;
 }
 
 QLabel#titleLabel {
-    color: #18181B;
+    color: #2F3833;
     font-size: 24px;
     font-weight: 600;
 }
@@ -13,7 +13,7 @@ QLabel#titleLabel {
 QLabel#subtitleLabel,
 QLabel#canvasHintLabel,
 QLabel#canvasInfoLabel {
-    color: #71717A;
+    color: #68716B;
     font-size: 13px;
     font-weight: 400;
 }
@@ -32,28 +32,34 @@ QLabel#newWLabel,
 QLabel#newHLabel,
 QLabel#dxLabel,
 QLabel#dyLabel {
-    color: #52525B;
+    color: #5F6B63;
     font-size: 13px;
     font-weight: 500;
 }
 
 QLabel#figureCountLabel {
-    color: #4338CA;
-    background-color: #EEF2FF;
-    border-radius: 10px;
-    padding: 3px 8px;
-    font-size: 12px;
+    color: #52645A;
+    background-color: transparent;
+    padding: 0;
+    font-size: 13px;
     font-weight: 600;
 }
 
 QLabel#figureSelectionLabel {
-    color: #3F3F46;
+    color: #2F3833;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QLabel#figureTypesTitle {
+    color: #68716B;
+    background-color: transparent;
     font-size: 13px;
     font-weight: 600;
 }
 
 QLabel#canvasTitleLabel {
-    color: #18181B;
+    color: #2F3833;
     font-size: 18px;
     font-weight: 600;
 }

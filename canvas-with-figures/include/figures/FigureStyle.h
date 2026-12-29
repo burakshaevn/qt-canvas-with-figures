@@ -11,12 +11,12 @@ inline constexpr int kSelectedPenWidth = 4;
 
 inline QColor normalColor()
 {
-    return QColor(82, 82, 91);
+    return QColor(95, 107, 99);
 }
 
 inline QColor selectedColor()
 {
-    return QColor(79, 70, 229);
+    return QColor(79, 103, 88);
 }
 
 inline QPen normalPen()
